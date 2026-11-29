@@ -181,6 +181,543 @@
   function siteBy(id) { for (var i = 0; i < D.sites.length; i++) if (D.sites[i].id === id) return D.sites[i]; return null; }
 
   /* ============================================================
+     3a. HERO — de stippenbox (27/11/2026)
+         Een veld van heel veel kleine bolletjes: donkerblauw bovenaan,
+         donkergroen onderaan. In het midden lopen de twee kleuren door
+         elkaar (elk bolletje kiest zijn kant), en die grens golft traag.
+         De muis of vinger duwt de bolletjes opzij en sleept ze even mee
+         (ze glijden daarna terug), en maakt ze lichter.
+         Getekend met WebGL (één punt per bolletje, geen bibliotheek); zonder
+         WebGL op een gewoon canvas. Pauzeert buiten beeld en in een
+         verborgen tabblad. Minder beweging: één stil beeld. Zonder JS
+         tekent de CSS een stille versie (.ws-box::before en ::after).
+     ============================================================ */
+  safe(function () {
+    var box = $('[data-ws-dots]');
+    if (!box) return;
+    var cv = $('canvas.ws-dots', box);
+    if (!cv || !cv.getContext) return;
+
+    var BLUE = [26, 68, 142], GREEN = [14, 110, 70];           // donkerblauw, donkergroen
+    var BLUE_HI = [96, 150, 236], GREEN_HI = [70, 196, 140];   // onder de muis
+    function v3(c) { return [c[0] / 255, c[1] / 255, c[2] / 255]; }
+
+    /* ---- tekenen: WebGL, anders 2D ---- */
+    var gl = null, ctx = null, G = null;
+    try { gl = cv.getContext('webgl', { alpha: true, antialias: false, premultipliedAlpha: true, powerPreference: 'low-power' }); } catch (e) { gl = null; }
+    function glInit() {
+      function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('shader'); return s; }
+      var pr = gl.createProgram();
+      gl.attachShader(pr, sh(gl.VERTEX_SHADER,
+        'attribute vec2 p;attribute vec3 s;uniform vec2 uRes;uniform float uDpr;varying float vR;varying float vMix;varying float vGlow;' +
+        'void main(){vec2 c=p/uRes*2.0-1.0;gl_Position=vec4(c.x,-c.y,0.0,1.0);vR=s.x*uDpr;gl_PointSize=vR*2.0+2.0;vMix=s.y;vGlow=s.z;}'));
+      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER,
+        'precision mediump float;uniform vec3 uB;uniform vec3 uG;uniform vec3 uBH;uniform vec3 uGH;varying float vR;varying float vMix;varying float vGlow;' +
+        'void main(){float d=length(gl_PointCoord-0.5)*(vR*2.0+2.0);float a=clamp(vR+0.5-d,0.0,1.0);if(a<=0.0)discard;' +
+        'vec3 col=mix(mix(uB,uG,vMix),mix(uBH,uGH,vMix),clamp(vGlow*1.15,0.0,1.0));gl_FragColor=vec4(col*a,a);}'));
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('program');
+      gl.useProgram(pr);
+      G = { pr: pr, buf: gl.createBuffer(), p: gl.getAttribLocation(pr, 'p'), s: gl.getAttribLocation(pr, 's'), res: gl.getUniformLocation(pr, 'uRes'), dpr: gl.getUniformLocation(pr, 'uDpr') };
+      gl.uniform3fv(gl.getUniformLocation(pr, 'uB'), v3(BLUE)); gl.uniform3fv(gl.getUniformLocation(pr, 'uG'), v3(GREEN));
+      gl.uniform3fv(gl.getUniformLocation(pr, 'uBH'), v3(BLUE_HI)); gl.uniform3fv(gl.getUniformLocation(pr, 'uGH'), v3(GREEN_HI));
+      gl.bindBuffer(gl.ARRAY_BUFFER, G.buf);
+      gl.enableVertexAttribArray(G.p); gl.vertexAttribPointer(G.p, 2, gl.FLOAT, false, 20, 0);
+      gl.enableVertexAttribArray(G.s); gl.vertexAttribPointer(G.s, 3, gl.FLOAT, false, 20, 8);
+      gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+    }
+    if (gl) { try { glInit(); } catch (e) { gl = null; } }
+    if (!gl) { try { ctx = cv.getContext('2d'); } catch (e) { ctx = null; } }
+    if (!gl && !ctx) return;
+
+    var NB = 8, COL = [];                                       // alleen voor het 2D-canvas: kleurstappen van blauw naar groen
+    for (var q = 0; q < NB; q++) { var u = q / (NB - 1); COL.push('rgb(' + Math.round(BLUE[0] + (GREEN[0] - BLUE[0]) * u) + ',' + Math.round(BLUE[1] + (GREEN[1] - BLUE[1]) * u) + ',' + Math.round(BLUE[2] + (GREEN[2] - BLUE[2]) * u) + ')'); }
+
+    var W = 0, H = 0, dpr = 1, n = 0, cols = 0, rows = 0, GAP = 6;
+    var X, Y, RND, MIX, OX, OY, DATA;                           // per bolletje: plaats, eigen drempel, kleurmenging, verschuiving; DATA = x, y, straal, menging, licht
+    var CA, CB, RA, RB;                                         // golfvelden per kolom (2 x, om de verspringende rijen) en per rij: zo is er per beeld weinig sinus en cosinus nodig
+    var P = { x: -9999, y: -9999, tx: -9999, ty: -9999, vx: 0, vy: 0, on: 0, to: 0 };   // muis, zacht gevolgd, met snelheid
+    var vis = true, shown = document.visibilityState !== 'hidden', raf = 0, last = 0, T = 0, first = true, settle = 0, dead = false;
+
+    function build() {
+      var r = box.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
+      dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (!gl) { dpr = Math.min(1.5, dpr); GAP = W < 700 ? 6.5 : 8; } else GAP = W < 700 ? 5.5 : 6;   // 2D-canvas: wat minder bolletjes
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var rowH = GAP * 0.866;
+      cols = Math.ceil(W / GAP) + 2; rows = Math.ceil(H / rowH) + 2; n = cols * rows;
+      X = new Float32Array(n); Y = new Float32Array(n); RND = new Float32Array(n); MIX = new Float32Array(n);
+      OX = new Float32Array(n); OY = new Float32Array(n); DATA = new Float32Array(n * 5);
+      CA = new Float32Array(cols * 2 * 6); CB = null; RA = new Float32Array(rows * 6);
+      var i = 0, seed = 7;
+      for (var ry = 0; ry < rows; ry++) for (var cx = 0; cx < cols; cx++) {
+        X[i] = (cx - 0.5) * GAP + (ry % 2 ? GAP / 2 : 0); Y[i] = (ry - 0.5) * rowH;
+        seed = (seed * 16807) % 2147483647; RND[i] = seed / 2147483647;
+        MIX[i] = -1; i++;
+      }
+      if (gl) { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(G.res, W, H); gl.uniform1f(G.dpr, dpr); gl.bindBuffer(gl.ARRAY_BUFFER, G.buf); gl.bufferData(gl.ARRAY_BUFFER, DATA.byteLength, gl.DYNAMIC_DRAW); }
+      first = true;
+    }
+
+    function draw(dt) {
+      T += dt;
+      var t = T * 0.001, i, j, k;
+      P.on += (P.to - P.on) * Math.min(1, dt * 0.006);
+      var px0 = P.x, py0 = P.y;
+      if (P.x < -9000) { P.x = P.tx; P.y = P.ty; px0 = P.x; py0 = P.y; } else { var kf = Math.min(1, dt * 0.012); P.x += (P.tx - P.x) * kf; P.y += (P.ty - P.y) * kf; }
+      var fr = 16.7 / Math.max(1, dt || 16.7);                  // snelheid in px per beeld van 1/60 s
+      P.vx += ((P.x - px0) * fr - P.vx) * 0.3; P.vy += ((P.y - py0) * fr - P.vy) * 0.3;
+      var vx = P.vx < -26 ? -26 : (P.vx > 26 ? 26 : P.vx), vy = P.vy < -26 ? -26 : (P.vy > 26 ? 26 : P.vy);
+      var REACH = W < 700 ? 120 : 190, reach2 = REACH * REACH, ease = first ? 1 : Math.min(1, dt * 0.004);
+      var back = Math.min(1, dt * 0.0075);                      // hoe snel een bolletje naar zijn (verschoven) plaats glijdt
+      var live = P.on > 0.01, pxx = P.x, pyy = P.y, pon = P.on;
+
+      /* Twee trage golfvelden, per kolom en per rij voorbereid:
+         a = sin(x·.0061 + .21t)·cos(y·.0093 − .17t) + .55·sin(x·.00762 + y·.0127 + .13t)      duwt de grens tussen blauw en groen op en neer
+         c = sin(x·.0113 − .19t + 1.7)·sin(y·.0171 + .23t) + .6·cos(x·.0089 − y·.00623 − .11t)  maakt wolken van grotere en kleinere bolletjes */
+      var rowH = GAP * 0.866;
+      for (k = 0; k < 2; k++) for (j = 0; j < cols; j++) {
+        var xx = (j - 0.5) * GAP + (k ? GAP / 2 : 0), o = (k * cols + j) * 6;
+        CA[o] = Math.sin(xx * 0.0061 + t * 0.21);
+        CA[o + 1] = Math.sin(xx * 0.00762 + t * 0.13); CA[o + 2] = Math.cos(xx * 0.00762 + t * 0.13);
+        CA[o + 3] = Math.sin(xx * 0.0113 - t * 0.19 + 1.7);
+        CA[o + 4] = Math.cos(xx * 0.0089 - t * 0.11); CA[o + 5] = Math.sin(xx * 0.0089 - t * 0.11);
+      }
+      for (j = 0; j < rows; j++) {
+        var yy = (j - 0.5) * rowH, o2 = j * 6;
+        RA[o2] = Math.cos(yy * 0.0093 - t * 0.17);
+        RA[o2 + 1] = Math.cos(yy * 0.0127); RA[o2 + 2] = Math.sin(yy * 0.0127);
+        RA[o2 + 3] = Math.sin(yy * 0.0171 + t * 0.23);
+        RA[o2 + 4] = Math.cos(yy * 0.00623); RA[o2 + 5] = Math.sin(yy * 0.00623);
+      }
+      i = 0;
+      for (var ry = 0; ry < rows; ry++) {
+        var ro = ry * 6, r0 = RA[ro], r1 = RA[ro + 1], r2 = RA[ro + 2], r3 = RA[ro + 3], r4 = RA[ro + 4], r5 = RA[ro + 5];
+        var co = (ry % 2) * cols * 6, yn = ((ry - 0.5) * rowH) / H;
+        for (var cx = 0; cx < cols; cx++, i++, co += 6) {
+          var a = CA[co] * r0 + 0.55 * (CA[co + 1] * r1 + CA[co + 2] * r2);
+          var c = CA[co + 3] * r3 + 0.6 * (CA[co + 4] * r4 + CA[co + 5] * r5);
+          var rnd = RND[i];
+          var target = (yn + a * 0.11 + (rnd - 0.5) * 0.46) > 0.5 ? 1 : 0;   // eigen drempel: in de middenstrook staan blauw en groen door elkaar
+          var m = MIX[i];
+          if (m < 0) m = target; else m += (target - m) * ease;
+          MIX[i] = m;
+          var w = 0.5 + 0.3125 * c; if (w < 0) w = 0;
+          var rad = 0.5 + 0.8 * w * Math.sqrt(w) + (rnd - 0.5) * 0.2;
+          var glow = 0, tx = 0, ty = 0;
+          if (live) {
+            var x = X[i], y = Y[i], dx = x - pxx, dy = y - pyy, d2 = dx * dx + dy * dy;
+            if (d2 < reach2) {
+              var d = Math.sqrt(d2) || 1, f = 1 - d / REACH, f2 = f * f * pon;
+              glow = f2;
+              // weg van de muis, en een stuk mee in de richting waarin ze beweegt (een zog)
+              var push = f2 * 22;
+              tx = dx / d * push + vx * f2 * 1.5; ty = dy / d * push + vy * f2 * 1.5;
+            }
+          }
+          var ox = OX[i] + (tx - OX[i]) * back, oy = OY[i] + (ty - OY[i]) * back;
+          OX[i] = ox; OY[i] = oy;
+          rad += glow * 1.0; if (rad < 0.3) rad = 0.3;
+          var q5 = i * 5;
+          DATA[q5] = X[i] + ox; DATA[q5 + 1] = Y[i] + oy; DATA[q5 + 2] = rad; DATA[q5 + 3] = m; DATA[q5 + 4] = glow;
+        }
+      }
+      first = false;
+      if (gl) {
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.bufferSubData(gl.ARRAY_BUFFER, 0, DATA);
+        gl.drawArrays(gl.POINTS, 0, n);
+        return;
+      }
+      // 2D-canvas: per kleurstap één pad; kleine bolletjes als vierkantje van hetzelfde oppervlak
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      for (var b = 0; b < NB; b++) {
+        ctx.beginPath();
+        for (i = 0; i < n; i++) {
+          var p5 = i * 5;
+          if (Math.round(DATA[p5 + 3] * (NB - 1)) !== b) continue;
+          var qr = DATA[p5 + 2] * (1 + DATA[p5 + 4] * 0.4), qx = DATA[p5], qy = DATA[p5 + 1];
+          if (qr < 1.05) { var s = qr * 1.772; ctx.rect(qx - s / 2, qy - s / 2, s, s); }
+          else { ctx.moveTo(qx + qr, qy); ctx.arc(qx, qy, qr, 0, 6.2832); }
+        }
+        ctx.fillStyle = COL[b]; ctx.fill();
+      }
+    }
+
+    function frame(ts) {
+      raf = 0;
+      if (!vis || !shown || dead) return;
+      var dt = last ? Math.min(64, ts - last) : 16;
+      var busy = P.to > 0 || P.on > 0.02;
+      if (busy) settle = 1400; else if (settle > 0) settle -= dt;   // na de muis glijden de bolletjes nog even terug: zolang vloeiend tekenen
+      if (!busy && settle <= 0 && last && ts - last < 30) { raf = requestAnimationFrame(frame); return; }   // in rust: ongeveer 30 beelden per seconde
+      last = ts; draw(dt);
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!raf && vis && shown && !reduce && !dead) { last = 0; raf = requestAnimationFrame(frame); } }
+    function still() { T = 4000; first = true; draw(0); }
+
+    build();
+    box.classList.add('is-live');
+    if (gl) {
+      cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); dead = true; box.classList.remove('is-live'); });   // dan toont de CSS het stille veld
+      cv.addEventListener('webglcontextrestored', function () { try { glInit(); dead = false; build(); box.classList.add('is-live'); if (reduce) still(); else start(); } catch (e) {} });
+    }
+    if (reduce) still();
+    else {
+      box.addEventListener('pointermove', function (e) { var r = box.getBoundingClientRect(); P.tx = e.clientX - r.left; P.ty = e.clientY - r.top; P.to = 1; }, { passive: true });
+      box.addEventListener('pointerleave', function () { P.to = 0; }, { passive: true });
+      box.addEventListener('pointercancel', function () { P.to = 0; }, { passive: true });
+      box.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') P.to = 0; }, { passive: true });   // vinger weg: de bolletjes glijden terug
+      watch(box, function (on) { vis = on; if (on) start(); });
+      document.addEventListener('visibilitychange', function () { shown = document.visibilityState !== 'hidden'; if (shown) start(); });
+      start();
+    }
+    var rt = 0;
+    function resized() { clearTimeout(rt); rt = setTimeout(function () { if (dead) return; var r = box.getBoundingClientRect(); if (Math.round(r.width) === W && Math.round(r.height) === H) return; build(); if (reduce) still(); else start(); }, 120); }
+    if ('ResizeObserver' in window) new ResizeObserver(resized).observe(box); else window.addEventListener('resize', resized);
+    window.__wsDots = function () { return { n: n, gl: !!gl, w: W, h: H }; };   // alleen om te testen
+  });
+
+  /* ============================================================
+     3c. HERO — de video achter de bolletjes (28/11/2026)
+         Speelt alleen als de hero in beeld is en het tabblad zichtbaar,
+         en vloeit pas in als hij echt loopt (tot dan staat het stille
+         beeld). Minder beweging, geen JS of een browser die niet wil
+         afspelen: het stille beeld blijft.
+         De video zelf is onzichtbaar (2 x 2 px); elk nieuw beeld wordt
+         op het canvas .ws-doek getekend, zoals object-fit: cover. Zo
+         zet de browser er geen eigen knoppen op (Opera: pop-out).
+     ============================================================ */
+  safe(function () {
+    var v = $('[data-ws-video]'), foto = $('.ws-foto'), doek = $('.ws-doek');
+    if (!v || !foto || !doek || reduce || !v.play) return;
+    var cx = doek.getContext && doek.getContext('2d', { alpha: false });
+    if (!cx) return;
+    var vis = false, shown = document.visibilityState !== 'hidden', geladen = false, aan = false, raf = 0, cw = 0, ch = 0;
+    var rvfc = typeof v.requestVideoFrameCallback === 'function';
+    v.muted = true;
+    function maat() {
+      var r = foto.getBoundingClientRect(), d = Math.min(1.5, window.devicePixelRatio || 1);
+      cw = Math.max(1, Math.round(r.width * d)); ch = Math.max(1, Math.round(r.height * d));
+      if (doek.width !== cw || doek.height !== ch) { doek.width = cw; doek.height = ch; }
+    }
+    function teken() {
+      var vw = v.videoWidth, vh = v.videoHeight;
+      if (!vw || !vh || v.readyState < 2) return;
+      var s = Math.max(cw / vw, ch / vh), w = vw * s, h = vh * s;   // object-fit: cover, gecentreerd
+      cx.drawImage(v, (cw - w) / 2, (ch - h) / 2, w, h);
+      if (!aan) { aan = true; doek.classList.add('is-aan'); }
+    }
+    function lus() {
+      raf = 0;
+      if (v.paused) return;
+      teken();
+      if (rvfc) v.requestVideoFrameCallback(lus); else raf = requestAnimationFrame(lus);   // alleen tekenen als er een nieuw beeld is
+    }
+    v.addEventListener('playing', function () { if (rvfc) v.requestVideoFrameCallback(lus); else if (!raf) raf = requestAnimationFrame(lus); });
+    function sync() {
+      if (vis && shown) {
+        if (!geladen) { geladen = true; v.preload = 'auto'; }
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});   // geweigerd (bv. energiebesparing): het stille beeld blijft
+      } else if (!v.paused) v.pause();
+    }
+    maat();
+    var rt = 0;
+    function resized() { clearTimeout(rt); rt = setTimeout(function () { maat(); teken(); }, 100); }
+    if ('ResizeObserver' in window) new ResizeObserver(resized).observe(foto); else window.addEventListener('resize', resized);
+    watch(foto, function (on) { vis = on; sync(); });
+    document.addEventListener('visibilitychange', function () { shown = document.visibilityState !== 'hidden'; sync(); });
+  });
+
+  /* ============================================================
+     3d. ECHT WERK — de carousel van klantensites (28/11/2026)
+         De rij schuift traag en eindeloos naar links (een tweede kopie
+         van de kaarten maakt de lus). Stilstaan zolang de muis erop
+         staat of een kaart de focus heeft, en buiten beeld. Slepen met
+         de muis of vegen met de vinger; een sleep is geen klik.
+         Minder beweging of geen JS: een gewone rij om zelf te scrollen.
+     ============================================================ */
+  safe(function () {
+    var sec = $('[data-ws-car]'), baan = sec && $('[data-ws-car-baan]', sec), rij = baan && $('[data-ws-car-rij]', baan);
+    if (!rij || reduce) return;
+    var orig = $$('.ws-car-kaart', rij);
+    if (orig.length < 2) return;
+    // de kopie: niet voor schermlezers en niet met tab bereikbaar
+    orig.forEach(function (k) {
+      var c = k.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', '');
+      $$('a', c).forEach(function (a) { a.setAttribute('tabindex', '-1'); });
+      $$('img', c).forEach(function (im) { im.alt = ''; });
+      // in de kopie geen tweede reeks koppen: de h3 wordt een gewone div met dezelfde class
+      $$('h3', c).forEach(function (h) { var d = document.createElement('div'); d.className = h.className; d.innerHTML = h.innerHTML; h.parentNode.replaceChild(d, h); });
+      rij.appendChild(c);
+    });
+    sec.classList.add('is-live');
+    var SNEL = 0.032;                       // px per ms: ongeveer 32 px per seconde
+    var pos = 0, set = 0, raf = 0, last = 0, vis = false, shown = document.visibilityState !== 'hidden';
+    var hover = false, focus = false, sleep = null, rust = 0, vx = 0;
+    function maat() { set = orig[orig.length - 1].offsetLeft + orig[orig.length - 1].offsetWidth - orig[0].offsetLeft + parseFloat(getComputedStyle(rij).columnGap || 0); }
+    function norm() { if (set > 0) { while (pos <= -set) pos += set; while (pos > 0) pos -= set; } }
+    function zet() { norm(); rij.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)'; }
+    function loopt() { return vis && shown; }
+    function frame(ts) {
+      raf = 0;
+      if (!loopt()) { last = 0; return; }
+      var dt = last ? Math.min(64, ts - last) : 16; last = ts;
+      if (!sleep) {
+        if (Math.abs(vx) > 0.01) { pos += vx * dt; vx *= Math.pow(0.94, dt / 16); }     // uitglijden na een sleep
+        else if (!hover && !focus && ts > rust) pos -= SNEL * dt;
+        zet();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    function start() { if (!raf && loopt()) { last = 0; raf = requestAnimationFrame(frame); } }
+    baan.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+    baan.addEventListener('pointerleave', function () { hover = false; });
+    baan.addEventListener('focusin', function (e) {
+      focus = true;
+      // de kaart met de focus helemaal in beeld schuiven
+      var k = e.target.closest && e.target.closest('.ws-car-kaart'); if (!k) return;
+      var r = k.getBoundingClientRect(), b = baan.getBoundingClientRect();
+      if (r.left < b.left + 24) pos += b.left + 24 - r.left; else if (r.right > b.right - 24) pos -= r.right - (b.right - 24);
+      zet();
+    });
+    baan.addEventListener('focusout', function () { focus = false; });
+    // slepen: muis, pen en vinger (verticaal scrollen blijft van de pagina dankzij touch-action: pan-y)
+    var sx = 0, sp = 0, lx = 0, lt = 0, bewogen = false, pid = null;
+    baan.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      pid = e.pointerId; sx = lx = e.clientX; sp = pos; lt = performance.now(); bewogen = false; vx = 0;
+      sleep = { y: e.clientY };
+    });
+    baan.addEventListener('pointermove', function (e) {
+      if (!sleep || e.pointerId !== pid) return;
+      var dx = e.clientX - sx;
+      if (!bewogen) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - sleep.y) > Math.abs(dx)) { sleep = null; return; }   // verticaal: de pagina scrollt
+        bewogen = true; baan.classList.add('is-slepen');
+        try { baan.setPointerCapture(pid); } catch (er) {}
+      }
+      var nu = performance.now();
+      vx = (e.clientX - lx) / Math.max(1, nu - lt); lx = e.clientX; lt = nu;
+      pos = sp + dx; zet();
+    });
+    function los() {
+      if (!sleep) return;
+      sleep = null; rust = performance.now() + 1800;
+      if (bewogen) setTimeout(function () { baan.classList.remove('is-slepen'); }, 0); else vx = 0;
+      vx = Math.max(-2.5, Math.min(2.5, vx));
+    }
+    baan.addEventListener('pointerup', los);
+    baan.addEventListener('pointercancel', los);
+    // een sleep is geen klik
+    baan.addEventListener('click', function (e) { if (bewogen) { e.preventDefault(); e.stopPropagation(); bewogen = false; } }, true);
+    // horizontaal scrollen met touchpad of shift + muiswiel
+    baan.addEventListener('wheel', function (e) {
+      var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (!d) return;
+      e.preventDefault(); pos -= d; rust = performance.now() + 1800; zet();
+    }, { passive: false });
+    maat(); zet();
+    var rt = 0;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { maat(); zet(); }, 150); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { maat(); zet(); });
+    watch(baan, function (on) { vis = on; start(); });
+    document.addEventListener('visibilitychange', function () { shown = document.visibilityState !== 'hidden'; start(); });
+  });
+
+  /* ============================================================
+     3e. WAT JE KRIJGT — het manifest en het spoor (28/11/2026)
+         Printen: één keer als het venster in beeld komt (de opdracht
+         tikt zich in, dan verschijnen de regels kort na elkaar).
+         Kiezen: muis of focus op een regel toont zijn stap in het spoor,
+         een klik zet de keuze vast (nog een klik of Esc wist ze). Een
+         klik op een stap toont de regels die erbij horen. Op een groot
+         scherm doen de ankerlinks hetzelfde zonder te springen.
+     ============================================================ */
+  safe(function () {
+    var grid = $('[data-ws-pk]');
+    if (!grid) return;
+    var rijen = $$('.ws-pk-rij', grid), stappen = $$('.ws-sp-stap', grid), live = $('[data-ws-pk-live]', grid);
+    var groot = window.matchMedia('(min-width: 901px)');
+    var vast = null;                                  // { soort: 'rij' | 'stap', el }
+    function stapVan(rij) { var s = rij.getAttribute('data-stap'); return $('#' + (s === 'in' ? 'sp-in' : s === 'basis' ? 'sp-basis' : 'sp-' + s), grid); }
+    function rijenVan(stap) { return (stap.getAttribute('data-items') || '').split(' ').filter(Boolean).map(function (n) { return $('#pk-' + n, grid); }).filter(Boolean); }
+    function toon(aan) {                              // aan: lijst van elementen die oplichten, of null
+      rijen.concat(stappen).forEach(function (e) { e.classList.toggle('is-on', !!aan && aan.indexOf(e) >= 0); });
+      grid.classList.toggle('is-kiezen', !!aan);
+    }
+    function voorRij(rij) { var s = stapVan(rij); return s ? [rij, s] : [rij]; }
+    function voorStap(stap) { return [stap].concat(rijenVan(stap)); }
+    function herstel() { if (vast) toon(vast.soort === 'rij' ? voorRij(vast.el) : voorStap(vast.el)); else toon(null); }
+    function knoppen() { rijen.concat(stappen).forEach(function (e) { var k = $(e.classList.contains('ws-pk-rij') ? '.ws-pk-kies' : '.ws-sp-kies', e); if (k) k.setAttribute('aria-pressed', vast && vast.el === e ? 'true' : 'false'); }); }
+    function kies(soort, el) {
+      if (vast && vast.el === el) vast = null; else vast = { soort: soort, el: el };
+      herstel(); knoppen();
+      if (live) {
+        if (!vast) live.textContent = '';
+        else if (soort === 'rij') { var s = stapVan(el); live.textContent = $('.ws-pk-nr', el).textContent + ' ' + $('.ws-pk-kies', el).textContent + (s ? ': ' + (s.id === 'sp-basis' ? 'ook inbegrepen' : s.id === 'sp-in' ? 'de zij-ingang' : 'stap ' + $('.ws-sp-l', s).textContent) + ' in het voorbeeldspoor.' : ''); }
+        else live.textContent = 'Stap ' + $('.ws-sp-l', el).textContent + ': onderdelen ' + (el.getAttribute('data-items') || '').split(' ').join(', ') + '.';
+      }
+    }
+    // de naam van elke regel en de letter van elke stap worden knoppen
+    rijen.forEach(function (r) {
+      var h = $('.ws-pk-naam', r), b = mk('button', 'ws-pk-kies', h.textContent);
+      b.type = 'button'; b.setAttribute('aria-controls', 'spoor'); b.setAttribute('aria-pressed', 'false');
+      h.textContent = ''; h.appendChild(b);
+      b.addEventListener('click', function () { kies('rij', r); });
+      r.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') toon(voorRij(r)); });
+      r.addEventListener('pointerleave', herstel);
+      b.addEventListener('focus', function () { toon(voorRij(r)); });
+      b.addEventListener('blur', herstel);
+    });
+    stappen.forEach(function (s) {
+      var l = $('.ws-sp-l', s), b = mk('button', 'ws-sp-kies ws-sp-l', l.textContent);
+      b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+      b.setAttribute('aria-label', (s.id === 'sp-basis' ? 'Ook inbegrepen' : 'Stap ' + l.textContent) + ': toon de onderdelen');
+      l.parentNode.replaceChild(b, l);
+      b.addEventListener('click', function () { kies('stap', s); });
+      s.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') toon(voorStap(s)); });
+      s.addEventListener('pointerleave', herstel);
+      b.addEventListener('focus', function () { toon(voorStap(s)); });
+      b.addEventListener('blur', herstel);
+    });
+    // ankerlinks: op een groot scherm staan lijst en spoor naast elkaar, dus kiezen in plaats van springen
+    grid.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#pk-"],a[href^="#sp-"]');
+      if (!a || !groot.matches) return;
+      var doel = $(a.getAttribute('href'), grid); if (!doel) return;
+      e.preventDefault();
+      if (doel.classList.contains('ws-pk-rij')) kies('rij', doel); else kies('stap', doel);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vast) { vast = null; herstel(); knoppen(); if (live) live.textContent = ''; } });
+
+    // het uitprinten
+    var typ = $('[data-ws-pk-typ]', grid), prints = $$('.ws-pk-print', grid);
+    if (reduce || !typ || !('IntersectionObserver' in window)) { grid.classList.add('is-klaar'); return; }
+    var tekst = typ.textContent;
+    typ.setAttribute('aria-label', tekst);
+    grid.classList.add('is-wacht');
+    var io = new IntersectionObserver(function (es) {
+      if (!es.some(function (x) { return x.isIntersecting; })) return;
+      io.disconnect();
+      var term = $('.ws-pk-term', grid); if (term) term.setAttribute('aria-busy', 'true');
+      typ.textContent = ''; grid.classList.remove('is-wacht'); grid.classList.add('is-printen');
+      prints.forEach(function (p) { p.style.opacity = '0'; p.style.transform = 'translateY(4px)'; });
+      var i = 0;
+      (function tik() {
+        if (i <= tekst.length) { typ.textContent = tekst.slice(0, i++); setTimeout(tik, 30); return; }
+        prints.forEach(function (p, k) { setTimeout(function () { p.style.opacity = ''; p.style.transform = ''; }, 120 + k * 50); });
+        setTimeout(function () { grid.classList.remove('is-printen'); grid.classList.add('is-klaar'); if (term) term.setAttribute('aria-busy', 'false'); }, 120 + prints.length * 50 + 200);
+      })();
+    }, { threshold: 0.3 });
+    io.observe($('.ws-pk-term', grid) || grid);
+  });
+
+  /* ============================================================
+     3b. HERO — de wisselende kop (27/11/2026)
+         "Website laten maken" blijft staan; de regel eronder wisselt om
+         de 4 seconden, teken voor teken via de tekenladder (# + : dan
+         . - + #), zoals het wisselwoord op de home. De tekens staan niet
+         als tekst in de h1 (pseudo-element met attr(data-c)): voor Google
+         en schermlezers blijft de kop "Website laten maken die voor je
+         werkt." Op de gsm staat de wisselregel op twee regels; het teken |
+         in data-woorden is de plaats waar hij daar breekt.
+         Pauzeert buiten beeld en in een verborgen tabblad. Minder
+         beweging of geen JS: de vaste kop.
+     ============================================================ */
+  safe(function () {
+    var kop = $('.ws-kop'), wis = kop && $('.ws-wissel', kop);
+    if (!wis || reduce) return;
+    var lijst = (wis.getAttribute('data-woorden') || '').split(';').filter(Boolean);
+    if (lijst.length < 2) return;
+    var STAP = 42, SCHUIF = 30, HOUD = 4000;   // tijd per tekentrede, vertraging per volgende letter, om de 4 s een nieuwe kop
+
+    function Rij(el, woorden) {
+      this.w = woorden; this.max = 0; this.cel = []; this.nuC = []; this.nuK = []; this.toon = woorden[0]; this.naar = ''; this.plan = null;
+      for (var i = 0; i < woorden.length; i++) this.max = Math.max(this.max, woorden[i].length);
+      for (i = 0; i < this.max; i++) { var s = document.createElement('span'); s.className = 'ws-t'; s.setAttribute('data-c', ''); el.appendChild(s); this.cel.push(s); this.nuC.push(''); this.nuK.push('ws-t'); }
+      this.schrijf(this.toon);
+    }
+    Rij.prototype.zet = function (k, c, kl) {
+      if (this.nuC[k] !== c) { this.nuC[k] = c; this.cel[k].setAttribute('data-c', c); }
+      if (this.nuK[k] !== kl) { this.nuK[k] = kl; this.cel[k].className = kl; }
+    };
+    Rij.prototype.schrijf = function (w) { for (var k = 0; k < this.max; k++) this.zet(k, w.charAt(k), 'ws-t'); };
+    /* per plaats: het oude teken zakt de ladder af, het nieuwe klimt op tot de letter; een letter die blijft, blijft staan */
+    Rij.prototype.begin = function (i) {
+      var van = this.toon, nw = this.w[i], n = Math.max(van.length, nw.length), p = [];
+      for (var k = 0; k < n; k++) {
+        var a = van.charAt(k), b = nw.charAt(k), q;
+        if (a && a === b) { p.push(null); continue; }
+        q = a && a !== ' ' ? ['#', '+', ':'] : [a || '', a || '', a || ''];
+        if (b && b !== ' ') q.push('.', '-', '+', '#', b); else q.push(b || ' ');
+        q.letter = !!b && b !== ' ';
+        p.push(q);
+      }
+      this.plan = p; this.naar = nw;
+    };
+    Rij.prototype.stap = function (t) {
+      if (!this.plan) return true;
+      var klaar = true;
+      for (var k = 0; k < this.plan.length; k++) {
+        var q = this.plan[k]; if (!q) continue;
+        var j = Math.floor((t - k * SCHUIF) / STAP), c, kl = 'ws-t';
+        if (j < 0) { c = this.toon.charAt(k); klaar = false; }
+        else if (j >= q.length - 1) c = q[q.length - 1];
+        else { c = q[j]; klaar = false; if (c && c !== ' ') kl += (q.letter && j === q.length - 2) ? ' is-kop' : ' is-ruis'; }
+        this.zet(k, c, kl);
+      }
+      if (klaar) this.af();
+      return klaar;
+    };
+    Rij.prototype.af = function () { if (!this.plan) return; this.plan = null; this.toon = this.naar; this.schrijf(this.toon); };
+
+    // computer en tablet: één regel. Gsm: twee regels (zie CSS: .ws-wd en .ws-wg)
+    var d = mk('span', 'ws-wd'), g = mk('span', 'ws-wg'), g1 = mk('span', 'ws-wr'), g2 = mk('span', 'ws-wr');
+    g.appendChild(g1); g.appendChild(g2); wis.appendChild(d); wis.appendChild(g);
+    var rijen = [
+      new Rij(d, lijst.map(function (s) { return s.replace('|', ''); })),
+      new Rij(g1, lijst.map(function (s) { return s.split('|')[0].replace(/\s+$/, ''); })),
+      new Rij(g2, lijst.map(function (s) { return s.split('|')[1] || ''; }))
+    ];
+    kop.classList.add('is-live');
+
+    var nu = 0, t0 = 0, raf = 0, timer = 0, bezig = false, vis = true, shown = document.visibilityState !== 'hidden';
+    function actief() { return vis && shown; }
+    function stap(ts) {
+      raf = 0;
+      var klaar = true;
+      for (var i = 0; i < rijen.length; i++) if (!rijen[i].stap(ts - t0)) klaar = false;
+      if (klaar) { bezig = false; return; }
+      raf = requestAnimationFrame(stap);
+    }
+    function wissel() {
+      timer = 0;
+      if (!actief()) return;
+      nu = (nu + 1) % lijst.length;
+      for (var i = 0; i < rijen.length; i++) rijen[i].begin(nu);
+      bezig = true; t0 = performance.now(); raf = requestAnimationFrame(stap);
+      timer = setTimeout(wissel, HOUD);                         // vaste maat: om de 4 s een nieuwe kop
+    }
+    function volgende() { clearTimeout(timer); timer = 0; if (actief()) timer = setTimeout(wissel, HOUD); }
+    function sync() {
+      if (actief()) { if (!timer) volgende(); return; }
+      clearTimeout(timer); timer = 0;
+      // pauze midden in een wissel: meteen de nieuwe kop, geen halve tekens laten staan
+      if (bezig) { if (raf) cancelAnimationFrame(raf); raf = 0; bezig = false; for (var i = 0; i < rijen.length; i++) rijen[i].af(); }
+    }
+    watch(kop, function (on) { vis = on; sync(); });
+    document.addEventListener('visibilitychange', function () { shown = document.visibilityState !== 'hidden'; sync(); });
+    volgende();
+  });
+
+  /* ============================================================
      3. HERO — de bouwtafel: blauwdruk, inkleuren, gsm, live
         De eerste ronde speelt met CSS (ook zonder JS). JS gaat daarna
         langs de andere klanten, pauzeert buiten beeld en op vraag.

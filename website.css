@@ -53,7 +53,88 @@ body[data-skin="v2"]{--ws-out:cubic-bezier(.2,.7,.2,1);--ws-io:cubic-bezier(.65,
 .ws-bp text{font:600 var(--fs) var(--mono);letter-spacing:.06em;fill:var(--ws-lijn)}
 
 /* ═════════════════ HERO ═════════════════ */
-.ws-hero{position:relative;padding:18px 0 56px;background:transparent}
+/* Zwarte hero (27/11/2026, Martijn): zwart tot tegen de bovenrand achter het menu, onderaan zacht open naar het marineblauw
+   van de pagina, zoals de hero van de home (hero-planeet.css). --ws-menu = de ruimte van het vaste menu (86 px, 74 px tot 560 px). */
+.ws-hero{--ws-menu:86px;position:relative;isolation:isolate;margin-top:calc(var(--ws-menu) * -1);padding:calc(var(--ws-menu) + 10px) 0 0;
+  background:#000}
+/* De stippenbox loopt over bijna de volledige breedte van het scherm, met een smalle rand (--ws-rand) aan de zijkanten en ronde
+   hoeken (28/11/2026, Martijn). De kop staat in een .wrap en begint daardoor
+   op dezelfde lijn als de navigatiebalk; de vormen van de bolletjes volgen die lijn ook (website.js, maakVormen).
+   De stippenbox: een groot vlak met ronde hoeken vol kleine bolletjes, donkerblauw bovenaan, donkergroen onderaan.
+   website.js (deel 3a) tekent en beweegt ze op het canvas. Zonder JavaScript tekenen ::before en ::after dezelfde overgang stil. */
+.ws-box{--ws-b:#1f4f9e;--ws-g:#12764c;--ws-rand:16px;position:relative;overflow:hidden;margin:0 auto;
+  width:calc(100% - var(--ws-rand) * 2);height:clamp(440px,calc(100vh - var(--ws-menu) - 56px),700px);height:clamp(440px,calc(100svh - var(--ws-menu) - 56px),700px);
+  border-radius:22px;background:linear-gradient(180deg,#040a17 0%,#030a12 50%,#03100b 100%);
+  box-shadow:inset 0 0 0 1px rgba(160,195,235,.1)}
+.ws-box::before,.ws-box::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-size:6px 6px;background-position:center}
+.ws-box::before{background-image:radial-gradient(circle,var(--ws-b) 0,var(--ws-b) .9px,transparent 1.4px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 34%,transparent 62%);mask-image:linear-gradient(180deg,#000 0,#000 34%,transparent 62%)}
+.ws-box::after{background-image:radial-gradient(circle,var(--ws-g) 0,var(--ws-g) .9px,transparent 1.4px);
+  -webkit-mask-image:linear-gradient(0deg,#000 0,#000 34%,transparent 62%);mask-image:linear-gradient(0deg,#000 0,#000 34%,transparent 62%)}
+.ws-box.is-live::before,.ws-box.is-live::after{display:none}
+.ws-dots{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block}
+/* De video achter de bolletjes (28/11/2026, Martijn): een netwerk van lijnen en punten (bron 113367-697718066_medium.mp4).
+   Webversies in assets/websites/websites-netwerk-* (gemaakt met _websites-2026-11/tools/maak-netwerk.sh): naadloze lus van 10 s,
+   al grijs gezet met een zwarte achtergrond (alleen de lijnen blijven licht). Het blauw (boven) en groen (onder) van de bolletjes komt erover met ::before, zodat hij bij de pagina
+   past en de bolletjes de hoofdrol houden. Eerst staat het stille beeld (picture); website.js (deel 3c) start de video pas als
+   de hero in beeld is en laat hem dan invloeien. Zonder JS of met minder beweging blijft het stille beeld staan. */
+.ws-foto{position:absolute;inset:0;z-index:0;overflow:hidden;background:#000}
+.ws-foto img,.ws-doek{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+/* De video zelf is onzichtbaar en piepklein: website.js (deel 3c) tekent zijn beelden op het canvas .ws-doek. Zo zet de browser er
+   geen eigen knoppen op (Opera toonde bovenaan een pop-outknop) en kan niemand hem eruit slepen. */
+.ws-video{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
+.ws-doek{opacity:0;transition:opacity .9s ease}
+.ws-doek.is-aan{opacity:1}
+.ws-foto::before{content:"";position:absolute;inset:0;z-index:1;mix-blend-mode:color;
+  background:linear-gradient(180deg,#1b3f86 0%,#17477a 42%,#125c50 68%,#0f6a45 100%)}
+.ws-foto::after{content:"";position:absolute;inset:0;z-index:2;
+  background:
+    radial-gradient(120% 90% at 60% 50%,rgba(0,0,0,0) 0%,rgba(0,0,0,.22) 55%,rgba(0,0,0,.55) 100%),
+    linear-gradient(90deg,rgba(2,6,14,.6) 0%,rgba(2,6,14,.2) 42%,rgba(2,6,14,0) 64%)}
+/* gsm: de titel staat bovenaan over de volle breedte, dus daar donkerder van boven naar onder in plaats van van links */
+@media (max-width:760px){
+  .ws-foto::after{background:
+    linear-gradient(180deg,rgba(2,6,14,.7) 0%,rgba(2,6,14,.55) 34%,rgba(2,6,14,.12) 52%,rgba(2,6,14,0) 64%),
+    radial-gradient(130% 80% at 50% 60%,rgba(0,0,0,0) 0%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.55) 100%)}
+}
+/* De kop in de box (27/11/2026): JetBrains Mono, wit, linksboven op de donkere muur van de foto, zoals de kop van de home-hero.
+   Boven de bolletjes (z-index 2); de muis werkt er gewoon doorheen op de bolletjes. */
+.ws-kop{position:absolute;z-index:2;left:0;right:0;top:clamp(28px,4.2vw,64px)}
+/* het label boven de kop is het kruimelpad: klein, in mono, zonder icoon. "Diensten" gedempt, "Websites" licht. */
+.ws-label{display:flex;align-items:center;gap:.9em;margin:0 0 clamp(18px,2vw,30px);white-space:nowrap;
+  font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:#7f91a6}
+.ws-label a{color:inherit;text-decoration:none;transition:color .2s ease}
+.ws-label a:hover{color:#f3f6fa}
+.ws-label [aria-hidden]{color:#4d5d72;letter-spacing:0}
+.ws-label [aria-current]{color:#dbe3ec}
+.ws-titel{margin:0;max-width:none;font-family:var(--mono);font-weight:500;color:#f3f6fa;-webkit-text-fill-color:currentColor;
+  font-size:clamp(36px,4.1vw,62px);line-height:1.06;letter-spacing:-.035em;
+  font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;text-shadow:0 2px 26px rgba(0,4,12,.55)}
+/* de zin onder de kop: mono, zacht wit, zoals de zin in de hero van de home (hero-planeet.css, .hc-c-zin) */
+.ws-zin{margin:clamp(18px,2vw,28px) 0 0;max-width:52ch;font-family:var(--mono);font-size:17px;line-height:1.65;font-weight:400;
+  letter-spacing:-.01em;color:#c6d0db;text-wrap:pretty;font-variant-ligatures:none;text-shadow:0 1px 18px rgba(0,4,12,.6)}
+.ws-br-g{display:none}
+/* de wisselende regel (website.js, deel 3b): zonder JS of met minder beweging staat de vaste tekst er */
+.ws-wissel{display:none}
+.ws-kop.is-live .ws-wissel{display:inline}
+.ws-kop.is-live .ws-vast{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.ws-wd,.ws-wr{white-space:pre}
+.ws-wg{display:none}
+.ws-t::before{content:attr(data-c)}
+.ws-t.is-ruis{color:#5a7fb5}
+.ws-t.is-kop{color:#43b581}
+@media (forced-colors:active){.ws-t.is-ruis,.ws-t.is-kop{color:CanvasText}}
+@media (max-width:760px){
+  .ws-titel{font-size:clamp(29px,10.4vw,44px);line-height:1.08}
+  .ws-zin{font-size:15px;line-height:1.6;margin-top:16px}
+  .ws-br-g{display:inline}
+  .ws-wd{display:none}
+  .ws-wg{display:inline}
+  .ws-wg .ws-wr{display:block;min-height:1.08em}
+  .ws-label{font-size:10.5px;letter-spacing:.2em}
+}
+@media (forced-colors:active){.ws-box{border:1px solid CanvasText}}
+@media (max-width:560px){.ws-hero{--ws-menu:74px}}
 .ws-hero:focus{outline:none}
 .ws-crumb{font-size:13.5px;color:var(--dim);margin:0 0 26px}
 .ws-crumb a{color:var(--mid);text-decoration:none}
@@ -444,7 +525,9 @@ html:not(.js) .ws-sl.is-js li,html:not(.js) .ws-steps.is-js .ws-step{opacity:1;t
 /* ═════════════════ GSM ═════════════════ */
 @media (max-width:760px){
   .sec.ws-doet,.sec.ws-plat,.sec.ws-werk,.sec.ws-meet,.sec.ws-prijs,.sec.ws-stap,.sec.ws-faq{padding:80px 0}
-  .ws-hero{padding:6px 0 72px}
+  .ws-box{--ws-rand:10px;border-radius:18px;height:clamp(420px,calc(100vh - var(--ws-menu) - 40px),680px);height:clamp(420px,calc(100svh - var(--ws-menu) - 40px),680px)}
+  .ws-hero{padding:calc(var(--ws-menu) + 4px) 0 0;
+    background:#000}
   .ws-crumb{margin-bottom:18px}
   .ws-h1{font-size:clamp(34px,10.4vw,46px);letter-spacing:-.045em;margin-bottom:20px}
   .ws-lede{font-size:16.5px}
@@ -500,4 +583,207 @@ html:not(.js) .ws-sl.is-js li,html:not(.js) .ws-steps.is-js .ws-step{opacity:1;t
   .ws-who-b{padding:8px 10px 9px;font-size:13px}
   .ws-bk{padding:18px 14px 14px}
   .ws-bk-days span{padding:7px 8px;font-size:13px}
+}
+
+/* ═════════════════ ECHT WERK (28/11/2026): carousel van zes klantensites ═════════════════
+   Een rij donkere kaarten die traag en eindeloos naar links schuift (website.js, deel 3d). Elke kaart: de naam groot in mono,
+   soort zaak en gemeente, de echte site op een laptop en een gsm, en onderaan een balk met wat we bouwden. Elke kaart linkt
+   naar de case op Portfolio. Stilstaan bij muis of toetsenbord; slepen met de muis of vegen op de gsm.
+   Zonder JS of met minder beweging: een gewone rij die je zelf horizontaal scrolt. */
+/* dicht onder de hero (28/11/2026, Martijn): de hero stopt zonder ruimte onder de box; het zwart loopt hier zacht over in het
+   marineblauw van de pagina, zodat er geen harde rand is */
+.ws-car{position:relative;padding:clamp(40px,4.4vw,64px) 0 clamp(64px,7vw,104px);overflow:hidden;
+  background:linear-gradient(180deg,#000 0,rgba(0,0,0,.82) 90px,rgba(0,0,0,.4) 200px,rgba(0,0,0,0) 320px)}
+.ws-car-kop{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.ws-car-label{display:flex;align-items:center;gap:.9em;margin:0 0 clamp(16px,1.8vw,24px);font-family:var(--mono);font-size:12px;font-weight:400;
+  letter-spacing:.24em;text-transform:uppercase;color:#7f91a6}
+.ws-car-label span{color:#4d5d72;letter-spacing:0}
+.ws-car-h2{margin:0;font-family:var(--mono);font-weight:500;color:#f3f6fa;-webkit-text-fill-color:currentColor;font-size:clamp(30px,3.4vw,48px);
+  line-height:1.08;letter-spacing:-.035em;font-variant-ligatures:none}
+.ws-car-lede{margin:16px 0 0;max-width:56ch;font-family:var(--mono);font-size:16px;line-height:1.65;color:#aebccb;font-variant-ligatures:none}
+.ws-car-alle{display:inline-flex;align-items:center;gap:8px;padding:10px 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;color:#aebccb;text-decoration:none;white-space:nowrap}
+.ws-car-alle svg{width:14px;height:14px;transition:transform .25s ease}
+.ws-car-alle:hover{color:#f3f6fa}
+.ws-car-alle:hover svg{transform:translateX(3px)}
+/* de baan: zonder JS een gewone horizontale scroll */
+.ws-car-baan{margin-top:clamp(36px,4vw,56px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.ws-car-baan::-webkit-scrollbar{display:none}
+.ws-car-rij{display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;margin:0;padding:6px max(16px,calc((100vw - 1180px) / 2 + 32px)) 10px;list-style:none}
+.ws-car.is-live .ws-car-baan{overflow:hidden;cursor:grab;touch-action:pan-y}
+.ws-car.is-live .ws-car-baan.is-slepen{cursor:grabbing}
+.ws-car.is-live .ws-car-rij{will-change:transform}
+/* een kaart */
+.ws-car-kaart{flex:0 0 auto;width:clamp(290px,36vw,520px);margin:0}
+.ws-car-link{position:relative;display:block;aspect-ratio:16/11;overflow:hidden;border-radius:16px;color:inherit;text-decoration:none;isolation:isolate;
+  background:
+    radial-gradient(120% 90% at 100% 0%,rgba(47,116,224,.22),rgba(47,116,224,0) 60%),
+    radial-gradient(90% 80% at 0% 100%,rgba(31,158,95,.16),rgba(31,158,95,0) 60%),
+    linear-gradient(160deg,#0d1626 0%,#070b13 100%);
+  box-shadow:inset 0 0 0 1px rgba(160,195,235,.12);transition:box-shadow .3s ease,transform .45s cubic-bezier(.22,1,.36,1)}
+.ws-car-link::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(150,190,235,.16) 0,rgba(150,190,235,.16) .9px,transparent 1.4px);background-size:9px 9px;
+  -webkit-mask-image:linear-gradient(110deg,#000 0%,transparent 55%);mask-image:linear-gradient(110deg,#000 0%,transparent 55%)}
+.ws-car-meta{position:absolute;left:clamp(16px,1.9vw,26px);top:clamp(14px,1.6vw,22px);z-index:3;font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.16em;text-transform:uppercase;color:#7f91a6;white-space:nowrap;right:clamp(16px,1.9vw,26px);overflow:hidden;text-overflow:ellipsis}
+.ws-car-nr{position:absolute;left:clamp(8px,1vw,14px);bottom:44px;z-index:0;font-family:var(--mono);font-weight:600;font-size:clamp(110px,13vw,190px);
+  line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(160,195,235,.1);font-variant-ligatures:none;user-select:none}
+.ws-car-naam{position:absolute;left:clamp(16px,1.9vw,26px);top:clamp(42px,4.4vw,62px);z-index:3;margin:0;max-width:52%;
+  font-family:var(--mono);font-weight:600;font-size:clamp(24px,2.8vw,40px);line-height:.98;letter-spacing:-.04em;text-transform:uppercase;
+  color:#f3f6fa;-webkit-text-fill-color:currentColor;font-variant-ligatures:none;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.ws-car-dom{position:absolute;left:clamp(16px,1.9vw,26px);bottom:62px;z-index:3;font-family:var(--mono);font-size:12px;color:#9dbcf0;letter-spacing:.02em}
+/* de toestellen: laptop rechts (loopt over de rand), gsm ervoor */
+.ws-car-toestel{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ws-car-laptop{position:absolute;right:-7%;bottom:58px;width:64%;aspect-ratio:16/10;border-radius:10px 10px 4px 4px;overflow:hidden;
+  border:5px solid #0f1520;background:#0f1520;box-shadow:0 24px 50px -12px rgba(0,0,0,.7),0 0 0 1px rgba(160,195,235,.14);
+  transform:perspective(1200px) rotateY(-14deg) rotateX(4deg);transform-origin:100% 50%;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ws-car-gsm{position:absolute;right:42%;bottom:48px;width:17%;aspect-ratio:390/844;border-radius:13px;overflow:hidden;border:3px solid #0f1520;
+  background:#0f1520;box-shadow:0 18px 36px -8px rgba(0,0,0,.75),0 0 0 1px rgba(160,195,235,.16);transform:rotate(-4deg);
+  transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ws-car-laptop img,.ws-car-gsm img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* de balk onderaan */
+.ws-car-voet{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;height:44px;
+  padding:0 clamp(16px,1.9vw,26px);background:rgba(8,12,20,.86);border-top:1px solid rgba(160,195,235,.1);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ws-car-wat{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:#aebccb}
+.ws-car-case{flex:none;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7f91a6;
+  transition:color .25s ease}
+.ws-car-case svg{width:13px;height:13px;transition:transform .25s ease}
+/* hover en focus */
+.ws-car-link:hover,.ws-car-link:focus-visible{box-shadow:inset 0 0 0 1px rgba(157,188,240,.34)}
+.ws-car-link:hover .ws-car-laptop,.ws-car-link:focus-visible .ws-car-laptop{transform:perspective(1200px) rotateY(-8deg) rotateX(2deg) translateY(-4px)}
+.ws-car-link:hover .ws-car-gsm,.ws-car-link:focus-visible .ws-car-gsm{transform:rotate(-2deg) translateY(-6px)}
+.ws-car-link:hover .ws-car-case,.ws-car-link:focus-visible .ws-car-case{color:#f3f6fa}
+.ws-car-link:hover .ws-car-case svg{transform:translateX(3px)}
+.ws-car-link:focus-visible{outline:2px solid #9dbcf0;outline-offset:3px}
+.ws-car-baan.is-slepen .ws-car-link{pointer-events:none}
+@media (max-width:560px){
+  .ws-car-kaart{width:84vw}
+  .ws-car-meta{font-size:9.5px;letter-spacing:.12em}
+  .ws-car-wat{font-size:10px;letter-spacing:.08em}
+  .ws-car-case span,.ws-car-case{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ws-car-laptop,.ws-car-gsm,.ws-car-link{transition:none}
+  .ws-car-baan{scroll-snap-type:x mandatory}
+  .ws-car-kaart{scroll-snap-align:center}
+}
+@media (forced-colors:active){
+  .ws-car-link{border:1px solid CanvasText}
+  .ws-car-nr{display:none}
+}
+
+/* ═════════════════ WAT JE KRIJGT (28/11/2026): het manifest van Online groeien + het spoor van één klant ═════════════════
+   Links een terminalvenster: de 12 onderdelen als regels met "inbegrepen", het totaal, de voorwaarden, de knop en de
+   uitbreidingen. Rechts het spoor: één verzonnen klant van jouw zaak, van Google tot het reviewverzoek; bij elke stap staan de
+   nummers van de onderdelen die dat doen. Kies je een regel, dan licht de stap op, en omgekeerd (website.js, deel 3e).
+   Het enige bewegende ding: het venster print zich één keer uit als het in beeld komt. Zonder JS staat alles er meteen en
+   werken de ankerlinks met :target. De kop gebruikt de stijl van Echt werk (.ws-car-label, .ws-car-h2, .ws-car-lede). */
+.ws-pk{position:relative;padding:clamp(24px,3vw,48px) 0 clamp(72px,8vw,120px)}
+.ws-pk-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);column-gap:clamp(24px,3vw,40px);row-gap:28px;align-items:start;
+  margin-top:clamp(32px,3.6vw,48px)}
+/* het venster */
+.ws-pk-term{position:relative;border-radius:12px;overflow:hidden;background:#060b16;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 80px -30px rgba(0,0,0,.7)}
+.ws-pk-term::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,#2f74e0,#1f9e5f)}
+.ws-pk-bar{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;min-height:40px;padding:8px clamp(16px,2vw,24px);
+  border-bottom:1px solid rgba(255,255,255,.08);font-family:var(--mono);font-size:12px;color:#7f8ba0}
+.ws-pk-file{overflow-wrap:anywhere}
+.ws-pk-prijs{color:#c9d2e3}
+.ws-pk-prijs b,.ws-pk-totaal b{font-weight:600;color:#f3f6fa}
+.ws-pk-body{padding:clamp(18px,2.2vw,26px) clamp(16px,2.2vw,28px) clamp(20px,2.4vw,28px);font-family:var(--mono);font-size:14px;line-height:1.7;
+  color:#c9d2e3;font-variant-ligatures:none}
+.ws-pk-body p{margin:0}
+.ws-pk-cmd{color:#f3f6fa}
+.ws-pk-dollar{color:#43b581}
+.ws-pk-cursor{display:inline-block;width:.6em;height:1.1em;margin-left:2px;vertical-align:-.18em;background:#c9d2e3;opacity:0}
+.ws-pk-com{color:#7a869c}
+.ws-pk-body>.ws-pk-com{margin-top:4px}
+/* de regels */
+.ws-pk-lijst{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid rgba(255,255,255,.06)}
+.ws-pk-rij{position:relative;display:grid;grid-template-columns:3ch auto minmax(16px,1fr) auto;column-gap:12px;align-items:baseline;margin:0;
+  padding:10px 10px 10px 12px;border-bottom:1px solid rgba(255,255,255,.05);transition:background-color .15s ease,opacity .15s ease}
+.ws-pk-rij::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#43b581;opacity:0;transition:opacity .15s ease}
+.ws-pk-nr{color:#5f6b80;font-size:12px}
+.ws-pk-naam{margin:0;font-family:var(--mono);font-size:14px;font-weight:500;line-height:1.5;color:#f3f6fa;letter-spacing:-.01em}
+.ws-pk-kies{all:unset;cursor:pointer;color:inherit;font:inherit}
+.ws-pk-kies:focus-visible{outline:2px solid #43b581;outline-offset:2px;border-radius:2px}
+.ws-pk-pt{align-self:center;height:0;border-bottom:1px dotted rgba(255,255,255,.18)}
+.ws-pk-st{font-size:12px;color:rgba(67,181,129,.85)}
+.ws-pk-zin{grid-column:2/-1;font-size:13px;line-height:1.6;color:#9aa7bd}
+.ws-pk-naar{grid-column:2/-1;justify-self:start;margin-top:2px;font-size:11px;letter-spacing:.04em;color:#7a869c;text-decoration:none}
+.ws-pk-naar:hover,.ws-pk-naar:focus-visible{color:#9dbcf0;text-decoration:underline;text-underline-offset:3px}
+.ws-pk-rij.is-on,.ws-pk-rij:target{background:rgba(255,255,255,.035)}
+.ws-pk-rij.is-on::before,.ws-pk-rij:target::before{opacity:1}
+.ws-pk-grid.is-kiezen .ws-pk-rij:not(.is-on){opacity:.6}
+/* totaal, knop, uitbreidingen */
+.ws-pk-tot,.ws-pk-ext{margin-top:18px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.14)}
+.ws-pk-totaal{display:flex;flex-wrap:wrap;gap:4px 22px;color:#f3f6fa}
+.ws-pk-totaal span:first-child{color:#43b581}
+.ws-pk-feiten{display:flex;flex-wrap:wrap;margin-top:6px!important;font-size:12.5px;color:#9aa7bd}
+.ws-pk-feiten span+span::before{content:"·";margin:0 .8em;color:#4d5d72}
+.ws-pk-cta{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:16px}
+.ws-pk-btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:-.01em}
+.ws-pk-btn svg{width:16px;height:16px}
+.ws-pk-btn:focus-visible{outline:2px solid #9dbcf0;outline-offset:3px}
+.ws-pk-uit{display:grid;grid-template-columns:auto minmax(16px,1fr) auto;column-gap:12px;align-items:baseline;font-size:13.5px}
+.ws-pk-uit a,.ws-sp a{color:#9dbcf0;text-decoration:underline;text-decoration-color:rgba(157,188,240,.4);text-underline-offset:3px}
+.ws-pk-uit a:hover,.ws-sp a:hover{color:#f3f6fa}
+/* het spoor */
+.ws-sp{margin:0;font-family:var(--mono);font-variant-ligatures:none}
+.ws-sp-kop{margin:0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c9d2e3}
+.ws-sp-sub{margin:6px 0 16px;font-size:13px;line-height:1.6;color:#8a96ab}
+.ws-sp-stappen{list-style:none;margin:0;padding:0}
+.ws-sp-stap{position:relative;margin:0 0 16px;padding:12px 14px;border-radius:8px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(6,11,22,.55);transition:opacity .15s ease,border-color .15s ease,background-color .15s ease}
+.ws-sp-stappen .ws-sp-stap::after{content:"";position:absolute;left:22px;bottom:-17px;width:1px;height:16px;background:rgba(255,255,255,.18)}
+.ws-sp-stappen .ws-sp-stap:last-child::after{border-left:1px dashed rgba(255,255,255,.22);background:none}
+.ws-sp-top{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;font-size:11px;letter-spacing:.06em;color:#7a869c}
+.ws-sp-l{color:#c9d2e3;font-weight:600}
+.ws-sp-kies{all:unset;cursor:pointer;color:inherit;font:inherit}
+.ws-sp-kies:focus-visible{outline:2px solid #43b581;outline-offset:2px;border-radius:2px}
+.ws-sp-nrs a{font-size:11px;text-decoration:none;color:#7a869c;margin-right:4px}
+.ws-sp-nrs a:hover,.ws-sp-nrs a:focus-visible{color:#9dbcf0;text-decoration:underline}
+.ws-sp-stap p{margin:0;font-size:13.5px;line-height:1.55;color:#c9d2e3}
+.ws-sp-zij{border-style:dashed;margin-left:18px}
+.ws-sp-basis{border-color:rgba(255,255,255,.08);background:transparent}
+.ws-sp-basis p{font-size:12.5px;color:#9aa7bd}
+.ws-sp-stap.is-on,.ws-sp-stap:target{border-color:transparent;background:rgba(10,18,32,.9);
+  box-shadow:0 0 0 1px #2f74e0,0 0 0 1px #1f9e5f inset}
+.ws-sp-stap.is-on p,.ws-sp-stap:target p{color:#f3f6fa}
+.ws-pk-grid.is-kiezen .ws-sp-stap:not(.is-on){opacity:.5}
+/* het uitprinten (alleen met JS en zonder "minder beweging") */
+.ws-pk-grid.is-wacht .ws-pk-print{opacity:0;transform:translateY(4px)}
+.ws-pk-grid.is-wacht .ws-pk-typ{visibility:hidden}
+.ws-pk-print{transition:opacity .16s ease,transform .16s ease}
+.ws-pk-grid.is-printen .ws-pk-cursor,.ws-pk-grid.is-wacht .ws-pk-cursor{opacity:1;animation:wsPkCursor 1s steps(1) infinite}
+.ws-pk-grid.is-klaar .ws-pk-cursor{opacity:.7}
+@keyframes wsPkCursor{50%{opacity:0}}
+@media (max-width:900px){
+  .ws-pk-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .ws-pk-body{font-size:12.5px;line-height:1.6}
+  .ws-pk-rij{grid-template-columns:2.6ch minmax(0,1fr);padding:10px 6px 10px 10px}
+  .ws-pk-rij .ws-pk-pt,.ws-pk-rij .ws-pk-st{display:none}
+  .ws-pk-naam{font-size:13px}
+  .ws-pk-zin{font-size:12.5px}
+  .ws-pk-naar{display:inline-block;padding:8px 0 4px;font-size:11.5px}
+  .ws-pk-totaal{flex-direction:column;gap:2px}
+  .ws-pk-feiten{flex-direction:column}
+  .ws-pk-feiten span+span::before{content:none}
+  .ws-pk-cta{flex-direction:column;align-items:stretch}
+  .ws-pk-btn{justify-content:center;min-height:48px}
+  .ws-pk-uit{grid-template-columns:minmax(0,1fr)}
+  .ws-pk-uit .ws-pk-pt{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .ws-pk-rij,.ws-pk-rij::before,.ws-sp-stap,.ws-pk-print{transition:none}
+  .ws-pk-cursor{animation:none!important}
+}
+@media (forced-colors:active){
+  .ws-pk-term,.ws-sp-stap{border:1px solid CanvasText}
+  .ws-pk-rij.is-on,.ws-sp-stap.is-on{outline:2px solid Highlight}
 }
