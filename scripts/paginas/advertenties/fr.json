@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Gestion Google Ads pour votre entreprise | EM Launchpad",
-    "desc": "Nous créons et gérons vos Google Ads. Vous voyez de quelle annonce vient une demande ou une réservation. 200 € par mois en plus de Croissance en ligne, HTVA.",
+    "desc": "Nous créons et gérons vos Google Ads. Vous voyez de quelle annonce vient une demande ou une réservation. 250 € par mois en plus de Croissance en ligne, HTVA.",
     "ogtitle": "Google Ads : voyez quelle annonce vous amène vos clients",
     "service": "Gestion de publicités (Google Ads)",
     "service_type": "Gestion Google Ads",
@@ -25,7 +25,7 @@
     "lede": "Nous créons et gérons vos annonces. Quand une demande ou une réservation arrive via une annonce, votre fichier clients montre de quelle campagne et de quelle annonce elle vient. Pas seulement des clics, mais qui est devenu client.",
     "cta1": "Planifier une démo gratuite",
     "cta2": "Suivre une demande",
-    "facts": ["200 € par mois en plus de Croissance en ligne, HTVA", "Vous payez votre budget directement à Google", "Résiliable chaque mois"],
+    "facts": ["250 € par mois en plus de Croissance en ligne, HTVA", "Vous payez votre budget directement à Google", "Résiliable chaque mois"],
     "vis": {
       "label": "Exemple",
       "q": "peintre salon et cage d’escalier",
@@ -190,9 +190,9 @@
     "h2a": "Un montant fixe.",
     "h2b": "Votre budget va à Google.",
     "text": "Vous nous payez un montant fixe pour la gestion. Votre budget publicitaire, vous le payez vous-même à Google ou à Meta, et nous n’ajoutons rien dessus.",
-    "amount": "200 €",
+    "amount": "250 €",
     "per": "par mois, HTVA",
-    "plus": "En plus de Croissance en ligne (150 € par mois)",
+    "plus": "En plus de Croissance en ligne (200 € par mois)",
     "points": [
       "Création et gestion de vos annonces",
       "La source des demandes et réservations dans votre fichier clients",
@@ -200,7 +200,7 @@
       "Un rapport chaque mois",
       "Sans frais de démarrage, résiliable chaque mois"
     ],
-    "samen": "Avec Croissance en ligne : 350 € par mois, HTVA, plus votre budget publicitaire.",
+    "samen": "Avec Croissance en ligne : 500 € par mois, HTVA, plus votre budget publicitaire.",
     "cta": "Planifier une démo gratuite",
     "cta2": "Voir Croissance en ligne"
   },
@@ -209,7 +209,7 @@
     "h2a": "Bon à",
     "h2b": "savoir.",
     "items": [
-      {"q": "Combien coûte la gestion de publicités ?", "a": "200 € par mois, HTVA, en plus de [Croissance en ligne](Diensten#pakket-1) (150 € par mois). Il n’y a pas de frais de démarrage et c’est résiliable chaque mois. Votre budget publicitaire, vous le payez directement à Google ou à Meta."},
+      {"q": "Combien coûte la gestion de publicités ?", "a": "250 € par mois, HTVA, en plus de [Croissance en ligne](Diensten#pakket-1) (200 € par mois). Il n’y a pas de frais de démarrage et c’est résiliable chaque mois. Votre budget publicitaire, vous le payez directement à Google ou à Meta."},
       {"q": "De quel budget publicitaire ai-je besoin ?", "a": "Cela dépend de votre secteur, de votre région et du nombre de demandes que vous pouvez traiter. Nous le regardons ensemble pendant la démo gratuite. C’est vous qui choisissez le budget, et il ne change qu’avec votre accord."},
       {"q": "À qui appartient le compte Google Ads ?", "a": "À vous. Il est à votre nom et vous payez le budget avec votre propre carte. Nous recevons l’accès par une invitation, sans que vous partagiez de mot de passe. Si vous arrêtez, vous gardez votre compte et tout l’historique."},
       {"q": "Comment voir quelle demande vient d’une annonce ?", "a": "Quand une demande ou une réservation arrive via un formulaire ou l’agenda de notre plateforme, elle garde sa source : la campagne et l’annonce. Vous la voyez chez le client, dans votre fichier clients. Cela fonctionne quand le visiteur fait sa demande ou réserve sur la page vers laquelle mène l’annonce. C’est pourquoi vos annonces mènent à une page avec votre formulaire ou votre agenda."},

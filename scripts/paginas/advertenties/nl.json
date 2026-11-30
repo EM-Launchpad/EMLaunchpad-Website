@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Google Ads laten beheren voor je zaak | EM Launchpad",
-    "desc": "Wij zetten je Google Ads op en beheren ze. Je ziet welke aanvraag of boeking uit welke advertentie kwam. €200 per maand bovenop Online groeien, excl. btw.",
+    "desc": "Wij zetten je Google Ads op en beheren ze. Je ziet welke aanvraag of boeking uit welke advertentie kwam. €250 per maand bovenop Online groeien, excl. btw.",
     "ogtitle": "Google Ads: zie welke advertentie je klanten brengt",
     "service": "Advertentiebeheer (Google Ads)",
     "service_type": "Google Ads-beheer",
@@ -25,7 +25,7 @@
     "lede": "Wij zetten je advertenties op en beheren ze. Komt er via een advertentie een aanvraag of boeking binnen, dan zie je in je klantenoverzicht uit welke campagne en welke advertentie ze kwam. Niet alleen klikken, maar wie er klant werd.",
     "cta1": "Plan een gratis demo",
     "cta2": "Volg een aanvraag",
-    "facts": ["€200 per maand bovenop Online groeien, excl. btw", "Je budget betaal je rechtstreeks aan Google", "Maandelijks opzegbaar"],
+    "facts": ["€250 per maand bovenop Online groeien, excl. btw", "Je budget betaal je rechtstreeks aan Google", "Maandelijks opzegbaar"],
     "vis": {
       "label": "Voorbeeld",
       "q": "schilder living en traphal",
@@ -190,9 +190,9 @@
     "h2a": "Een vast bedrag.",
     "h2b": "Je budget gaat naar Google.",
     "text": "Je betaalt ons een vast bedrag voor het beheer. Je advertentiebudget betaal je zelf aan Google of Meta, wij rekenen daar niets op.",
-    "amount": "€200",
+    "amount": "€250",
     "per": "per maand, excl. btw",
-    "plus": "Bovenop Online groeien (€150 per maand)",
+    "plus": "Bovenop Online groeien (€200 per maand)",
     "points": [
       "Opzet en beheer van je advertenties",
       "De bron van aanvragen en boekingen in je klantenoverzicht",
@@ -200,7 +200,7 @@
       "Elke maand een rapport",
       "Geen opstartkost, maandelijks opzegbaar"
     ],
-    "samen": "Samen met Online groeien: €350 per maand, excl. btw, plus je advertentiebudget.",
+    "samen": "Samen met Online groeien: €500 per maand, excl. btw, plus je advertentiebudget.",
     "cta": "Plan een gratis demo",
     "cta2": "Bekijk Online groeien"
   },
@@ -209,7 +209,7 @@
     "h2a": "Goed om",
     "h2b": "te weten.",
     "items": [
-      {"q": "Wat kost advertentiebeheer?", "a": "€200 per maand, excl. btw, bovenop [Online groeien](Diensten#pakket-1) (€150 per maand). Er is geen opstartkost en het is maandelijks opzegbaar. Je advertentiebudget betaal je rechtstreeks aan Google of Meta."},
+      {"q": "Wat kost advertentiebeheer?", "a": "€250 per maand, excl. btw, bovenop [Online groeien](Diensten#pakket-1) (€200 per maand). Er is geen opstartkost en het is maandelijks opzegbaar. Je advertentiebudget betaal je rechtstreeks aan Google of Meta."},
       {"q": "Hoeveel advertentiebudget heb ik nodig?", "a": "Dat hangt af van je sector, je regio en hoeveel aanvragen je aankan. In de gratis demo bekijken we het samen. Jij kiest het budget, en het verandert alleen met jouw akkoord."},
       {"q": "Van wie is het Google Ads-account?", "a": "Van jou. Het staat op je naam en je betaalt het budget met je eigen betaalkaart. Wij krijgen toegang met een uitnodiging, zonder dat je een wachtwoord deelt. Stop je, dan hou je je account en alle historiek."},
       {"q": "Hoe zie ik welke aanvraag uit een advertentie kwam?", "a": "Komt een aanvraag of boeking binnen via een formulier of de agenda van ons platform, dan krijgt ze de bron mee: de campagne en de advertentie. Dat zie je bij de klant in je klantenoverzicht. Het werkt als de bezoeker aanvraagt of boekt op de pagina waar de advertentie naartoe leidt. Daarom laten we je advertenties landen op een pagina met je formulier of agenda erop."},

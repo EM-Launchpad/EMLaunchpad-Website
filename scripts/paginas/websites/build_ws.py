@@ -7,7 +7,7 @@ import io, re, json, html, sys, os
 # de hoofdmap van de site (drie mappen hoger dan dit script)
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')).replace(os.sep, '/') + '/'
 HERE = os.path.dirname(os.path.abspath(__file__))
-V_CSS, V_JS = '20261107a', '20261107a'
+V_CSS, V_JS = '20261107a', '20261124a'
 V_SKIN = '20260925a'          # home-redesign.css
 V_FX = '20261106a'
 FILE = 'Websites.html'
@@ -72,10 +72,17 @@ def head(L, lang, pre, s):
     g.append({'@type': 'Service', '@id': base + '#service', 'name': m['service'], 'serviceType': 'Web design', 'url': base,
               'description': m['desc'], 'provider': {'@id': site + '#business'},
               'areaServed': {'@type': 'Country', 'name': 'Belgium'},
-              'offers': {'@type': 'Offer', 'name': m['offer'], 'url': base + '#prijs', 'price': '150', 'priceCurrency': 'EUR',
-                         'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
-                         'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '150', 'priceCurrency': 'EUR', 'unitCode': 'MON',
-                                                'valueAddedTaxIncluded': False}}})
+              # 30/11/2026: gratis website (geen opstartkost, €100 per jaar) + Online groeien (€200 per maand)
+              'offers': [{'@type': 'Offer', 'name': m['offer_free'], 'description': m['offer_free_desc'], 'url': base + '#prijs',
+                          'price': '0', 'priceCurrency': 'EUR', 'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
+                          'priceSpecification': [{'@type': 'UnitPriceSpecification', 'name': m['offer_free_setup'], 'price': '0', 'priceCurrency': 'EUR',
+                                                  'valueAddedTaxIncluded': False},
+                                                 {'@type': 'UnitPriceSpecification', 'name': m['offer_free_year'], 'price': '100', 'priceCurrency': 'EUR',
+                                                  'unitCode': 'ANN', 'valueAddedTaxIncluded': False}]},
+                         {'@type': 'Offer', 'name': m['offer'], 'url': base + '#prijs', 'price': '200', 'priceCurrency': 'EUR',
+                          'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
+                          'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '200', 'priceCurrency': 'EUR', 'unitCode': 'MON',
+                                                 'valueAddedTaxIncluded': False}}]})
     g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}}
                                                  for q in L['faq']['items']]})
     data['@graph'] = g
@@ -83,9 +90,9 @@ def head(L, lang, pre, s):
 
 def tail(pre, footer='<div id="footer-mount"></div>'):
     return f'''{footer}
-<script src="{pre}i18n.js?v=20261103a"></script>
-<script src="{pre}i18n-pages.js?v=20261028a"></script>
-<script src="{pre}site.js?v=20261126a"></script>
+<script src="{pre}i18n.js?v=20261130a"></script>
+<script src="{pre}i18n-pages.js?v=20261130a"></script>
+<script src="{pre}site.js?v=20261130a"></script>
 <script src="{pre}fx.js?v={V_FX}"></script>
 <script src="{pre}website.js?v={V_JS}"></script>
 </body>

@@ -53,7 +53,7 @@
   "meta": {
     "title": "Choix du pack : quel pack vous convient ? | EM Launchpad",
     "ogtitle": "Choix du pack : pesé honnêtement | EM Launchpad",
-    "desc": "Six questions et un conseil honnête : Croissance en ligne dès 150 € par mois HTVA, Consulting IA, ou EML AI Team pour les entreprises avec une équipe."
+    "desc": "Six questions et un conseil honnête : Croissance en ligne dès 200 € par mois HTVA, Consulting IA, ou EML AI Team pour les entreprises avec une équipe."
   },
   "crumbs": [
     "Accueil",
@@ -68,7 +68,7 @@
     "h1b": "Pesé honnêtement.",
     "lede": "Six questions courtes sur votre entreprise. À chaque réponse, vous voyez ce que nous mettons en face, ce que nous laissons de côté et ce que cela coûte par mois.",
     "facts": "Six questions · pas d'adresse e-mail · vos réponses restent sur votre appareil",
-    "figcap": "Une balance de comptoir. À gauche, votre entreprise pose ce dont elle a besoin ; à droite, nous mettons ce qui y répond : Croissance en ligne (150 € par mois) et, seulement si c'est nécessaire, le chatbot IA (+50 €) ou la réceptionniste IA (+150 €, plus 750 € une fois). Prix HTVA.",
+    "figcap": "Une balance de comptoir. À gauche, votre entreprise pose ce dont elle a besoin ; à droite, nous mettons ce qui y répond : Croissance en ligne (200 € par mois) et, seulement si c'est nécessaire, le chatbot IA (+100 €) ou la réceptionniste IA (+200 €, plus 750 € une fois). Prix HTVA.",
     "noscript": "Sans JavaScript, la balance ne bouge pas. Pour chaque réponse, vous lisez quand même ce qu'elle signifie, et vous trouverez plus bas exactement comment nous pesons.",
     "start": "Répondez, et regardez ce qui se passe."
   },
@@ -95,9 +95,9 @@
     "chat": "chatbot IA",
     "recep": "réceptionniste IA",
     "cons": "Consulting IA",
-    "on_request": "200 € par mois (prix d'introduction)",
+    "on_request": "250 € par mois (prix d'introduction)",
     "tag_dg": "CROISSANCE EN LIGNE",
-    "tag_cons": "CONSULTING IA · 200 € PAR MOIS",
+    "tag_cons": "CONSULTING IA · 250 € PAR MOIS",
     "note_count": "comptez vos appels manqués une semaine",
     "note_leave": "on laisse de côté",
     "note_talk": "on en parle",
@@ -111,7 +111,7 @@
     "off_recep": "Réceptionniste IA · on laisse de côté (vous économisez {p} par mois et 750 € une fois)",
     "off_chat": "Chatbot IA · on laisse de côté (vous économisez {p})",
     "off_cons": "Consulting IA · ne va pas sur la balance",
-    "cons_side": "Consulting IA · 200 € par mois, à côté de la balance",
+    "cons_side": "Consulting IA · 250 € par mois, à côté de la balance",
     "total_live": "Total : {p} par mois.",
     "total_none": "Rien dans le prix pour l'instant.",
     "euro_word": "euros",
@@ -226,7 +226,7 @@
           "c": "dag",
           "label": "Tous les jours, de temps en temps",
           "kort": "tous les jours, de temps en temps",
-          "eff": "En face, nous mettons la réceptionniste IA : +150 € par mois en plus de Croissance en ligne, plus 750 € une fois. Elle répond au téléphone pour vous, jour et nuit."
+          "eff": "En face, nous mettons la réceptionniste IA : +200 € par mois en plus de Croissance en ligne, plus 750 € une fois. Elle répond au téléphone pour vous, jour et nuit."
         },
         {
           "c": "week",
@@ -238,7 +238,7 @@
           "c": "zelden",
           "label": "Presque jamais",
           "kort": "presque jamais",
-          "eff": "Pas besoin de réceptionniste IA. Vous économisez 150 € par mois et 750 € une fois."
+          "eff": "Pas besoin de réceptionniste IA. Vous économisez 200 € par mois et 750 € une fois."
         },
         {
           "c": "onbekend",
@@ -258,25 +258,25 @@
           "c": "avond",
           "label": "Tous les jours, aussi le soir et le week-end",
           "kort": "tous les jours, aussi le soir et le week-end",
-          "eff": "Des questions quand vous êtes fermé. En face, nous mettons le chatbot IA : +50 € par mois. Il répond aux questions et prend des rendez-vous, 24h/24 et 7j/7."
+          "eff": "Des questions quand vous êtes fermé. En face, nous mettons le chatbot IA : +100 € par mois. Il répond aux questions et prend des rendez-vous, 24h/24 et 7j/7."
         },
         {
           "c": "werk",
           "label": "Tous les jours, surtout pendant les heures d'ouverture",
           "kort": "tous les jours, surtout en journée",
-          "eff": "Vos clients réservent par message ? Alors nous conseillons le chatbot IA (+50 € par mois). Sinon, nous en parlons ensemble : en journée, vous pouvez aussi répondre plus tard depuis votre boîte de réception."
+          "eff": "Vos clients réservent par message ? Alors nous conseillons le chatbot IA (+100 € par mois). Sinon, nous en parlons ensemble : en journée, vous pouvez aussi répondre plus tard depuis votre boîte de réception."
         },
         {
           "c": "paar",
           "label": "Quelques-uns par semaine",
           "kort": "quelques-uns par semaine",
-          "eff": "Vous y répondez vous-même depuis une seule boîte de réception. Pas besoin de chatbot IA. Vous économisez 50 € par mois."
+          "eff": "Vous y répondez vous-même depuis une seule boîte de réception. Pas besoin de chatbot IA. Vous économisez 100 € par mois."
         },
         {
           "c": "zelden",
           "label": "Presque jamais",
           "kort": "presque jamais",
-          "eff": "Pas besoin de chatbot IA. Vous économisez 50 € par mois."
+          "eff": "Pas besoin de chatbot IA. Vous économisez 100 € par mois."
         }
       ]
     },
@@ -340,13 +340,13 @@
           "c": "intern",
           "label": "Mon entreprise tourne bien : je veux apprendre à utiliser l'IA moi-même",
           "kort": "apprendre à utiliser l'IA moi-même",
-          "eff": "C'est le Consulting IA : nous vous apprenons à utiliser l'IA dans votre propre travail, pour 200 € par mois (prix d'introduction). Il ne va pas sur la balance."
+          "eff": "C'est le Consulting IA : nous vous apprenons à utiliser l'IA dans votre propre travail, pour 250 € par mois (prix d'introduction). Il ne va pas sur la balance."
         },
         {
           "c": "team",
           "label": "Mon entreprise a une équipe : je veux des employés IA qui partagent le travail",
           "kort": "des employés IA pour mon équipe",
-          "eff": "C'est EML AI Team : une équipe IA sur mesure, avec une analyse gratuite. Packs à partir de 3 500 € + 750 € par mois. Elle ne va pas sur la balance."
+          "eff": "C'est EML AI Team : une équipe IA sur mesure, avec une analyse gratuite. Packs à partir de 3 500 € + 800 € par mois. Elle ne va pas sur la balance."
         },
         {
           "c": "horen",
@@ -380,23 +380,23 @@
     "boek_bericht": "Sur la balance : des rendez-vous par message. En face : Croissance en ligne, avec un agenda en ligne et une seule boîte de réception.",
     "boek_online": "Votre agenda tourne déjà. Cela ne compte pas.",
     "boek_binnen": "Pas besoin de rendez-vous. Cela ne compte pas.",
-    "opr_dag": "Sur la balance : des appels manqués tous les jours {werk}. En face : la réceptionniste IA, +150 € par mois, plus 750 € une fois.",
+    "opr_dag": "Sur la balance : des appels manqués tous les jours {werk}. En face : la réceptionniste IA, +200 € par mois, plus 750 € une fois.",
     "opr_week_bel": "À la limite : vos clients appellent et vous manquez parfois un appel. Nous parlons ensemble de la réceptionniste IA ; pas dans le prix.",
-    "opr_week": "Pas de réceptionniste IA : votre téléphone fait partie de votre boîte de réception, avec WhatsApp, Instagram et e-mail. Vous économisez 150 € par mois et 750 € une fois.",
-    "opr_zelden": "Pas de réceptionniste IA : vous ne manquez presque jamais un appel. Vous économisez 150 € par mois et 750 € une fois.",
+    "opr_week": "Pas de réceptionniste IA : votre téléphone fait partie de votre boîte de réception, avec WhatsApp, Instagram et e-mail. Vous économisez 200 € par mois et 750 € une fois.",
+    "opr_zelden": "Pas de réceptionniste IA : vous ne manquez presque jamais un appel. Vous économisez 200 € par mois et 750 € une fois.",
     "opr_onbekend": "Rien sur la balance. Astuce : comptez vos appels manqués pendant une semaine.",
-    "ber_avond": "Sur la balance : des questions quand vous êtes fermé. En face : le chatbot IA, +50 € par mois.",
-    "ber_werk_bericht": "Sur la balance : des messages tous les jours pendant que vous travaillez. En face : le chatbot IA, +50 € par mois.",
+    "ber_avond": "Sur la balance : des questions quand vous êtes fermé. En face : le chatbot IA, +100 € par mois.",
+    "ber_werk_bericht": "Sur la balance : des messages tous les jours pendant que vous travaillez. En face : le chatbot IA, +100 € par mois.",
     "ber_werk": "À la limite : des messages tous les jours, surtout en journée. Nous parlons ensemble du chatbot IA ; pas dans le prix.",
-    "ber_paar": "Vous y répondez vous-même depuis une seule boîte de réception. Pas besoin de chatbot IA. Vous économisez 50 € par mois.",
-    "ber_zelden": "Pas de chatbot IA : vous recevez peu de messages. Vous économisez 50 € par mois.",
+    "ber_paar": "Vous y répondez vous-même depuis une seule boîte de réception. Pas besoin de chatbot IA. Vous économisez 100 € par mois.",
+    "ber_zelden": "Pas de chatbot IA : vous recevez peu de messages. Vous économisez 100 € par mois.",
     "inb_on": "Sur la balance : {need}. Inclus dans Croissance en ligne, sans supplément.",
     "inb_off": "Retiré de la balance : {need}.",
     "inb_niets": "Rien, ça roule déjà. Cela ne compte pas.",
     "inb_cleared": "Rien, ça roule déjà. Les autres cases ont été décochées.",
     "doel_klanten": "Sur la balance : plus de clients qui vous trouvent. Inclus dans Croissance en ligne : site, profil Google, campagnes et landing pages.",
     "doel_eenplek": "Sur la balance : trop d'outils séparés. Croissance en ligne met tout sur une seule plateforme.",
-    "doel_intern": "Le Consulting IA ne va pas sur la balance : c'est un accompagnement, pas un pack. Prix d'introduction : 200 € par mois.",
+    "doel_intern": "Le Consulting IA ne va pas sur la balance : c'est un accompagnement, pas un pack. Prix d'introduction : 250 € par mois.",
     "doel_horen": "Rien ne presse. La démo est sans engagement.",
     "doel_team": "EML AI Team ne va pas sur la balance : c'est une équipe IA sur mesure, avec des packs fixes."
   },
@@ -465,11 +465,11 @@
     "opbouw_dg": "{p} Croissance en ligne",
     "opbouw_chat": "{p} chatbot IA",
     "opbouw_recep": "{p} réceptionniste IA",
-    "opbouw_cons": "Consulting IA, 200 € par mois",
+    "opbouw_cons": "Consulting IA, 250 € par mois",
     "mono": "résiliable chaque mois · en ligne en général sous 14 jours",
     "alt": "ou {p} par mois si nous décidons ensemble que {x} est nécessaire",
-    "on_request": "200 € par mois (prix d'introduction)",
-    "cons_txt": "Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail. Prix d'introduction : 200 € par mois HTVA, résiliable chaque mois. Nous venons de lancer le Consulting IA : ce prix ne vaut que pour une courte période et augmentera bientôt.",
+    "on_request": "250 € par mois (prix d'introduction)",
+    "cons_txt": "Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail. Prix d'introduction : 250 € par mois HTVA, résiliable chaque mois. Nous venons de lancer le Consulting IA : ce prix ne vaut que pour une courte période et augmentera bientôt.",
     "b_txt": "Vos réponses montrent aussi du travail en vitrine ({needs}). Pour cela : {list}, {p} par mois{once}. Ce qui vient d'abord, nous le voyons pendant la même démo.",
     "d_txt": "Vos réponses ne demandent rien que vous n'ayez déjà. Gardez vos {p} par mois. Vous voulez quand même regarder ensemble ? La démo est gratuite et sans engagement.",
     "why_h": "Pourquoi",
@@ -505,7 +505,7 @@
     "popup_note": "Votre ticket de pesée est dans votre presse-papiers · {advies}",
     "popup_note_fail": "Vous pouvez aussi envoyer votre ticket de pesée par WhatsApp.",
     "opbouw_eml": "EML AI Team : analyse gratuite",
-    "eml_price": "À partir de 3 500 € + 750 € par mois",
+    "eml_price": "À partir de 3 500 € + 800 € par mois",
     "eml_txt": "Une équipe IA sur mesure, avec des employés IA par service que vous pilotez via Telegram. D'abord une analyse gratuite de vos processus, puis une proposition avec le bon pack. Contrat fixe de 12 mois, prix HTVA.",
     "eml_link": "Voir EML AI Team et les packs",
     "eml_href": "https://emlteam.eu/",
@@ -608,11 +608,11 @@
     "zelf": "Ajusté soi-même : {v} ({p} par mois)",
     "adv_C": "{list}, {p} par mois",
     "adv_doubt": " ({x} à discuter)",
-    "adv_A": "Consulting IA (200 € par mois, prix d'introduction)",
-    "adv_B": "Consulting IA (200 € par mois) + Croissance en ligne, {p} par mois",
+    "adv_A": "Consulting IA (250 € par mois, prix d'introduction)",
+    "adv_B": "Consulting IA (250 € par mois) + Croissance en ligne, {p} par mois",
     "adv_D": "rien pour l'instant",
     "and": " + ",
-    "adv_E": "EML AI Team (analyse gratuite, packs à partir de 3 500 € + 750 € par mois)",
+    "adv_E": "EML AI Team (analyse gratuite, packs à partir de 3 500 € + 800 € par mois)",
     "adv_F": "EML AI Team (analyse gratuite) + Croissance en ligne, {p} par mois"
   },
   "wa": {
@@ -629,7 +629,7 @@
       "h2b": "la balance.",
       "lede": "Un bloc et deux poids séparés. Ce que nous mettons en face de vos réponses vient toujours de cette liste.",
       "g1": "Croissance en ligne",
-      "g1_sub": "Un bloc, neuf nervures. 150 € par mois HTVA, résiliable chaque mois.",
+      "g1_sub": "Un bloc, neuf nervures. 200 € par mois HTVA, résiliable chaque mois.",
       "items": [
         {
           "t": "Site web",
@@ -693,10 +693,10 @@
       "recep_href": "AI%20Voice%20Agents",
       "recep_more": "En savoir plus sur la réceptionniste IA",
       "g3": "Ne va pas sur la balance",
-      "cons_d": "Prix d'introduction : 200 € par mois HTVA, résiliable chaque mois. Nous venons de lancer le Consulting IA : ce prix ne vaut que pour une courte période et augmentera bientôt. Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail.",
+      "cons_d": "Prix d'introduction : 250 € par mois HTVA, résiliable chaque mois. Nous venons de lancer le Consulting IA : ce prix ne vaut que pour une courte période et augmentera bientôt. Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail.",
       "cons_href": "Diensten#pakket-2",
       "cons_more": "En savoir plus sur le Consulting IA",
-      "eml_d": "Une équipe IA sur mesure pour les entreprises qui ont une équipe : des employés IA par service, pilotés via Telegram. Analyse gratuite, packs à partir de 3 500 € + 750 € par mois, contrat fixe de 12 mois.",
+      "eml_d": "Une équipe IA sur mesure pour les entreprises qui ont une équipe : des employés IA par service, pilotés via Telegram. Analyse gratuite, packs à partir de 3 500 € + 800 € par mois, contrat fixe de 12 mois.",
       "eml_href": "https://emlteam.eu/",
       "eml_more": "En savoir plus sur EML AI Team"
     },
@@ -718,7 +718,7 @@
         ],
         [
           "Vous manquez un appel tous les jours",
-          "Réceptionniste IA, +150 € par mois et 750 € une fois."
+          "Réceptionniste IA, +200 € par mois et 750 € une fois."
         ],
         [
           "Vous manquez quelques appels par semaine et vos clients appellent surtout",
@@ -738,11 +738,11 @@
         ],
         [
           "Des messages tous les jours, aussi le soir ou le week-end",
-          "Chatbot IA, +50 € par mois."
+          "Chatbot IA, +100 € par mois."
         ],
         [
           "Des messages tous les jours en journée, et vos clients réservent par message",
-          "Chatbot IA, +50 € par mois."
+          "Chatbot IA, +100 € par mois."
         ],
         [
           "Des messages tous les jours en journée, mais vos clients réservent autrement",
@@ -758,11 +758,11 @@
         ],
         [
           "Vous voulez apprendre à utiliser l'IA vous-même",
-          "Consulting IA, 200 € par mois (prix d'introduction)."
+          "Consulting IA, 250 € par mois (prix d'introduction)."
         ],
         [
           "Votre entreprise a une équipe et vous voulez des employés IA",
-          "EML AI Team, à côté de la balance : analyse gratuite, packs à partir de 3 500 € + 750 € par mois."
+          "EML AI Team, à côté de la balance : analyse gratuite, packs à partir de 3 500 € + 800 € par mois."
         ],
         [
           "Rien de tout cela",
@@ -778,27 +778,27 @@
       "eyebrow": "Quatre prix",
       "h2a": "Quatre prix,",
       "h2b": "pas plus.",
-      "lede": "Par mois, HTVA et résiliable chaque mois. Avec la réceptionniste IA s'ajoutent 750 € une fois. Consulting IA : 200 € par mois (prix d'introduction).",
+      "lede": "Par mois, HTVA et résiliable chaque mois. Avec la réceptionniste IA s'ajoutent 750 € une fois. Consulting IA : 250 € par mois (prix d'introduction).",
       "items": [
         {
-          "p": 150,
+          "p": 200,
           "t": "Croissance en ligne"
         },
         {
-          "p": 200,
+          "p": 300,
           "t": "avec le chatbot IA"
         },
         {
-          "p": 300,
+          "p": 400,
           "t": "avec la réceptionniste IA (+ 750 € une fois)"
         },
         {
-          "p": 350,
+          "p": 500,
           "t": "avec les deux (+ 750 € une fois)"
         }
       ],
-      "cons": "Consulting IA : 200 € par mois, prix d'introduction.",
-      "eml": "EML AI Team : à partir de 3 500 € + 750 € par mois, avec une analyse gratuite. Contrat fixe de 12 mois."
+      "cons": "Consulting IA : 250 € par mois, prix d'introduction.",
+      "eml": "EML AI Team : à partir de 3 500 € + 800 € par mois, avec une analyse gratuite. Contrat fixe de 12 mois."
     },
     "proof": {
       "eyebrow": "Pesé dans la pratique",
@@ -859,11 +859,11 @@
       "items": [
         {
           "q": "Dois-je tout prendre ?",
-          "a": "Croissance en ligne est un seul pack avec les neuf éléments, pour 150 € par mois HTVA. Nous ne conseillons le chatbot IA et la réceptionniste IA que si vos réponses le demandent."
+          "a": "Croissance en ligne est un seul pack avec les neuf éléments, pour 200 € par mois HTVA. Nous ne conseillons le chatbot IA et la réceptionniste IA que si vos réponses le demandent."
         },
         {
           "q": "Puis-je prendre une option sans Croissance en ligne ?",
-          "a": "Non. Le chatbot IA et la réceptionniste IA s'ajoutent toujours à Croissance en ligne. C'est pourquoi il n'y a que quatre prix : 150 €, 200 €, 300 € et 350 € par mois, HTVA. Avec la réceptionniste IA s'ajoutent 750 € une fois."
+          "a": "Non. Le chatbot IA et la réceptionniste IA s'ajoutent toujours à Croissance en ligne. C'est pourquoi il n'y a que quatre prix : 200 €, 300 €, 400 € et 500 € par mois, HTVA. Avec la réceptionniste IA s'ajoutent 750 € une fois."
         },
         {
           "q": "Et si je n'ai besoin de rien ?",
@@ -887,7 +887,7 @@
         },
         {
           "q": "Et si mon entreprise a une équipe ?",
-          "a": "Alors EML AI Team peut convenir : une équipe IA sur mesure, avec des employés IA par service. L'analyse est gratuite. Les packs commencent à 3 500 € une fois + 750 € par mois HTVA, avec un contrat fixe de 12 mois. À la dernière question, choisissez : des employés IA pour mon équipe."
+          "a": "Alors EML AI Team peut convenir : une équipe IA sur mesure, avec des employés IA par service. L'analyse est gratuite. Les packs commencent à 3 500 € une fois + 800 € par mois HTVA, avec un contrat fixe de 12 mois. À la dernière question, choisissez : des employés IA pour mon équipe."
         }
       ]
     },

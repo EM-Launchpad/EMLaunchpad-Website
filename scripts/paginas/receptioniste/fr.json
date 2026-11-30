@@ -76,7 +76,7 @@
       "NL · FR · EN",
       "Fonctionne avec votre numéro actuel",
       "En général en ligne dans les 14 jours",
-      "150 € par mois + 750 € une fois, en plus de Croissance en ligne"
+      "200 € par mois + 750 € une fois, en plus de Croissance en ligne"
     ],
     "sr_title": "Exemple de conversation",
     "dock_label": "Ce qu'elle règle pendant ce temps"
@@ -661,22 +661,22 @@
     "eyebrow": "Ce que ça coûte",
     "h2a": "Votre réceptionniste en plus.",
     "h2b": "Pour un montant fixe par mois.",
-    "lede": "En complément du pack Croissance en ligne (150 € par mois, résiliable chaque mois). Le prix mensuel couvre les coûts supplémentaires d'IA et d'intégrations, avec 300 minutes d'appel par mois incluses.",
-    "amount": "150 €",
+    "lede": "En complément du pack Croissance en ligne (200 € par mois, résiliable chaque mois). Le prix mensuel couvre les coûts supplémentaires d'IA et d'intégrations, avec 300 minutes d'appel par mois incluses.",
+    "amount": "200 €",
     "per": "/ mois",
     "plus": "en plus de Croissance en ligne",
     "bill": [
       [
         "Croissance en ligne",
-        "150 € / mois"
+        "200 € / mois"
       ],
       [
         "Réceptionniste IA",
-        "+ 150 € / mois"
+        "+ 200 € / mois"
       ],
       [
         "Total",
-        "300 € / mois"
+        "400 € / mois"
       ],
       [
         "Une fois",
@@ -743,7 +743,7 @@
       },
       {
         "q": "Combien coûte une réceptionniste IA en Belgique ?",
-        "a": "750 € une fois et 150 € par mois, en complément du pack Croissance en ligne (150 € par mois, résiliable chaque mois). Le prix mensuel comprend 300 minutes d'appel ; chaque minute supplémentaire coûte 0,35 €. Tous les prix HTVA."
+        "a": "750 € une fois et 200 € par mois, en complément du pack Croissance en ligne (200 € par mois, résiliable chaque mois). Le prix mensuel comprend 300 minutes d'appel ; chaque minute supplémentaire coûte 0,35 €. Tous les prix HTVA."
       },
       {
         "q": "Est-ce que ça fonctionne avec mon numéro actuel ?",

@@ -12,21 +12,21 @@
     "klant": "Mett-U: Portfolio (scripts/paginas/portfolio/nl.json, 'Website + Automatisering & CRM'), ai-team/kennis/martijn/claudecode-15 (pagina's, regel 'teksten hetzelfde', mails) en -05 (opbouw klantmail en interne mail). 't Kleinhof: claudecode-15."
   },
   "meta": {
-    "title": "Website laten maken in Sint-Truiden | EM Launchpad",
+    "title": "Gratis website laten maken in Sint-Truiden | EM Launchpad",
     "ogtitle": "Website laten maken in Sint-Truiden: een site die aanvragen opvolgt",
-    "desc": "Website laten maken in Sint-Truiden? Wij zitten in Heers. Een site die aanvragen zelf opvolgt, zoals bij Mett-U. €150 per maand, excl. btw.",
+    "desc": "Gratis website laten maken in Sint-Truiden? Wij zitten in Heers. Een site die aanvragen zelf opvolgt, zoals bij Mett-U. Geen opstartkost, €100 per jaar.",
     "service": "Website laten maken in Sint-Truiden",
     "areaServed": {"@type": "City", "name": "Sint-Truiden", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
   },
   "hero": {
     "eyebrow": "Sint-Truiden",
-    "h1a": "Website laten maken in Sint-Truiden,",
+    "h1a": "Gratis website laten maken in Sint-Truiden,",
     "h1b": "en de twee dichtste punten op onze kaart.",
     "lede": "Een website laten maken in Sint-Truiden? In de stad zelf hebben we nog geen klant. Wel twee in Heers, in hetzelfde stuk Haspengouw, waar ook ons kantoor staat. Hier tonen we wat we voor een van hen bouwden: een site die niet alleen vertelt wie je bent, maar ook opvolgt wat er binnenkomt.",
     "cta": "Plan een gratis demo",
     "cta2": "Zo volgt de site op",
     "cta2_href": "#opvolging",
-    "feiten": ["Nog geen klant in Sint-Truiden", "Twee klanten in Heers", "Formulier met opvolging en CRM", "€150 per maand, excl. btw"]
+    "feiten": ["Nog geen klant in Sint-Truiden", "Twee klanten in Heers", "Formulier met opvolging en CRM", "Gratis website, €100 per jaar"]
   },
   "kaart": {
     "titel": "Sint-Truiden, en onze klanten in Heers",
@@ -113,7 +113,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Een site die zelf opvolgt,",
       "h2b": "voor een vast bedrag per maand.",
-      "lede": "Opvolging en een CRM zijn geen extra's. Ze zitten in hetzelfde pakket als de website: Online groeien.",
+      "lede": "Opvolging en een CRM zijn geen extra's. Ze zitten in hetzelfde pakket als de website: Online groeien. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Zonder opstartkost, per maand opzegbaar",
@@ -126,7 +126,7 @@
         "Je Google-bedrijfsprofiel, volledig in orde",
         "Hosting, beheer en support"
       ],
-      "extra": "Wil je toch ook afspraken laten boeken of online laten betalen? Dat kan binnen hetzelfde pakket. Een AI-chatbot die vragen beantwoordt, komt erbij voor €50 per maand. Prijzen excl. btw.",
+      "extra": "Wil je toch ook afspraken laten boeken of online laten betalen? Dat kan binnen hetzelfde pakket. Een AI-chatbot die vragen beantwoordt, komt erbij voor €100 per maand. Prijzen excl. btw.",
       "links": [
         {"label": "Wat er nog in Online groeien zit", "href": "Diensten"},
         {"label": "Vind je pakket met de pakketkiezer", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
@@ -149,7 +149,7 @@
     "h2a": "Vragen uit Sint-Truiden,",
     "h2b": "en wat we erop antwoorden.",
     "items": [
-      {"q": "Wat kost een website laten maken in Sint-Truiden?", "a": "Bij ons €150 per maand, excl. btw. Dat is het pakket Online groeien: de website, de formulieren met opvolging, je CRM en het beheer. Opstartkosten rekenen we niet aan, en je kunt per maand opzeggen."},
+      {"q": "Wat kost een website laten maken in Sint-Truiden?", "a": "Een website alleen is bij ons gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Met de formulieren met opvolging, je CRM en het beheer erbij is het Online groeien: €200 per maand, per maand opzegbaar."},
       {"q": "Hebben jullie klanten in Sint-Truiden?", "a": "We hebben nog geen klant in Sint-Truiden. De dichtste zitten in Heers: Mett-U in Heks en 't Kleinhof in Vechmaal. Hun sites staan online, dus je kunt zelf gaan kijken."},
       {"q": "Mijn zaak werkt niet met afspraken. Heb ik hier iets aan?", "a": "Ja. Ook bij Mett-U wordt niets geboekt. Daar draait het om berichten via een formulier: de afzender krijgt een bevestiging, de vereniging een melding, en alles komt in het CRM."},
       {"q": "Wat is een CRM eigenlijk?", "a": "Een klantenbestand dat meer doet dan een lijst. Elke aanvraag komt erin met naam en gegevens, en je ziet wie zich wanneer meldde. Zo hoef je geen mailbox te doorzoeken om iemand terug te vinden."},

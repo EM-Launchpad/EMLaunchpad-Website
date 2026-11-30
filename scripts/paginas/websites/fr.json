@@ -49,11 +49,15 @@
   }
  ],
  "meta": {
-  "title": "Création de site web avec réservation | EM Launchpad",
-  "desc": "Nous créons et gérons votre site : rapide sur smartphone, avec réservation, formulaires et paiement en ligne. Croissance en ligne, 150 € par mois HTVA.",
-  "ogtitle": "Création de site web avec réservation | EM Launchpad",
+  "title": "Site web gratuit, 100 € par an | EM Launchpad",
+  "desc": "Site web gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Avec réservation, paiement, avis et suivi dans Croissance en ligne, 200 € par mois.",
+  "ogtitle": "Site web gratuit, 100 € par an | EM Launchpad",
   "service": "Sites web",
-  "offer": "Inclus dans le pack Croissance en ligne"
+  "offer": "Inclus dans le pack Croissance en ligne",
+  "offer_free": "Site web gratuit",
+  "offer_free_desc": "Pas de frais de démarrage, ensuite 100 € par an HTVA.",
+  "offer_free_setup": "Frais de démarrage",
+  "offer_free_year": "Par an"
  },
  "crumbs": [
   "Accueil",
@@ -69,7 +73,7 @@
   "cta": "Planifier une démo gratuite",
   "cta2": "Voir nos réalisations",
   "foot": [
-   "Inclus dans Croissance en ligne, 150 € par mois HTVA",
+   "Site web gratuit, 100 € par an HTVA",
    "Nous le construisons et le gérons",
    "En général en ligne dans les 14 jours"
   ],
@@ -329,7 +333,7 @@
     "href": "Afsprakensysteem"
    },
    {
-    "label": "Répondre aux questions, même le soir ? C'est le chatbot IA, + 50 € par mois HTVA",
+    "label": "Répondre aux questions, même le soir ? C'est le chatbot IA, + 100 € par mois HTVA",
     "href": "AI%20Chatbots"
    }
   ]
@@ -411,9 +415,9 @@
  },
  "prijs": {
   "eyebrow": "Ce que ça coûte",
-  "h2a": "Pas de prix à part.",
-  "h2b": "Votre site est inclus dans Croissance en ligne.",
-  "lede": "150 € par mois HTVA, résiliable chaque mois. Nous construisons et gérons toute votre activité digitale. Votre site web en est le point de départ.",
+  "h2a": "Un site web gratuit.",
+  "h2b": "Ou tout dans Croissance en ligne.",
+  "lede": "Votre site web est gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Vous voulez aussi la réservation, le paiement et le suivi ? Croissance en ligne coûte 200 € par mois HTVA, résiliable chaque mois, site compris.",
   "head": "NOMENCLATURE · CROISSANCE EN LIGNE",
   "rows": [
    [
@@ -460,7 +464,7 @@
    ],
    [
     "PRIX",
-    "150 € / mois"
+    "200 € / mois"
    ],
    [
     "DURÉE",
@@ -476,7 +480,7 @@
    {
     "id": "cb",
     "label": "Chatbot IA",
-    "price": 50,
+    "price": 100,
     "txt": "Répond aux questions sur votre site, même le soir.",
     "row": "Chatbot IA",
     "href": "AI%20Chatbots"
@@ -484,7 +488,7 @@
    {
     "id": "rc",
     "label": "Réceptionniste IA",
-    "price": 150,
+    "price": 200,
     "txt": "Répond à votre téléphone.",
     "row": "Réceptionniste IA",
     "href": "AI%20Voice%20Agents",
@@ -492,7 +496,7 @@
    }
   ],
   "total_label": "Votre prix mensuel (HTVA)",
-  "cons": "Envie d'apprendre à travailler avec l'IA ? C'est le Consulting IA, 200 € par mois (prix d'introduction).",
+  "cons": "Envie d'apprendre à travailler avec l'IA ? C'est le Consulting IA, 250 € par mois (prix d'introduction).",
   "cons_link": "Voir les packs",
   "cta": "Planifier une démo gratuite",
   "cta2": "Voir le pack"
@@ -528,11 +532,11 @@
   "items": [
    {
     "q": "Combien coûte la création d'un site web ?",
-    "a": "Chez nous, il n'y a pas de prix à part ni de frais de démarrage. Votre site est inclus dans Croissance en ligne : 150 € par mois HTVA, résiliable chaque mois. Votre profil Google, les demandes d'avis, votre CRM et le paiement en ligne sont aussi compris."
+    "a": "Votre site web est gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Vous voulez aussi votre profil Google, les demandes d'avis, votre CRM et le paiement en ligne ? Votre site est alors inclus dans Croissance en ligne : 200 € par mois HTVA, résiliable chaque mois."
    },
    {
     "q": "Combien coûte un site web par an ?",
-    "a": "Douze fois 150 €, soit 1 800 € par an HTVA. La conception, la construction, l'hébergement et la gestion sont déjà compris. Vous payez par mois et pouvez arrêter chaque mois."
+    "a": "Un site web gratuit coûte 100 € par an HTVA, sans frais de démarrage. Dans Croissance en ligne, votre site est compris : douze fois 200 €, soit 2 400 € par an, avec réservation, avis et suivi. Vous payez par mois et pouvez arrêter chaque mois."
    },
    {
     "q": "En combien de temps mon site est-il en ligne ?",
@@ -544,7 +548,7 @@
    },
    {
     "q": "Un chatbot est-il inclus ?",
-    "a": "Pas par défaut. Le chatbot IA est une option à 50 € par mois. Vous voulez aussi que quelqu'un réponde au téléphone ? C'est la réceptionniste IA : 150 € par mois et 750 € une fois. Tous les prix HTVA."
+    "a": "Pas par défaut. Le chatbot IA est une option à 100 € par mois. Vous voulez aussi que quelqu'un réponde au téléphone ? C'est la réceptionniste IA : 200 € par mois et 750 € une fois. Tous les prix HTVA."
    },
    {
     "q": "J'ai déjà un site. Doit-il disparaître ?",

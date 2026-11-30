@@ -14,7 +14,7 @@ const BER = ['avond', 'werk', 'paar', 'zelden'];
 const INB = ['reviews', 'facturen', 'herinneren', 'kanalen'];
 const DOEL = ['klanten', 'eenplek', 'intern', 'team', 'horen'];
 // maandprijzen op de schaal (excl. btw); de €750 eenmalig van de receptioniste staat er los van
-const PRICES = new Set([0, 150, 200, 300, 350]);
+const PRICES = new Set([0, 200, 300, 400, 500]);
 
 const fails = [];
 const tally = {};
@@ -36,9 +36,9 @@ for (const boek of BOEK) for (const opr of OPR) for (const ber of BER) for (let 
   if ((r.outcome === 'E' || r.outcome === 'F') !== r.EML) fail(a, 'uitkomst E/F klopt niet met EML');
   if (r.outcome === 'E' && r.price !== 0) fail(a, 'E niet €0 op de schaal');
   if (r.outcome === 'F' && !r.DG) fail(a, 'F zonder Online groeien');
-  if (r.price === 350 && !(opr === 'dag' && r.C === 'ja')) fail(a, '€350 zonder dagelijkse oproepen en chatbot');
-  if (r.price === 300 && !(opr === 'dag' && r.C !== 'ja')) fail(a, '€300 zonder dagelijkse oproepen');
-  if (r.k.r !== (r.price >= 300)) fail(a, 'receptioniste (en dus €750 eenmalig) klopt niet met de prijs');
+  if (r.price === 500 && !(opr === 'dag' && r.C === 'ja')) fail(a, '€500 zonder dagelijkse oproepen en chatbot');
+  if (r.price === 400 && !(opr === 'dag' && r.C !== 'ja')) fail(a, '€400 zonder dagelijkse oproepen');
+  if (r.k.r !== (r.price >= 400)) fail(a, 'receptioniste (en dus €750 eenmalig) klopt niet met de prijs');
   if (r.price !== PK.prijs(r.k)) fail(a, 'prijs advies ≠ prijs(k)');
   if (r.alt.length && r.alt.some((x) => x.p === r.price)) fail(a, 'twijfel telt mee in de prijs');
   if (r.R === 'twijfel' && !(opr === 'week' && boek === 'bel')) fail(a, 'twijfel receptioniste zonder week + bellen');
@@ -53,6 +53,6 @@ console.log(n + ' combinaties');
 Object.keys(tally).sort().forEach((k) => console.log('  ' + k.padEnd(18) + String(tally[k]).padStart(5) + '  (' + (100 * tally[k] / n).toFixed(1) + '%)'));
 if (!tally['D €0']) fails.push('uitkomst D (nu niets) komt nooit voor');
 if (!tally['E EML AI Team']) fails.push('uitkomst E (EML AI Team) komt nooit voor');
-if (!tally['C €350']) fails.push('uitkomst C €350 komt nooit voor');
+if (!tally['C €500']) fails.push('uitkomst C €500 komt nooit voor');
 if (fails.length) { console.log('\nFOUTEN:\n' + fails.join('\n')); process.exit(1); }
 console.log('\nAlle regels kloppen.');

@@ -125,7 +125,7 @@ def body(L, lang, pre):
     ls, er, bw, pr, st, fq, ct = L['lijst'], L['erin'], L['bewijs'], L['prijs'], L['stappen'], L['faq'], L['cta']
     rel = '' if lang == 'nl' else '../'
     case = rel + 'Clinic3D'
-    # Frans: bedrag voor het €-teken (150 €), nl/en: €150
+    # Frans: bedrag voor het €-teken (200 €), nl/en: €200
     eur = (lambda n: '%s €' % n) if lang == 'fr' else (lambda n: '€%s' % n)
 
     # ---------------- HERO: video ----------------
@@ -241,7 +241,7 @@ def body(L, lang, pre):
     data['rel'] = rel
     data['trades'] = [{'tasks': t['tasks'], 'rest': t['rest']} for t in ls['trades']]
     data['legend'] = [{'k': x['k'], 'n': x['n']} for x in bw['legend']]
-    data['base'] = 150
+    data['base'] = 200
     data['stapPos'] = pos
     djson = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -344,7 +344,7 @@ def body(L, lang, pre):
 <div class="am-kast-col">
 <div class="am-kast" data-am-kast="">
 <div aria-hidden="true" class="am-kast-art">{KAST}</div>
-<div class="am-amount"><span class="am-amtrow">{'' if lang == 'fr' else '<span class="am-eur">€</span>'}<span class="am-amt" data-am-amt=""><span class="sr-only">150</span><span aria-hidden="true" class="am-amt-d">150</span></span>{'<span class="am-eur">€</span>' if lang == 'fr' else ''}</span>
+<div class="am-amount"><span class="am-amtrow">{'' if lang == 'fr' else '<span class="am-eur">€</span>'}<span class="am-amt" data-am-amt=""><span class="sr-only">200</span><span aria-hidden="true" class="am-amt-d">200</span></span>{'<span class="am-eur">€</span>' if lang == 'fr' else ''}</span>
 <span class="am-per" data-am-per="">{esc(u['per'])}</span><span class="am-cancel">{esc(pr['cancel'])}</span></div>
 </div>
 <p aria-live="polite" class="sr-only" data-am-total=""></p>

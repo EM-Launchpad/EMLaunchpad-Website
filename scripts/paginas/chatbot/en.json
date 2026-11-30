@@ -2,7 +2,7 @@
   "meta": {
     "title": "AI chatbot for your business | EM Launchpad",
     "ogtitle": "AI chatbot: every question answered, even at 23:47",
-    "desc": "An AI chatbot that answers questions and books appointments on your website, WhatsApp, Instagram and Messenger. +€50 a month with Online Growth, excl. VAT.",
+    "desc": "An AI chatbot that answers questions and books appointments on your website, WhatsApp, Instagram and Messenger. +€100 a month with Online Growth, excl. VAT.",
     "service": "AI chatbots",
     "offer": "AI chatbot (per month)",
     "offer_unit": "Per month"
@@ -384,9 +384,9 @@
   "price": {
     "eyebrow": "What it costs",
     "h2a": "Add your chatbot:",
-    "h2b": "+ €50 a month.",
-    "text": "As an add-on to the Online Growth package (€150 a month, cancellable monthly). The extra cost covers the AI credits your chatbot uses. All prices excl. VAT.",
-    "amount": "€50",
+    "h2b": "+ €100 a month.",
+    "text": "As an add-on to the Online Growth package (€200 a month, cancellable monthly). The extra cost covers the AI credits your chatbot uses. All prices excl. VAT.",
+    "amount": "€100",
     "per": "/ month",
     "plus": "on top of Online Growth · excl. VAT",
     "points": [
@@ -425,7 +425,7 @@
     "h2b": "before you start.",
     "cost": {
       "label": "What it costs:",
-      "text": "€50 a month on top of Online Growth (€150 a month). Together €200 a month, cancellable monthly. All prices excl. VAT.",
+      "text": "€100 a month on top of Online Growth (€200 a month). Together €300 a month, cancellable monthly. All prices excl. VAT.",
       "link": "All prices at a glance"
     },
     "items": [
@@ -451,7 +451,7 @@
       },
       {
         "q": "How much does an AI chatbot cost?",
-        "a": "€50 a month, as an add-on to the Online Growth package (€150 a month, cancellable monthly). The extra cost covers the AI credits your chatbot uses. All prices excl. VAT."
+        "a": "€100 a month, as an add-on to the Online Growth package (€200 a month, cancellable monthly). The extra cost covers the AI credits your chatbot uses. All prices excl. VAT."
       },
       {
         "q": "How soon can the bot go live?",

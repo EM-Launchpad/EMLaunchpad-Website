@@ -50,7 +50,7 @@
  ],
  "meta": {
   "title": "Automatisation IA pour PME en Belgique | EM Launchpad",
-  "desc": "Confirmer, rappeler, facturer et demander un avis : nous construisons les workflows qui le font tout seuls. Dans Croissance en ligne, 150 € par mois HTVA.",
+  "desc": "Confirmer, rappeler, facturer et demander un avis : nous construisons les workflows qui le font tout seuls. Dans Croissance en ligne, 200 € par mois HTVA.",
   "ogtitle": "Automatisation IA pour PME en Belgique | EM Launchpad",
   "service": "Automatisation IA",
   "offer": "Inclus dans le pack Croissance en ligne"
@@ -75,7 +75,7 @@
   "label": "Choisissez ce qui se passe",
   "read_label": "Ce qui vient de se passer tout seul",
   "foot": [
-   "Inclus dans Croissance en ligne, 150 € par mois HTVA",
+   "Inclus dans Croissance en ligne, 200 € par mois HTVA",
    "Nous construisons et maintenons les workflows",
    "En général en ligne dans les 14 jours"
   ],
@@ -613,7 +613,7 @@
   "eyebrow": "Ce que ça coûte",
   "h2a": "Pas de prix à part.",
   "h2b": "C'est inclus dans Croissance en ligne.",
-  "lede": "L'automatisation fait partie du pack Croissance en ligne : 150 € par mois HTVA, résiliable chaque mois. Le pack comprend aussi tout ce dont les workflows ont besoin pour travailler.",
+  "lede": "L'automatisation fait partie du pack Croissance en ligne : 200 € par mois HTVA, résiliable chaque mois. Le pack comprend aussi tout ce dont les workflows ont besoin pour travailler.",
   "list": [
    "Workflows intelligents",
    "Site web",
@@ -633,7 +633,7 @@
    {
     "id": "chatbot",
     "label": "Chatbot IA",
-    "price": 50,
+    "price": 100,
     "ring": "CHATBOT IA",
     "href": "AI%20Chatbots",
     "more": "Que fait le chatbot IA ?"
@@ -641,7 +641,7 @@
    {
     "id": "receptie",
     "label": "Réceptionniste IA",
-    "price": 150,
+    "price": 200,
     "ring": "RÉCEPTIONNISTE IA",
     "href": "AI%20Voice%20Agents",
     "more": "Que fait la réceptionniste IA ?",
@@ -652,7 +652,7 @@
   "cta2": "Voir le pack",
   "cons_eyebrow": "Pour aller plus loin",
   "cons_h": "Envie d'apprendre à travailler avec l'IA ? C'est le Consulting IA.",
-  "cons_txt": "Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail. Prix d'introduction : 200 € par mois HTVA, qui augmentera bientôt.",
+  "cons_txt": "Environ deux séances par mois, un support via WhatsApp et un plan chaque trimestre. Nous ne mettons rien en place à votre place : nous vous apprenons à utiliser l'IA dans votre propre travail. Prix d'introduction : 250 € par mois HTVA, qui augmentera bientôt.",
   "cons_link": "En savoir plus sur le Consulting IA",
   "cons_cta": "Planifier une démo gratuite"
  },
@@ -690,7 +690,7 @@
   "h2b": "avant que ça se mette à tourner.",
   "kost": {
    "label": "Ce que ça coûte :",
-   "text": "L'automatisation n'a pas de prix séparé. Elle fait partie de Croissance en ligne : 150 € par mois, résiliable chaque mois. Tous les prix HTVA.",
+   "text": "L'automatisation n'a pas de prix séparé. Elle fait partie de Croissance en ligne : 200 € par mois, résiliable chaque mois. Tous les prix HTVA.",
    "link": "Tous les tarifs en un coup d’œil",
    "href": "Diensten#prijzen"
   },
@@ -701,7 +701,7 @@
    },
    {
     "q": "Combien coûte l'automatisation IA ?",
-    "a": "L'automatisation n'a pas de prix séparé. Elle fait partie de Croissance en ligne : 150 € par mois, résiliable chaque mois. Vous voulez aussi un chatbot IA ? Comptez 50 € par mois en plus. La réceptionniste IA coûte 150 € par mois et 750 € une fois. Tous les prix HTVA."
+    "a": "L'automatisation n'a pas de prix séparé. Elle fait partie de Croissance en ligne : 200 € par mois, résiliable chaque mois. Vous voulez aussi un chatbot IA ? Comptez 100 € par mois en plus. La réceptionniste IA coûte 200 € par mois et 750 € une fois. Tous les prix HTVA."
    },
    {
     "q": "Qu'est-ce qui peut tourner tout seul ?",

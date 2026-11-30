@@ -48,10 +48,17 @@ def schema(L, C):
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': u} for i, (n, u) in enumerate(crumbs)]},
         {'@type': 'Service', '@id': base + '#service', 'name': m['service'], 'serviceType': 'Web design', 'url': base,
          'description': m['desc'], 'provider': {'@id': SITE + '#business'}, 'areaServed': m['areaServed'],
-         'offers': {'@type': 'Offer', 'name': 'Online groeien', 'url': base + '#prijs', 'price': '150', 'priceCurrency': 'EUR',
-                    'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
-                    'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '150', 'priceCurrency': 'EUR', 'unitCode': 'MON',
-                                           'valueAddedTaxIncluded': False}}},
+         # 30/11/2026: gratis website (geen opstartkost, €100 per jaar) naast Online groeien (€200 per maand)
+         'offers': [{'@type': 'Offer', 'name': 'Gratis website', 'description': 'Geen opstartkost, daarna €100 per jaar, excl. btw.',
+                     'url': base + '#prijs', 'price': '0', 'priceCurrency': 'EUR', 'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
+                     'priceSpecification': [{'@type': 'UnitPriceSpecification', 'name': 'Opstartkost', 'price': '0', 'priceCurrency': 'EUR',
+                                             'valueAddedTaxIncluded': False},
+                                            {'@type': 'UnitPriceSpecification', 'name': 'Per jaar', 'price': '100', 'priceCurrency': 'EUR',
+                                             'unitCode': 'ANN', 'valueAddedTaxIncluded': False}]},
+                    {'@type': 'Offer', 'name': 'Online groeien', 'url': base + '#prijs', 'price': '200', 'priceCurrency': 'EUR',
+                     'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
+                     'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '200', 'priceCurrency': 'EUR', 'unitCode': 'MON',
+                                            'valueAddedTaxIncluded': False}}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': B.plain(q['a'])}}
                                             for q in L['faq']['items']]}]
 
@@ -97,8 +104,8 @@ def head(L, C, s):
 
 def tail(footer):
     return f'''{footer}
-<script src="i18n.js?v=20261103a"></script>
-<script src="site.js?v=20261126a"></script>
+<script src="i18n.js?v=20261130a"></script>
+<script src="site.js?v=20261130a"></script>
 <script src="fx.js?v={V_FX}"></script>
 <script src="regio.js?v={V_JS}"></script>
 </body>

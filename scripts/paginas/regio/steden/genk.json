@@ -12,21 +12,21 @@
     "klant": "Clinic3D: Clinic3D.html (rapport 1/1 tot 20/9/2026: 681 ingepland, 650 bevestigd, 39 oproepen, 31 beantwoord, 52m 36s beltijd, 64% geopend), ai-team/kennis/martijn/claudecode-12 (reviewmail met één knop, landingspagina's per behandeling, blog, feedback via WhatsApp). Branchepagina's: website-voor-praktijken, -schoonheidssalons, -kappers."
   },
   "meta": {
-    "title": "Website laten maken in Genk | EM Launchpad",
+    "title": "Gratis website laten maken in Genk | EM Launchpad",
     "ogtitle": "Website laten maken in Genk: eerlijk, met een case uit Hasselt",
-    "desc": "Website laten maken in Genk? Nog geen klant in Genk, wel een kliniek in Hasselt waar patiënten zelf online boeken. €150 per maand, excl. btw.",
+    "desc": "Gratis website laten maken in Genk? Nog geen klant in Genk, wel een kliniek in Hasselt waar patiënten zelf online boeken. Geen opstartkost, €100 per jaar.",
     "service": "Website laten maken in Genk",
     "areaServed": {"@type": "City", "name": "Genk", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
   },
   "hero": {
     "eyebrow": "Genk",
-    "h1a": "Website laten maken in Genk,",
+    "h1a": "Gratis website laten maken in Genk,",
     "h1b": "met het dichtste punt in Hasselt.",
     "lede": "Een website laten maken in Genk? Eerlijk is eerlijk: we hebben nog geen klant in Genk. Ons dichtste werk staat in Hasselt, bij Clinic3D. Hier lees je één kant van die case: hoe patiënten daar zelf online boeken, en hoeveel er nog gebeld werd.",
     "cta": "Plan een gratis demo",
     "cta2": "Bekijk de cijfers",
     "cta2_href": "#bereikbaar",
-    "feiten": ["Nog geen klant in Genk", "Dichtste case: Clinic3D, Hasselt", "681 afspraken, 39 telefoontjes", "€150 per maand, excl. btw"]
+    "feiten": ["Nog geen klant in Genk", "Dichtste case: Clinic3D, Hasselt", "681 afspraken, 39 telefoontjes", "Gratis website, €100 per jaar"]
   },
   "kaart": {
     "titel": "Genk, en onze klant in Hasselt",
@@ -134,7 +134,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Alles op deze pagina,",
       "h2b": "voor één prijs per maand.",
-      "lede": "Alles op deze pagina zit in het pakket Online groeien. Er komt geen opstartkost bij.",
+      "lede": "Alles op deze pagina zit in het pakket Online groeien. Er komt geen opstartkost bij. Een website alleen is gratis, enkel €100 per jaar.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Maandelijks opzegbaar, zonder opstartkost",
@@ -147,7 +147,7 @@
         "Landingspagina's voor je belangrijkste diensten",
         "Berichten uit WhatsApp, Instagram en mail in één inbox"
       ],
-      "extra": "Mis je toch veel telefoontjes terwijl je met een klant bezig bent? Een AI-receptioniste neemt op voor €750 eenmalig en €150 per maand, met 300 belminuten inbegrepen. Prijzen excl. btw.",
+      "extra": "Mis je toch veel telefoontjes terwijl je met een klant bezig bent? Een AI-receptioniste neemt op voor €750 eenmalig en €200 per maand, met 300 belminuten inbegrepen. Prijzen excl. btw.",
       "links": [
         {"label": "Diensten en prijzen", "href": "Diensten"},
         {"label": "Kies je pakket met de pakketkiezer", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
@@ -170,7 +170,7 @@
     "h2a": "Vragen uit Genk,",
     "h2b": "zonder omwegen beantwoord.",
     "items": [
-      {"q": "Wat kost een website laten maken in Genk?", "a": "€150 per maand, excl. btw. Daarvoor krijg je de site, online boeken, het beheer van je Google-profiel en een reviewvraag na elke afspraak. Er is geen opstartkost."},
+      {"q": "Wat kost een website laten maken in Genk?", "a": "Een website alleen is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Wil je er online boeken, het beheer van je Google-profiel en een reviewvraag na elke afspraak bij, dan is het Online groeien: €200 per maand."},
       {"q": "Hebben jullie klanten in Genk?", "a": "Nee, nog niet. De dichtste klant is Clinic3D in Hasselt. Je kunt de site van de kliniek zelf bekijken, en op de pagina van de [case](Clinic3D) staan alle cijfers met hun bron."},
       {"q": "Hoeveel werd er bij Clinic3D nog gebeld?", "a": "Over 263 dagen kwamen er via ons platform 39 telefoontjes binnen, tegenover 681 ingeplande afspraken. Patiënten kunnen zelf online boeken en krijgen daarna vanzelf een bevestiging en een herinnering."},
       {"q": "Hoe krijg ik meer reviews op Google?", "a": "Door erom te vragen op het juiste moment. Na een afspraak krijgt je klant vanzelf een mail met één knop naar het reviewvenster van Google. Hoeveel reviews dat oplevert, kunnen we niet beloven."},

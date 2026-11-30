@@ -18,7 +18,7 @@ FILE = 'advertenties.html'
 SLUG = 'advertenties'
 SEED = 'Contact.html'                       # startbestand als de pagina nog niet bestaat
 SITE = 'https://emlaunchpad.com/'
-PRICE = '200'                               # Ebert 02/03 (GOEDGEKEURD): advertentiebeheer €200 per maand, excl. btw
+PRICE = '250'                               # Ebert 02/03 (GOEDGEKEURD): advertentiebeheer €250 per maand, excl. btw
 
 def esc(s):
     return html.escape(str(s), quote=False)
@@ -105,8 +105,8 @@ def head(L, lang, pre, s):
 def tail(pre, footer='<div id="footer-mount"></div>'):
     # zoals de branchepagina's: geen i18n-pages.js nodig, de tekst staat al vertaald in de HTML
     return f'''{footer}
-<script src="{pre}i18n.js?v=20261103a"></script>
-<script src="{pre}site.js?v=20261126a"></script>
+<script src="{pre}i18n.js?v=20261130a"></script>
+<script src="{pre}site.js?v=20261130a"></script>
 <script src="{pre}fx.js?v={V_FX}"></script>
 <script src="{pre}spoor.js?v={V_JS}"></script>
 </body>

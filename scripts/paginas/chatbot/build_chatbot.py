@@ -52,9 +52,9 @@ def head(L, lang, pre, s):
         {'@type': 'ListItem', 'position': 3, 'name': bc[2], 'item': base}]})
     g.append({'@type': 'Service', '@id': base + '#service', 'name': m['service'], 'serviceType': 'AI chatbot', 'url': base,
               'description': m['desc'], 'provider': {'@id': site + '#business'},
-              'offers': {'@type': 'Offer', 'name': m['offer'], 'price': '50', 'priceCurrency': 'EUR', 'url': base,
+              'offers': {'@type': 'Offer', 'name': m['offer'], 'price': '100', 'priceCurrency': 'EUR', 'url': base,
                          'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
-                         'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '50', 'priceCurrency': 'EUR', 'unitCode': 'MON',
+                         'priceSpecification': {'@type': 'UnitPriceSpecification', 'price': '100', 'priceCurrency': 'EUR', 'unitCode': 'MON',
                                                 'name': m['offer_unit'], 'valueAddedTaxIncluded': False}},
               'areaServed': {'@type': 'Country', 'name': 'Belgium'}})
     g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}}
@@ -64,9 +64,9 @@ def head(L, lang, pre, s):
 
 def tail(pre, footer='<div id="footer-mount"></div>'):
     return f'''{footer}
-<script src="{pre}i18n.js?v=20261103a"></script>
-<script src="{pre}i18n-pages.js?v=20261028a"></script>
-<script src="{pre}site.js?v=20261126a"></script>
+<script src="{pre}i18n.js?v=20261130a"></script>
+<script src="{pre}i18n-pages.js?v=20261130a"></script>
+<script src="{pre}site.js?v=20261130a"></script>
 <script src="{pre}stars.js?v=1"></script>
 <script src="{pre}ai-chatbot.js?v={V_JS}"></script>
 </body>

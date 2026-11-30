@@ -12,9 +12,9 @@
     "klant": "Bambine: Portfolio (scripts/paginas/portfolio/nl.json), ai-team/kennis/martijn/claudecode-14 en -05. Amakhosi: Portfolio en claudecode-13."
   },
   "meta": {
-    "title": "Website laten maken in Lommel | EM Launchpad",
+    "title": "Gratis website laten maken in Lommel | EM Launchpad",
     "ogtitle": "Website laten maken in Lommel: zo boeken ouders bij Bambine",
-    "desc": "Website laten maken in Lommel? Voor Bambine bouwden we een site met online boeken, extra's en een digitale cadeaubon. €150 per maand, excl. btw.",
+    "desc": "Gratis website laten maken in Lommel? Voor Bambine bouwden we een site met online boeken, extra's en een digitale cadeaubon. Enkel €100 per jaar.",
     "service": "Website laten maken in Lommel",
     "areaServed": {
       "@type": "City",
@@ -27,7 +27,7 @@
   },
   "hero": {
     "eyebrow": "Lommel",
-    "h1a": "Website laten maken in Lommel,",
+    "h1a": "Gratis website laten maken in Lommel,",
     "h1b": "waar ouders online een warm bad boeken.",
     "lede": "Een website laten maken in Lommel? In galerij Vivaldi zit Bambine, de babywellness en mamazorg van Ine. Wij bouwden haar nieuwe site, met online boeken, extra's bij een sessie en een cadeaubon die je meteen digitaal koopt. Iets verder, in Hamont-Achel, deden we iets gelijkaardigs voor een privésauna.",
     "cta": "Plan een gratis demo",
@@ -37,7 +37,7 @@
       "Klant in Lommel: Bambine",
       "Online boeken met extra's",
       "Digitale cadeaubon",
-      "€150 per maand, excl. btw"
+      "Gratis website, €100 per jaar"
     ]
   },
   "kaart": {
@@ -163,7 +163,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Online boeken en betalen",
       "h2b": "in één maandprijs.",
-      "lede": "Dat pakket heet Online groeien. Er is geen opstartkost, en je kunt elke maand opzeggen.",
+      "lede": "Dat pakket heet Online groeien. Er is geen opstartkost, en je kunt elke maand opzeggen. Een website alleen is gratis, enkel €100 per jaar.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Geen opstartkost, maandelijks opzegbaar",
@@ -175,7 +175,7 @@
         "Je Google-bedrijfsprofiel en reviewverzoeken",
         "Al je berichten op één scherm"
       ],
-      "extra": "Krijg je veel vragen via berichtjes? Een AI-chatbot antwoordt voor €50 per maand extra. Wil je dat iemand je telefoon opneemt terwijl je met een klant bezig bent? Dat doet een AI-receptioniste: eenmalig €750, daarna €150 per maand met 300 belminuten. Alles excl. btw.",
+      "extra": "Krijg je veel vragen via berichtjes? Een AI-chatbot antwoordt voor €100 per maand extra. Wil je dat iemand je telefoon opneemt terwijl je met een klant bezig bent? Dat doet een AI-receptioniste: eenmalig €750, daarna €200 per maand met 300 belminuten. Alles excl. btw.",
       "links": [
         {
           "label": "Alle diensten en prijzen",
@@ -210,7 +210,7 @@
     "items": [
       {
         "q": "Wat kost een website laten maken in Lommel?",
-        "a": "Een vaste maandprijs: €150, excl. btw, voor de site, het boekingssysteem en de automatische mails. Opstartkosten zijn er niet, en je zit nergens aan vast: opzeggen kan elke maand."
+        "a": "Een website alleen is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Met het boekingssysteem en de automatische mails erbij is het Online groeien: €200 per maand, en opzeggen kan elke maand."
       },
       {
         "q": "Kunnen klanten bij het boeken een extra kiezen?",

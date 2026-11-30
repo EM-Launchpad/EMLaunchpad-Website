@@ -50,7 +50,7 @@
  ],
  "meta": {
   "title": "AI-automatisering voor kmo's in België | EM Launchpad",
-  "desc": "Bevestigen, herinneren, factureren en om een review vragen: wij bouwen de workflows die dat vanzelf doen. In Online groeien, €150 per maand, excl. btw.",
+  "desc": "Bevestigen, herinneren, factureren en om een review vragen: wij bouwen de workflows die dat vanzelf doen. In Online groeien, €200 per maand, excl. btw.",
   "ogtitle": "AI-automatisering voor kmo's in België | EM Launchpad",
   "service": "AI-automatisering",
   "offer": "Inbegrepen in het pakket Online groeien"
@@ -75,7 +75,7 @@
   "label": "Kies wat er gebeurt",
   "read_label": "Wat er net vanzelf gebeurde",
   "foot": [
-   "Zit in Online groeien, €150 per maand, excl. btw",
+   "Zit in Online groeien, €200 per maand, excl. btw",
    "Wij bouwen en onderhouden de workflows",
    "Meestal live binnen 14 dagen"
   ],
@@ -613,7 +613,7 @@
   "eyebrow": "Wat het kost",
   "h2a": "Geen apart prijskaartje.",
   "h2b": "Het zit in Online groeien.",
-  "lede": "Automatisering hoort bij het pakket Online groeien: €150 per maand, excl. btw en maandelijks opzegbaar. Daarin zit ook alles waar de workflows mee werken.",
+  "lede": "Automatisering hoort bij het pakket Online groeien: €200 per maand, excl. btw en maandelijks opzegbaar. Daarin zit ook alles waar de workflows mee werken.",
   "list": [
    "Slimme workflows",
    "Website",
@@ -633,7 +633,7 @@
    {
     "id": "chatbot",
     "label": "AI-chatbot",
-    "price": 50,
+    "price": 100,
     "ring": "AI-CHATBOT",
     "href": "AI%20Chatbots",
     "more": "Wat doet de AI-chatbot?"
@@ -641,7 +641,7 @@
    {
     "id": "receptie",
     "label": "AI-receptioniste",
-    "price": 150,
+    "price": 200,
     "ring": "AI-RECEPTIONISTE",
     "href": "AI%20Voice%20Agents",
     "more": "Wat doet de AI-receptioniste?",
@@ -652,7 +652,7 @@
   "cta2": "Bekijk het pakket",
   "cons_eyebrow": "Voor wie verder wil",
   "cons_h": "Zelf leren werken met AI? Dat is AI Consulting.",
-  "cons_txt": "Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk. Introductieprijs: €200 per maand (excl. btw), die binnenkort omhoog gaat.",
+  "cons_txt": "Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk. Introductieprijs: €250 per maand (excl. btw), die binnenkort omhoog gaat.",
   "cons_link": "Meer over AI Consulting",
   "cons_cta": "Plan een gratis demo"
  },
@@ -690,7 +690,7 @@
   "h2b": "voor het begint te lopen.",
   "kost": {
    "label": "Wat het kost:",
-   "text": "Automatisering heeft geen aparte prijs. Ze zit in Online groeien: €150 per maand, maandelijks opzegbaar. Alle prijzen excl. btw.",
+   "text": "Automatisering heeft geen aparte prijs. Ze zit in Online groeien: €200 per maand, maandelijks opzegbaar. Alle prijzen excl. btw.",
    "link": "Alle prijzen op een rij",
    "href": "Diensten#prijzen"
   },
@@ -701,7 +701,7 @@
    },
    {
     "q": "Wat kost AI-automatisering?",
-    "a": "Automatisering heeft geen aparte prijs. Ze zit in Online groeien: €150 per maand, maandelijks opzegbaar. Wil je er een AI-chatbot bij, dan komt daar €50 per maand bij. De AI-receptioniste kost €150 per maand en eenmalig €750. Alle prijzen excl. btw."
+    "a": "Automatisering heeft geen aparte prijs. Ze zit in Online groeien: €200 per maand, maandelijks opzegbaar. Wil je er een AI-chatbot bij, dan komt daar €100 per maand bij. De AI-receptioniste kost €200 per maand en eenmalig €750. Alle prijzen excl. btw."
    },
    {
     "q": "Wat kan er vanzelf lopen?",

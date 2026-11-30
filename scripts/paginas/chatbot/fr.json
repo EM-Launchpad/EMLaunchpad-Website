@@ -2,7 +2,7 @@
   "meta": {
     "title": "Chatbot IA pour votre entreprise | EM Launchpad",
     "ogtitle": "Chatbot IA : chaque question a sa réponse, même à 23:47",
-    "desc": "Un chatbot IA qui répond et prend des rendez-vous sur votre site, WhatsApp, Instagram et Messenger. +50 € par mois en plus de Croissance en ligne, HTVA.",
+    "desc": "Un chatbot IA qui répond et prend des rendez-vous sur votre site, WhatsApp, Instagram et Messenger. +100 € par mois en plus de Croissance en ligne, HTVA.",
     "service": "Chatbots IA",
     "offer": "Chatbot IA (par mois)",
     "offer_unit": "Par mois"
@@ -384,9 +384,9 @@
   "price": {
     "eyebrow": "Ce que ça coûte",
     "h2a": "Votre chatbot en plus :",
-    "h2b": "+ 50 € par mois.",
-    "text": "En complément du pack Croissance en ligne (150 € par mois, résiliable chaque mois). Le coût supplémentaire couvre les crédits IA utilisés par votre chatbot. Tous les prix HTVA.",
-    "amount": "50 €",
+    "h2b": "+ 100 € par mois.",
+    "text": "En complément du pack Croissance en ligne (200 € par mois, résiliable chaque mois). Le coût supplémentaire couvre les crédits IA utilisés par votre chatbot. Tous les prix HTVA.",
+    "amount": "100 €",
     "per": "/ mois",
     "plus": "en plus de Croissance en ligne · HTVA",
     "points": [
@@ -425,7 +425,7 @@
     "h2b": "avant de commencer.",
     "cost": {
       "label": "Ce que ça coûte :",
-      "text": "50 € par mois en plus de Croissance en ligne (150 € par mois). Ensemble 200 € par mois, résiliable chaque mois. Tous les prix HTVA.",
+      "text": "100 € par mois en plus de Croissance en ligne (200 € par mois). Ensemble 300 € par mois, résiliable chaque mois. Tous les prix HTVA.",
       "link": "Tous les tarifs en un coup d’œil"
     },
     "items": [
@@ -451,7 +451,7 @@
       },
       {
         "q": "Combien coûte un chatbot IA ?",
-        "a": "50 € par mois, en complément du pack Croissance en ligne (150 € par mois, résiliable chaque mois). Le coût supplémentaire couvre les crédits IA utilisés par votre chatbot. Tous les prix HTVA."
+        "a": "100 € par mois, en complément du pack Croissance en ligne (200 € par mois, résiliable chaque mois). Le coût supplémentaire couvre les crédits IA utilisés par votre chatbot. Tous les prix HTVA."
       },
       {
         "q": "En combien de temps le bot est-il en ligne ?",

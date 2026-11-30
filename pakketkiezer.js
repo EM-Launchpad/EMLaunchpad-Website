@@ -48,7 +48,7 @@ var PK = (function () {
     var EML = a.doel === 'team';
     var outcome = CONS ? (DG ? 'B' : 'A') : EML ? (DG ? 'F' : 'E') : (DG ? 'C' : 'D');
     /* maandprijs op de schaal; de €750 eenmalig van de receptioniste telt niet mee (aparte regel) */
-    var price = (DG ? 150 : 0) + (C === 'ja' ? 50 : 0) + (R === 'ja' ? 150 : 0);
+    var price = (DG ? 200 : 0) + (C === 'ja' ? 100 : 0) + (R === 'ja' ? 200 : 0);
 
     var ribs = [];
     needs.forEach(function (n) { n.ribs.forEach(function (r) { if (ribs.indexOf(r) < 0) ribs.push(r); }); });
@@ -86,8 +86,8 @@ var PK = (function () {
       else proof = 'afspraken';
     }
     var alt = [];
-    if (R === 'twijfel') alt.push({ x: 'recep', p: price + 150 });
-    if (C === 'twijfel') alt.push({ x: 'chat', p: price + 50 });
+    if (R === 'twijfel') alt.push({ x: 'recep', p: price + 200 });
+    if (C === 'twijfel') alt.push({ x: 'chat', p: price + 100 });
 
     return { needs: needs, R: R, C: C, DG: DG, CONS: CONS, EML: EML, outcome: outcome, price: price, ribs: ribs,
              why: why, not: not, talk: talk, proof: proof, alt: alt,
@@ -95,7 +95,7 @@ var PK = (function () {
   }
 
   /* maandprijs van een eigen keuze; een uitbreiding bestaat alleen bovenop Online groeien */
-  function prijs(k) { return k && k.dg ? 150 + (k.c ? 50 : 0) + (k.r ? 150 : 0) : 0; }
+  function prijs(k) { return k && k.dg ? 200 + (k.c ? 100 : 0) + (k.r ? 200 : 0) : 0; }
 
   return { advies: advies, prijs: prijs };
 })();
@@ -127,7 +127,7 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
   function lc(s) { return s ? s.charAt(0).toLowerCase() + s.slice(1) : s; }
   function uc(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
   function wide() { return window.matchMedia('(min-width: 960px)').matches; }
-  /* bedragen voluit voor de schermlezer: "+€150" -> "plus 150 euro" */
+  /* bedragen voluit voor de schermlezer: "+€200" -> "plus 200 euro" */
   function spoken(s) {
     return String(s).replace(/(\+\s?)?€\s?(\d[\d.]*)|(\+\s?)?(\d[\d.]*)[\s ]€/g, function (m, p1, n1, p3, n3) {
       return ((p1 || p3) ? U.plus_word + ' ' : '') + (n1 || n3) + ' ' + U.euro_word;
@@ -192,7 +192,7 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
   var priceEls = [$('[data-pk-price="a"]', svg), $('[data-pk-price="b"]', svg)], pi = 0, priceTxt = priceEls[0].textContent;
   var plate = $('[data-pk-plate]', svg), consEl = $('[data-pk-cons]', svg), emlEl = $('[data-pk-eml]', svg), noteCount = $('[data-pk-note="count"]', svg);
   var ribEls = $$('.pk-rib', svg);
-  var tags = $$('.pk-tag.pk-wide', svg);   /* ONLINE GROEIEN, +€50, +€150 onder de stukken op de toonbank */
+  var tags = $$('.pk-tag.pk-wide', svg);   /* ONLINE GROEIEN, +€100, +€200 onder de stukken op de toonbank */
   var OFF = { K1: -54, K2: -22, K3: 10, S: 50, dg: -30, chat: 34, recep: 60 };
   var HOME = { dg: [428, 326], chat: [492, 326], recep: [526, 326] };
   var O = {};
@@ -473,18 +473,18 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
     });
     if (v.pieces.dg !== 'counter') {
       var names = A.ribs.slice().sort(function (a, b) { return a - b; }).map(function (r) { return D.ribs[r - 1]; });
-      catchUl.appendChild(li(U.dg + ' · ' + eur(150), 'dg', names.length ? fill(U.catch_dg_sub, { ribs: names.join(', ') }) : U.catch_dg_base));
+      catchUl.appendChild(li(U.dg + ' · ' + eur(200), 'dg', names.length ? fill(U.catch_dg_sub, { ribs: names.join(', ') }) : U.catch_dg_base));
     }
     /* de receptioniste kost ook €750 eenmalig: altijd als aparte regel, nooit in de maandprijs */
-    [['chat', 50, ''], ['recep', 150, U.once]].forEach(function (x) {
+    [['chat', 100, ''], ['recep', 200, U.once]].forEach(function (x) {
       var m = v.pieces[x[0]];
       if (m === 'pan') catchUl.appendChild(li(uc(U[x[0]]) + ' · +' + eur(x[1]), x[0], x[2]));
       else if (m === 'float') catchUl.appendChild(li(uc(U[x[0]]) + ' · ' + U.talk, x[0], fill(U.catch_maybe, { p: '+' + eur(x[1]) }) + (x[2] ? ', ' + x[2] : '')));
     });
     if (A.CONS) catchUl.appendChild(li(U.cons_side, 'cons'));
     if (A.EML) catchUl.appendChild(li(U.eml_side, 'eml'));
-    if (v.pieces.recep === 'counter' && S.a.opr) offUl.appendChild(li(fill(U.off_recep, { p: eur(150) }), 'recep'));
-    if (v.pieces.chat === 'counter' && S.a.ber) offUl.appendChild(li(fill(U.off_chat, { p: eur(50) }), 'chat'));
+    if (v.pieces.recep === 'counter' && S.a.opr) offUl.appendChild(li(fill(U.off_recep, { p: eur(200) }), 'recep'));
+    if (v.pieces.chat === 'counter' && S.a.ber) offUl.appendChild(li(fill(U.off_chat, { p: eur(100) }), 'chat'));
     if (S.a.doel && !A.CONS) offUl.appendChild(li(U.off_cons, 'cons'));
     var empty = !needsUl.children.length && !catchUl.children.length;
     if (!needsUl.children.length) needsUl.appendChild(li(U.empty));
@@ -710,9 +710,9 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
     T.once.hidden = !kk.r;
     var parts = [];
     if (kk.dg && (k || A.outcome !== 'A' && A.outcome !== 'D' && A.outcome !== 'E')) {
-      parts.push(fill(R.opbouw_dg, { p: eur(150) }));
-      if (kk.c) parts.push(fill(R.opbouw_chat, { p: eur(50) }));
-      if (kk.r) parts.push(fill(R.opbouw_recep, { p: eur(150) }));
+      parts.push(fill(R.opbouw_dg, { p: eur(200) }));
+      if (kk.c) parts.push(fill(R.opbouw_chat, { p: eur(100) }));
+      if (kk.r) parts.push(fill(R.opbouw_recep, { p: eur(200) }));
     }
     if (A.outcome === 'B' && !k) parts.push(R.opbouw_cons);
     if (A.outcome === 'F' && !k) parts.push(R.opbouw_eml);
@@ -732,7 +732,7 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
       var ns = A.needs.slice(0, 3).map(function (n) { return lc(fill(D.needs[n.key], vv)); }).join(', ');
       pt = (A.outcome === 'B' ? R.cons_txt : R.eml_txt) + ' ' + fill(R.b_txt, { needs: ns, list: listOf(A.k).join(' + '), p: eur(A.price), once: onceTxt(A.k) });
     } else if (A.outcome === 'E') pt = R.eml_txt;
-    else if (A.outcome === 'D') pt = fill(R.d_txt, { p: eur(150) });
+    else if (A.outcome === 'D') pt = fill(R.d_txt, { p: eur(200) });
     T.ptxt.textContent = pt; T.ptxt.hidden = !pt;
     /* bij EML AI Team: link naar de dienstpagina */
     var eml = A.outcome === 'E' || A.outcome === 'F';
@@ -740,9 +740,9 @@ if (typeof module === 'object' && module.exports) module.exports = PK;
     /* waarom, niet, bespreken */
     lis(T.why, A.why.map(function (w) { return { b: R.said + ' ' + lc(fill(D.why[w][0], vv)), t: D.why[w][1] }; }));
     T.whyw.hidden = !A.why.length;
-    lis(T.not, A.not.map(function (n) { return { t: fill(D.not[n], { p: eur(n.indexOf('recep') === 0 ? 150 : 50) }) }; }));
+    lis(T.not, A.not.map(function (n) { return { t: fill(D.not[n], { p: eur(n.indexOf('recep') === 0 ? 200 : 100) }) }; }));
     T.notw.hidden = !A.not.length;
-    lis(T.talk, A.talk.map(function (x) { return { t: fill(D.talk[x], { p: eur(x === 'recep' ? 150 : 50) }) }; }));
+    lis(T.talk, A.talk.map(function (x) { return { t: fill(D.talk[x], { p: eur(x === 'recep' ? 200 : 100) }) }; }));
     T.talkw.hidden = !A.talk.length;
     T.proof.hidden = !A.proof;
     if (A.proof) T.proofv.textContent = D.proof[A.proof];

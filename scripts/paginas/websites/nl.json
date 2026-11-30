@@ -50,10 +50,14 @@
  ],
  "meta": {
   "title": "Website laten maken met online boeken | EM Launchpad",
-  "desc": "Wij ontwerpen, bouwen en beheren je website: snel op de gsm, met online boeken, formulieren en betalen. In Online groeien, €150 per maand, excl. btw.",
+  "desc": "Wij ontwerpen, bouwen en beheren je website: snel op de gsm, met online boeken, formulieren en betalen. In Online groeien, €200 per maand, excl. btw.",
   "ogtitle": "Website laten maken met online boeken | EM Launchpad",
   "service": "Websites",
-  "offer": "Inbegrepen in het pakket Online groeien"
+  "offer": "Inbegrepen in het pakket Online groeien",
+  "offer_free": "Gratis website",
+  "offer_free_desc": "Geen opstartkost, daarna €100 per jaar, excl. btw.",
+  "offer_free_setup": "Opstartkost",
+  "offer_free_year": "Per jaar"
  },
  "crumbs": [
   "Home",
@@ -69,7 +73,7 @@
   "cta": "Plan een gratis demo",
   "cta2": "Bekijk echt werk",
   "foot": [
-   "Zit in Online groeien, €150 per maand, excl. btw",
+   "Zit in Online groeien, €200 per maand, excl. btw",
    "Wij bouwen en beheren hem",
    "Meestal live binnen 14 dagen"
   ],
@@ -329,7 +333,7 @@
     "href": "Afsprakensysteem"
    },
    {
-    "label": "Ook 's avonds antwoorden op vragen? Dat is de AI-chatbot, + €50 per maand, excl. btw",
+    "label": "Ook 's avonds antwoorden op vragen? Dat is de AI-chatbot, + €100 per maand, excl. btw",
     "href": "AI%20Chatbots"
    }
   ]
@@ -435,7 +439,7 @@
   "eyebrow": "Wat het kost",
   "h2a": "Geen apart prijskaartje.",
   "h2b": "Je website zit in Online groeien.",
-  "lede": "€150 per maand, excl. btw en maandelijks opzegbaar. Wij bouwen en beheren je volledige digitale werking. Je website is daar het begin van.",
+  "lede": "€200 per maand, excl. btw en maandelijks opzegbaar. Wij bouwen en beheren je volledige digitale werking. Je website is daar het begin van.",
   "head": "STUKLIJST · ONLINE GROEIEN",
   "rows": [
    [
@@ -482,7 +486,7 @@
    ],
    [
     "PRIJS",
-    "€150 / maand"
+    "€200 / maand"
    ],
    [
     "LOOPTIJD",
@@ -498,7 +502,7 @@
    {
     "id": "cb",
     "label": "AI-chatbot",
-    "price": 50,
+    "price": 100,
     "txt": "Beantwoordt vragen op je site, ook 's avonds.",
     "row": "AI-chatbot",
     "href": "AI%20Chatbots"
@@ -506,7 +510,7 @@
    {
     "id": "rc",
     "label": "AI-receptioniste",
-    "price": 150,
+    "price": 200,
     "txt": "Neemt je telefoon op.",
     "row": "AI-receptioniste",
     "href": "AI%20Voice%20Agents",
@@ -514,7 +518,7 @@
    }
   ],
   "total_label": "Jouw maandprijs (excl. btw)",
-  "cons": "Zelf leren werken met AI? Dat is AI Consulting, €200 per maand (introductieprijs).",
+  "cons": "Zelf leren werken met AI? Dat is AI Consulting, €250 per maand (introductieprijs).",
   "cons_link": "Bekijk de pakketten",
   "cta": "Plan een gratis demo",
   "cta2": "Bekijk het pakket"
@@ -550,11 +554,11 @@
   "items": [
    {
     "q": "Wat kost een website laten maken?",
-    "a": "Bij ons is er geen apart prijskaartje en geen opstartkost. Je website zit in Online groeien: €150 per maand, excl. btw en maandelijks opzegbaar. Daarin zitten ook je Google-profiel, reviewverzoeken, je CRM en online betalen."
+    "a": "Je website is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Wil je ook je Google-profiel, reviewverzoeken, je CRM en online betalen? Dan zit je website in Online groeien: €200 per maand, excl. btw en maandelijks opzegbaar."
    },
    {
     "q": "Hoeveel kost een website per jaar?",
-    "a": "Twaalf keer €150, dus €1.800 per jaar, excl. btw. Daar zitten het ontwerp, het bouwen, de hosting en het beheer al in. Je betaalt per maand en kunt elke maand stoppen."
+    "a": "Een gratis website kost €100 per jaar, excl. btw, zonder opstartkost. In Online groeien zit je website mee: twaalf keer €200, dus €2.400 per jaar, met online boeken, reviews en opvolging. Je betaalt per maand en kunt elke maand stoppen."
    },
    {
     "q": "Hoe snel staat mijn site online?",
@@ -566,7 +570,7 @@
    },
    {
     "q": "Zit er een chatbot bij?",
-    "a": "Niet standaard. De AI-chatbot is een uitbreiding van €50 per maand. Wil je dat er ook iemand je telefoon opneemt? Dat is de AI-receptioniste: €150 per maand en eenmalig €750. Alle prijzen excl. btw."
+    "a": "Niet standaard. De AI-chatbot is een uitbreiding van €100 per maand. Wil je dat er ook iemand je telefoon opneemt? Dat is de AI-receptioniste: €200 per maand en eenmalig €750. Alle prijzen excl. btw."
    },
    {
     "q": "Ik heb al een site. Moet die weg?",

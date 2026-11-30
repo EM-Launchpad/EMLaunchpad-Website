@@ -47,7 +47,7 @@ def head(L, lang, pre, s):
     if tone == 'blauw':
         keys = attr(json.dumps(L.get('skyKeys') or [], separators=(',', ':')))
         hd = hd.replace(body_tag, body_tag + '\n<div aria-hidden="true" class="sky" data-keys="%s" data-sky=""><i class="sky-a"></i><i class="sky-b"></i></div>' % keys)
-    # structured data: kruimelpad, dienst met prijs (€750 eenmalig + €150 per maand, excl. btw; patroon fase 0) en FAQ
+    # structured data: kruimelpad, dienst met prijs (€750 eenmalig + €200 per maand, excl. btw; patroon fase 0) en FAQ
     mm = re.search(r'(<script type="application/ld\+json">)(.*?)(</script>)', hd, re.S)
     data = json.loads(mm.group(2))
     site = 'https://emlaunchpad.com/'
@@ -69,7 +69,7 @@ def head(L, lang, pre, s):
                          'eligibleRegion': {'@type': 'Country', 'name': 'BE'},
                          'priceSpecification': [
                              {'@type': 'UnitPriceSpecification', 'price': '750', 'priceCurrency': 'EUR', 'name': m['offer_setup'], 'valueAddedTaxIncluded': False},
-                             {'@type': 'UnitPriceSpecification', 'price': '150', 'priceCurrency': 'EUR', 'unitCode': 'MON', 'name': m['offer_month'], 'valueAddedTaxIncluded': False}]}}))
+                             {'@type': 'UnitPriceSpecification', 'price': '200', 'priceCurrency': 'EUR', 'unitCode': 'MON', 'name': m['offer_month'], 'valueAddedTaxIncluded': False}]}}))
     g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': q['a']}}
                                                  for q in L['faq']['items']]})
     data['@graph'] = g
@@ -77,9 +77,9 @@ def head(L, lang, pre, s):
 
 def tail(pre, footer='<div id="footer-mount"></div>'):
     return f'''{footer}
-<script src="{pre}i18n.js?v=20261103a"></script>
-<script src="{pre}i18n-pages.js?v=20261028a"></script>
-<script src="{pre}site.js?v=20261126a"></script>
+<script src="{pre}i18n.js?v=20261130a"></script>
+<script src="{pre}i18n-pages.js?v=20261130a"></script>
+<script src="{pre}site.js?v=20261130a"></script>
 <script src="{pre}stars.js?v=1"></script>
 <script src="{pre}fx.js?v={V_FX}"></script>
 <script src="{pre}receptioniste.js?v={V_JS}"></script>

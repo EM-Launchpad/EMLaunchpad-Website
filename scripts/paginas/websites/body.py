@@ -179,7 +179,7 @@ def body(L, lang, pre, SITES):
     data = {'lang': lang, 'rel': rel, 'ui': u, 'sites': jsites, 'h2b_t': wk['h2b_t'], 'sr_hero': h['sr'],
             'an': {'site': an_site, 'gsm': B(an_site)['gsm'], 'hl': [x['hl'] for x in items]},
             'plat': {'done': ph['done'], 'btn': ph['btn'], 'again': pf['again'], 'sr_done': pf['sr_done']},
-            'meet': mt, 'base': 150, 'hero': {'chip_wait': h['chip_wait'], 'chip_fallback': h['chip_fallback']},
+            'meet': mt, 'base': 200, 'hero': {'chip_wait': h['chip_wait'], 'chip_fallback': h['chip_fallback']},
             'cta': {'micro': ct['micro'], 'micro_fb': ct['micro_fb']}}
     djson = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 
@@ -347,7 +347,7 @@ def body(L, lang, pre, SITES):
 </div>
 <div class="ws-prijs-grid">
 <div class="ws-tblock">
-<div class="ws-total"><span class="ws-total-l">{esc(pr['total_label'])}</span><b>{'' if lang == 'fr' else '<span class="ws-eur">€</span>'}<span class="ws-amt" data-ws-amt=""><span aria-hidden="true" class="ws-amt-d">150</span><span class="sr-only">150</span></span>{'<span class="ws-eur">€</span>' if lang == 'fr' else ''}</b><em data-ws-per="">{esc(u['per'])}</em></div>
+<div class="ws-total"><span class="ws-total-l">{esc(pr['total_label'])}</span><b>{'' if lang == 'fr' else '<span class="ws-eur">€</span>'}<span class="ws-amt" data-ws-amt=""><span aria-hidden="true" class="ws-amt-d">200</span><span class="sr-only">200</span></span>{'<span class="ws-eur">€</span>' if lang == 'fr' else ''}</b><em data-ws-per="">{esc(u['per'])}</em></div>
 <p class="ws-addl">{esc(pr['addons_label'])}</p>
 <div aria-label="{attr(pr['addons_label'])}" class="ws-addons" role="group">{addons}</div>
 {onces}

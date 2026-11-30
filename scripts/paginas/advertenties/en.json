@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Google Ads management for your business | EM Launchpad",
-    "desc": "We set up and manage your Google Ads. You see which enquiry or booking came from which ad. €200 a month on top of Online Growth, excl. VAT.",
+    "desc": "We set up and manage your Google Ads. You see which enquiry or booking came from which ad. €250 a month on top of Online Growth, excl. VAT.",
     "ogtitle": "Google Ads: see which ad brings in your customers",
     "service": "Ad management (Google Ads)",
     "service_type": "Google Ads management",
@@ -25,7 +25,7 @@
     "lede": "We set up and manage your ads. When an enquiry or booking comes in through an ad, your customer overview shows which campaign and which ad it came from. Not just clicks, but who became a customer.",
     "cta1": "Book a free demo",
     "cta2": "Follow an enquiry",
-    "facts": ["€200 a month on top of Online Growth, excl. VAT", "You pay your budget directly to Google", "Cancellable monthly"],
+    "facts": ["€250 a month on top of Online Growth, excl. VAT", "You pay your budget directly to Google", "Cancellable monthly"],
     "vis": {
       "label": "Example",
       "q": "painter living room and stairwell",
@@ -190,9 +190,9 @@
     "h2a": "A fixed fee.",
     "h2b": "Your budget goes to Google.",
     "text": "You pay us a fixed fee for the management. You pay your ad budget yourself to Google or Meta, and we don't add anything on top.",
-    "amount": "€200",
+    "amount": "€250",
     "per": "a month, excl. VAT",
-    "plus": "On top of Online Growth (€150 a month)",
+    "plus": "On top of Online Growth (€200 a month)",
     "points": [
       "Setting up and managing your ads",
       "The source of enquiries and bookings in your customer overview",
@@ -200,7 +200,7 @@
       "A report every month",
       "No setup fee, cancellable monthly"
     ],
-    "samen": "Together with Online Growth: €350 a month, excl. VAT, plus your ad budget.",
+    "samen": "Together with Online Growth: €500 a month, excl. VAT, plus your ad budget.",
     "cta": "Book a free demo",
     "cta2": "View Online Growth"
   },
@@ -209,7 +209,7 @@
     "h2a": "Good",
     "h2b": "to know.",
     "items": [
-      {"q": "What does ad management cost?", "a": "€200 a month, excl. VAT, on top of [Online Growth](Diensten#pakket-1) (€150 a month). There's no setup fee and it's cancellable monthly. You pay your ad budget directly to Google or Meta."},
+      {"q": "What does ad management cost?", "a": "€250 a month, excl. VAT, on top of [Online Growth](Diensten#pakket-1) (€200 a month). There's no setup fee and it's cancellable monthly. You pay your ad budget directly to Google or Meta."},
       {"q": "How much ad budget do I need?", "a": "That depends on your sector, your area and how many enquiries you can handle. We look at it together in the free demo. You choose the budget, and it only changes with your approval."},
       {"q": "Who owns the Google Ads account?", "a": "You do. It's in your name and you pay the budget with your own payment card. We get access through an invitation, without you sharing a password. If you stop, you keep your account and all the history."},
       {"q": "How do I see which enquiry came from an ad?", "a": "When an enquiry or booking comes in through a form or the calendar of our platform, it carries its source: the campaign and the ad. You see it with the customer in your customer overview. It works when the visitor enquires or books on the page the ad leads to. That's why we have your ads land on a page with your form or calendar on it."},

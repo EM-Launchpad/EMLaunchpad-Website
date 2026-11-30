@@ -4,15 +4,15 @@
  "skyKeys": [{"p":0,"ax":70,"ay":36,"bx":12,"by":96,"ao":0.9,"bo":0.4},{"p":0.3,"ax":26,"ay":42,"bx":80,"by":70,"ao":0.6,"bo":0.7},{"p":0.6,"ax":76,"ay":56,"bx":20,"by":30,"ao":0.7,"bo":0.6},{"p":1,"ax":46,"ay":36,"bx":56,"by":42,"ao":1,"bo":1}],
  "meta": {
   "title": "Website voor schoonheidssalon en wellness | EM Launchpad",
-  "desc": "Een website waar klanten zelf reserveren voor je schoonheidssalon, sauna of wellness, zoals bij Amakhosi en Bambine. €150 per maand, excl. btw.",
+  "desc": "Een website waar klanten zelf reserveren voor je schoonheidssalon, sauna of wellness, zoals bij Amakhosi en Bambine. €200 per maand, excl. btw.",
   "ogtitle": "Een website waar je klanten zelf reserveren | EM Launchpad",
   "service": "Website voor schoonheidssalons en wellness",
   "serviceType": "Website met online reserveren",
   "audience": "Schoonheidssalons, sauna's en wellness",
   "offers": [
-   {"name": "Online groeien: website en online agenda", "desc": "Website, online reserveren, Google-profiel, reviews, CRM en automatische opvolging. Maandelijks opzegbaar.", "month": 150},
-   {"name": "AI-chatbot (uitbreiding)", "desc": "Bovenop Online groeien.", "month": 50},
-   {"name": "AI-receptioniste (uitbreiding)", "desc": "Bovenop Online groeien, met 300 belminuten per maand.", "month": 150, "once": 750}
+   {"name": "Online groeien: website en online agenda", "desc": "Website, online reserveren, Google-profiel, reviews, CRM en automatische opvolging. Maandelijks opzegbaar.", "month": 200},
+   {"name": "AI-chatbot (uitbreiding)", "desc": "Bovenop Online groeien.", "month": 100},
+   {"name": "AI-receptioniste (uitbreiding)", "desc": "Bovenop Online groeien, met 300 belminuten per maand.", "month": 200, "once": 750}
   ]
  },
  "hero": {
@@ -23,7 +23,7 @@
   "lede": "Een website voor je schoonheidssalon, sauna of wellness waarop klanten zelf een behandeling en een moment kiezen, meteen betalen als jij dat wil, en vanzelf een bevestiging en herinnering krijgen. Wij bouwen en beheren hem. Jij blijft bij je klant.",
   "cta2": "Welk pakket past bij je salon?",
   "cta2_href": "Pakketkiezer",
-  "feiten": ["€150 per maand, excl. btw", "Maandelijks opzegbaar", "Meestal live binnen 14 dagen"],
+  "feiten": ["€200 per maand, excl. btw", "Maandelijks opzegbaar", "Meestal live binnen 14 dagen"],
   "img": {
    "base": "schoonheid-amakhosi-bambine",
    "sizes": "(max-width: 960px) calc(100vw - 32px), 560px",
@@ -81,14 +81,14 @@
   "eyebrow": "Vier bouwstenen",
   "h2a": "Wat je salon krijgt,",
   "h2b": "en wat het kost.",
-  "lede": "De website en de online agenda zitten samen in het pakket Online groeien. De chatbot en de receptioniste neem je erbij als je ze nodig hebt.",
+  "lede": "De website en de online agenda zitten samen in het pakket Online groeien. De chatbot en de receptioniste neem je erbij als je ze nodig hebt. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar.",
   "items": [
-   {"naam": "Website", "prijs": "€150", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Je behandelingen en prijzen als een overzichtelijke kaart, foto's van je ruimte en één duidelijke knop om te reserveren. Snel op de gsm en goed te lezen voor Google.", "link": {"t": "Meer over websites", "href": "Websites"}},
-   {"naam": "Online agenda", "prijs": "Inbegrepen", "per": "in de €150", "noot": "Zelfde pakket, geen meerprijs", "tekst": "Klanten kiezen zelf behandeling, dag en uur, en boeken extra's in één keer mee. Bevestiging, herinnering en de vraag om een review vertrekken vanzelf, per mail.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
-   {"naam": "AI-chatbot", "prijs": "+ €50", "per": "per maand", "noot": "Bovenop Online groeien", "tekst": "Antwoordt op je website, WhatsApp, Instagram en Messenger, ook 's avonds, en helpt je klant meteen naar een vrij moment. Hij weet wat jij hem leert: je behandelingen, prijzen en praktische info.", "link": {"t": "Meer over de AI-chatbot", "href": "AI%20Chatbots"}},
-   {"naam": "AI-receptioniste", "prijs": "+ €150", "per": "per maand", "eenmalig": "+ €750 eenmalig", "noot": "300 belminuten inbegrepen, daarna €0,35 per minuut", "tekst": "Neemt de telefoon op als jij met een klant bezig bent. Ze beantwoordt vragen, verwijst naar je online agenda om te reserveren en noteert wat ze niet zelf kan regelen, zodat jij later terugbelt.", "link": {"t": "Meer over de AI-receptioniste", "href": "AI%20Voice%20Agents"}}
+   {"naam": "Website", "prijs": "€200", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Je behandelingen en prijzen als een overzichtelijke kaart, foto's van je ruimte en één duidelijke knop om te reserveren. Snel op de gsm en goed te lezen voor Google.", "link": {"t": "Meer over websites", "href": "Websites"}},
+   {"naam": "Online agenda", "prijs": "Inbegrepen", "per": "in de €200", "noot": "Zelfde pakket, geen meerprijs", "tekst": "Klanten kiezen zelf behandeling, dag en uur, en boeken extra's in één keer mee. Bevestiging, herinnering en de vraag om een review vertrekken vanzelf, per mail.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
+   {"naam": "AI-chatbot", "prijs": "+ €100", "per": "per maand", "noot": "Bovenop Online groeien", "tekst": "Antwoordt op je website, WhatsApp, Instagram en Messenger, ook 's avonds, en helpt je klant meteen naar een vrij moment. Hij weet wat jij hem leert: je behandelingen, prijzen en praktische info.", "link": {"t": "Meer over de AI-chatbot", "href": "AI%20Chatbots"}},
+   {"naam": "AI-receptioniste", "prijs": "+ €200", "per": "per maand", "eenmalig": "+ €750 eenmalig", "noot": "300 belminuten inbegrepen, daarna €0,35 per minuut", "tekst": "Neemt de telefoon op als jij met een klant bezig bent. Ze beantwoordt vragen, verwijst naar je online agenda om te reserveren en noteert wat ze niet zelf kan regelen, zodat jij later terugbelt.", "link": {"t": "Meer over de AI-receptioniste", "href": "AI%20Voice%20Agents"}}
   ],
-  "som": [["Website en online agenda", "€150 per maand"], ["Met de AI-chatbot", "€200 per maand"], ["Met de AI-receptioniste", "€300 per maand + €750 eenmalig"], ["Met allebei", "€350 per maand + €750 eenmalig"]],
+  "som": [["Website en online agenda", "€200 per maand"], ["Met de AI-chatbot", "€300 per maand"], ["Met de AI-receptioniste", "€400 per maand + €750 eenmalig"], ["Met allebei", "€500 per maand + €750 eenmalig"]],
   "voet": "Alle prijzen excl. btw. Online groeien is maandelijks opzegbaar."
  },
  "gesprek": {
@@ -135,13 +135,13 @@
   "h2a": "Wat salons ons vragen,",
   "h2b": "voor ze starten.",
   "items": [
-   {"q": "Wat kost een website voor een schoonheidssalon?", "a": "€150 per maand, excl. btw, in het pakket Online groeien. Daarin zitten je website, de online agenda, je Google-profiel, reviews, je CRM en de automatische opvolging, plus hosting, beheer en support. Er is geen opstartkost en je zegt maandelijks op."},
+   {"q": "Wat kost een website voor een schoonheidssalon?", "a": "€200 per maand, excl. btw, in het pakket Online groeien. Daarin zitten je website, de online agenda, je Google-profiel, reviews, je CRM en de automatische opvolging, plus hosting, beheer en support. Er is geen opstartkost en je zegt maandelijks op. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar."},
    {"q": "Kunnen klanten online reserveren en meteen betalen?", "a": "Ja. Je klant kiest een behandeling en een moment en betaalt meteen online. Zo werkt het bij Amakhosi: wie een arrangement reserveert, betaalt het meteen. Wil je liever dat er ter plaatse betaald wordt, zoals bij Bambine, dan kan dat ook."},
    {"q": "Kan ik een voorschot vragen bij een reservatie?", "a": "Ja. In plaats van het volledige bedrag kan je klant bij het boeken een voorschot betalen. Bij welke behandelingen en hoeveel, beslis je zelf. Clinic3D, een kliniek in Hasselt, vraagt zo een voorschot bij de langere behandelingen."},
    {"q": "Hoe annuleert een klant een reservatie?", "a": "Zoals jij het wil. In de bevestiging en de herinnering kan een link staan om te annuleren of te verplaatsen; het vrijgekomen moment staat dan weer open in je agenda. Wil je dat klanten bellen om af te zeggen, zoals bij Bambine, dan laten we die link weg en zetten we je afspraken in de mail."},
    {"q": "Kan ik cadeaubonnen online verkopen?", "a": "Ja. Bij Amakhosi kies je een bon voor een arrangement, je betaalt online en de bon komt met een unieke code per mail. Bij Bambine koop je een digitale bon met een vast bedrag, of vraag je een echte bon aan via een formulier."},
    {"q": "Werkt dit ook voor een privésauna of wellness?", "a": "Ja, Amakhosi is een privésauna in Hamont-Achel. Gasten boeken er arrangementen van enkele uren of een overnachting, en na een overnachting blokkeert het systeem de ochtend erna. Ze krijgen een bevestiging, een herinnering en achteraf een bedankje."},
-   {"q": "Neemt de AI-receptioniste op als ik met een klant bezig ben?", "a": "Ja. Je laat je huidige nummer doorschakelen en kiest of ze altijd opneemt of alleen als jij niet opneemt. Ze stelt zich voor zoals jij wilt, en we stellen haar zo in dat de beller weet dat hij met een AI-assistent praat. Ze beantwoordt vragen uit wat jij haar leert, verwijst naar je online agenda om te reserveren en noteert de rest. Ze kost €150 per maand en €750 eenmalig bovenop Online groeien, excl. btw."},
+   {"q": "Neemt de AI-receptioniste op als ik met een klant bezig ben?", "a": "Ja. Je laat je huidige nummer doorschakelen en kiest of ze altijd opneemt of alleen als jij niet opneemt. Ze stelt zich voor zoals jij wilt, en we stellen haar zo in dat de beller weet dat hij met een AI-assistent praat. Ze beantwoordt vragen uit wat jij haar leert, verwijst naar je online agenda om te reserveren en noteert de rest. Ze kost €200 per maand en €750 eenmalig bovenop Online groeien, excl. btw."},
    {"q": "Hoe snel staat mijn website online?", "a": "Meestal binnen 14 dagen. We hebben je behandelingen nodig met prijs en duur, je openingsuren en foto's van je zaak. We ontwerpen de site samen met jou: jouw foto's, jouw teksten, jouw kleuren."},
    {"q": "Wat als ik stop?", "a": "Online groeien zeg je maandelijks op. We dragen alles aan je over: je website en al je gegevens gaan naar jou. Ook je klantenlijst blijft dus van jou."}
   ],

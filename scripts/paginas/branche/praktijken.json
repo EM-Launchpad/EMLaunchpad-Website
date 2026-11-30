@@ -10,9 +10,9 @@
   "serviceType": "Website met online afsprakensysteem",
   "audience": "Praktijken en klinieken: kinesisten, osteopaten, klinieken",
   "offers": [
-   {"name": "Online groeien: website en online afsprakensysteem", "desc": "Website, online afspraken met herinneringen, Google-profiel, reviews, CRM en automatische opvolging. Maandelijks opzegbaar.", "month": 150},
-   {"name": "AI-chatbot (uitbreiding)", "desc": "Bovenop Online groeien.", "month": 50},
-   {"name": "AI-receptioniste (uitbreiding)", "desc": "Bovenop Online groeien, met 300 belminuten per maand.", "month": 150, "once": 750}
+   {"name": "Online groeien: website en online afsprakensysteem", "desc": "Website, online afspraken met herinneringen, Google-profiel, reviews, CRM en automatische opvolging. Maandelijks opzegbaar.", "month": 200},
+   {"name": "AI-chatbot (uitbreiding)", "desc": "Bovenop Online groeien.", "month": 100},
+   {"name": "AI-receptioniste (uitbreiding)", "desc": "Bovenop Online groeien, met 300 belminuten per maand.", "month": 200, "once": 750}
   ]
  },
  "hero": {
@@ -23,7 +23,7 @@
   "lede": "Een website laten maken voor je praktijk, met een online afsprakensysteem erin: patiënten boeken zelf een consult of behandeling, krijgen vanzelf een bevestiging en een herinnering, en jij houdt je handen vrij voor wie voor je zit.",
   "cta2": "Kies je pakket in zes vragen",
   "cta2_href": "Pakketkiezer",
-  "feiten": ["€150 per maand, excl. btw", "Clinic3D: 650 bevestigde afspraken", "Meestal live binnen 14 dagen"],
+  "feiten": ["€200 per maand, excl. btw", "Clinic3D: 650 bevestigde afspraken", "Meestal live binnen 14 dagen"],
   "img": {
    "base": "praktijk-clinic3d-afspraak",
    "sizes": "(max-width: 960px) calc(100vw - 32px), 560px",
@@ -63,14 +63,14 @@
   "eyebrow": "Vier bouwstenen",
   "h2a": "Wat je praktijk krijgt,",
   "h2b": "en wat je ervoor betaalt.",
-  "lede": "Website en online afsprakensysteem zitten samen in Online groeien. Chatbot en receptioniste zijn uitbreidingen: neem ze pas als je praktijk ze nodig heeft.",
+  "lede": "Website en online afsprakensysteem zitten samen in Online groeien. Chatbot en receptioniste zijn uitbreidingen: neem ze pas als je praktijk ze nodig heeft. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, enkel €100 per jaar.",
   "items": [
-   {"naam": "Website", "prijs": "€150", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Wie je bent, welke behandelingen je doet en wat ze kosten, en hoe patiënten je praktijk vinden. Rustig en duidelijk, zonder beloftes over resultaten.", "link": {"t": "Meer over websites", "href": "Websites"}},
-   {"naam": "Online afsprakensysteem", "prijs": "Inbegrepen", "per": "in de €150", "noot": "Zelfde pakket", "tekst": "Patiënten kiezen zelf een consult of behandeling met de juiste duur. Bevestiging, herinnering en opvolging vertrekken automatisch. Een voorschot bij langere behandelingen kan ook.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
-   {"naam": "AI-chatbot", "prijs": "+ €50", "per": "per maand", "noot": "Bovenop Online groeien", "tekst": "Beantwoordt praktische vragen op je website, WhatsApp, Instagram en Messenger: hoe lang een eerste afspraak duurt, wat iemand meebrengt, waar de praktijk is. We stellen hem zo in dat hij bij medische vragen naar jou verwijst.", "link": {"t": "Meer over de AI-chatbot", "href": "AI%20Chatbots"}},
-   {"naam": "AI-receptioniste", "prijs": "+ €150", "per": "per maand", "eenmalig": "+ €750 eenmalig", "noot": "300 belminuten inbegrepen, daarna €0,35 per minuut", "tekst": "Neemt op als jij in behandeling bent. Ze beantwoordt praktische vragen, verwijst naar de online agenda om een afspraak te maken en noteert wie teruggebeld wil worden. Medisch advies geeft ze niet.", "link": {"t": "Meer over de AI-receptioniste", "href": "AI%20Voice%20Agents"}}
+   {"naam": "Website", "prijs": "€200", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Wie je bent, welke behandelingen je doet en wat ze kosten, en hoe patiënten je praktijk vinden. Rustig en duidelijk, zonder beloftes over resultaten.", "link": {"t": "Meer over websites", "href": "Websites"}},
+   {"naam": "Online afsprakensysteem", "prijs": "Inbegrepen", "per": "in de €200", "noot": "Zelfde pakket", "tekst": "Patiënten kiezen zelf een consult of behandeling met de juiste duur. Bevestiging, herinnering en opvolging vertrekken automatisch. Een voorschot bij langere behandelingen kan ook.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
+   {"naam": "AI-chatbot", "prijs": "+ €100", "per": "per maand", "noot": "Bovenop Online groeien", "tekst": "Beantwoordt praktische vragen op je website, WhatsApp, Instagram en Messenger: hoe lang een eerste afspraak duurt, wat iemand meebrengt, waar de praktijk is. We stellen hem zo in dat hij bij medische vragen naar jou verwijst.", "link": {"t": "Meer over de AI-chatbot", "href": "AI%20Chatbots"}},
+   {"naam": "AI-receptioniste", "prijs": "+ €200", "per": "per maand", "eenmalig": "+ €750 eenmalig", "noot": "300 belminuten inbegrepen, daarna €0,35 per minuut", "tekst": "Neemt op als jij in behandeling bent. Ze beantwoordt praktische vragen, verwijst naar de online agenda om een afspraak te maken en noteert wie teruggebeld wil worden. Medisch advies geeft ze niet.", "link": {"t": "Meer over de AI-receptioniste", "href": "AI%20Voice%20Agents"}}
   ],
-  "som": [["Website en online afspraken", "€150 per maand"], ["Met chatbot", "€200 per maand"], ["Met receptioniste", "€300 per maand + €750 eenmalig"], ["Met chatbot en receptioniste", "€350 per maand + €750 eenmalig"]],
+  "som": [["Website en online afspraken", "€200 per maand"], ["Met chatbot", "€300 per maand"], ["Met receptioniste", "€400 per maand + €750 eenmalig"], ["Met chatbot en receptioniste", "€500 per maand + €750 eenmalig"]],
   "voet": "Prijzen excl. btw. Online groeien zeg je maandelijks op."
  },
  "gesprek": {
@@ -113,13 +113,13 @@
   "h2a": "Wat praktijken ons vragen,",
   "h2b": "eerlijk beantwoord.",
   "items": [
-   {"q": "Wat kost een website met online afspraken voor een praktijk?", "a": "€150 per maand, excl. btw, in het pakket Online groeien: website, online afsprakensysteem met herinneringen, Google-profiel, reviews, CRM en automatische opvolging, met hosting, beheer en support. Geen opstartkost, maandelijks opzegbaar."},
+   {"q": "Wat kost een website met online afspraken voor een praktijk?", "a": "€200 per maand, excl. btw, in het pakket Online groeien: website, online afsprakensysteem met herinneringen, Google-profiel, reviews, CRM en automatische opvolging, met hosting, beheer en support. Geen opstartkost, maandelijks opzegbaar. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, enkel €100 per jaar."},
    {"q": "Werkt het ook voor een kinesist of osteopaat?", "a": "Ja. Het systeem werkt voor elke praktijk met afspraken: je zet je behandelingen erin met hun duur, je uren en eventueel meerdere therapeuten met elk hun eigen agenda. Eerlijk gezegd: onze praktijkcase is een medisch-esthetische kliniek, Clinic3D. Een kinepraktijk of osteopaat hebben we nog niet als klant."},
    {"q": "Helpen herinneringen echt tegen no-shows?", "a": "Een herinnering geeft de patiënt de kans om op tijd te verplaatsen of af te zeggen, in plaats van weg te blijven. Bij Clinic3D kregen patiënten een bevestiging, een herinnering en achteraf een opvolging. Over 263 dagen werden daar 650 van de 681 ingeplande afspraken bevestigd en 31 op voorhand geannuleerd. Dat is een meting bij één praktijk, geen belofte voor de jouwe."},
    {"q": "Kan ik een voorschot vragen?", "a": "Ja. Bij Clinic3D betaalt een patiënt €25 voorschot voor behandelingen van 45 minuten of langer, zodat er minder geannuleerd wordt. Of en wanneer je een voorschot vraagt, beslis je zelf. Betalen gaat online."},
    {"q": "Hoe zit het met de GDPR?", "a": "In het formulier vragen we alleen wat nodig is voor de afspraak, met de vraag om er geen medische gegevens in te zetten. Het vakje voor nieuws staat standaard uit. Wie geen berichten meer wil, krijgt ze niet meer. Je privacyverklaring en voorwaarden laat je nakijken door een jurist; wij zetten ze op je site."},
    {"q": "Mag een patiënt medische info in het formulier zetten?", "a": "Liever niet, en dat staat er ook bij. Bij het vak voor opmerkingen staat dat medische gegevens besproken worden tijdens de afspraak, niet in een formulier. Zo komen ze niet in mails of in je CRM terecht."},
-   {"q": "Wat doet de AI-receptioniste bij een medische vraag?", "a": "Ze geeft geen advies. Ze zegt dat ze die vraag niet kan beantwoorden, noteert ze met het nummer van de beller, en jij belt terug. Of ze verbindt door met de praktijk. Praktische vragen beantwoordt ze uit wat jij haar meegeeft. Prijs: €150 per maand en €750 eenmalig bovenop Online groeien, excl. btw."},
+   {"q": "Wat doet de AI-receptioniste bij een medische vraag?", "a": "Ze geeft geen advies. Ze zegt dat ze die vraag niet kan beantwoorden, noteert ze met het nummer van de beller, en jij belt terug. Of ze verbindt door met de praktijk. Praktische vragen beantwoordt ze uit wat jij haar meegeeft. Prijs: €200 per maand en €750 eenmalig bovenop Online groeien, excl. btw."},
    {"q": "Kunnen patiënten zelf annuleren of verplaatsen?", "a": "Ja, als je dat wil. In de bevestiging en de herinnering staat dan een link om te annuleren of te verplaatsen, zoals bij Clinic3D. Het vrijgekomen uur staat meteen weer open voor een andere patiënt."},
    {"q": "Wat als ik stop?", "a": "Je zegt Online groeien maandelijks op. We dragen alles aan je over: je website en al je gegevens gaan naar jou, ook de afspraken en contactgegevens van je patiënten."},
    {"q": "Hoe snel staat mijn praktijkwebsite online?", "a": "Meestal binnen 14 dagen. We hebben je behandelingen nodig met duur en prijs, je uren en wie er in de praktijk werkt. Teksten over behandelingen keur je zelf goed: wij zetten geen medische beloftes op je site."}

@@ -197,7 +197,7 @@ def s_prijs(s, C):
     rows = ''.join('<li>%s<span>%s</span></li>' % (CHECK, rich(r)) for r in s['rijen'])
     return f'''{sec_head(s)}
 <div class="rg-prijs">
-<div class="rg-pcard"><p class="rg-k">{esc(s['pakket'])}</p><p class="rg-bedrag"><b>€150</b><span>{esc(s['per'])}</span></p><p class="rg-pvw">{esc(s['voorwaarden'])}</p></div>
+<div class="rg-pcard"><p class="rg-k">{esc(s['pakket'])}</p><p class="rg-bedrag"><b>€200</b><span>{esc(s['per'])}</span></p><p class="rg-pvw">{esc(s['voorwaarden'])}</p></div>
 <div class="rg-prows"><ul class="rg-list">{rows}</ul><p class="rg-extra">{rich(s['extra'])}</p>{links(s.get('links'))}</div>
 </div>'''
 

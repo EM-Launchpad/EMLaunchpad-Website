@@ -50,7 +50,7 @@
  ],
  "meta": {
   "title": "AI automation for SMEs in Belgium | EM Launchpad",
-  "desc": "Confirm, remind, invoice and ask for a review: we build the workflows that do it by themselves. Part of Online Growth, €150 a month, excl. VAT.",
+  "desc": "Confirm, remind, invoice and ask for a review: we build the workflows that do it by themselves. Part of Online Growth, €200 a month, excl. VAT.",
   "ogtitle": "AI automation for SMEs in Belgium | EM Launchpad",
   "service": "AI automation",
   "offer": "Included in the Online Growth package"
@@ -75,7 +75,7 @@
   "label": "Choose what happens",
   "read_label": "What just happened by itself",
   "foot": [
-   "Part of Online Growth, €150 a month, excl. VAT",
+   "Part of Online Growth, €200 a month, excl. VAT",
    "We build and maintain the workflows",
    "Usually live within 14 days"
   ],
@@ -613,7 +613,7 @@
   "eyebrow": "What it costs",
   "h2a": "No separate price tag.",
   "h2b": "It's part of Online Growth.",
-  "lede": "Automation is part of the Online Growth package: €150 a month, excl. VAT and cancellable monthly. It also covers everything the workflows run on.",
+  "lede": "Automation is part of the Online Growth package: €200 a month, excl. VAT and cancellable monthly. It also covers everything the workflows run on.",
   "list": [
    "Smart workflows",
    "Website",
@@ -633,7 +633,7 @@
    {
     "id": "chatbot",
     "label": "AI chatbot",
-    "price": 50,
+    "price": 100,
     "ring": "AI CHATBOT",
     "href": "AI%20Chatbots",
     "more": "What does the AI chatbot do?"
@@ -641,7 +641,7 @@
    {
     "id": "receptie",
     "label": "AI receptionist",
-    "price": 150,
+    "price": 200,
     "ring": "AI RECEPTIONIST",
     "href": "AI%20Voice%20Agents",
     "more": "What does the AI receptionist do?",
@@ -652,7 +652,7 @@
   "cta2": "View the package",
   "cons_eyebrow": "For those who want to go further",
   "cons_h": "Want to learn to work with AI yourself? That's AI Consulting.",
-  "cons_txt": "About two sessions a month, support via WhatsApp and a plan every quarter. We don't implement it for you: we teach you to use AI in your own work. Introductory price: €200 a month (excl. VAT), going up soon.",
+  "cons_txt": "About two sessions a month, support via WhatsApp and a plan every quarter. We don't implement it for you: we teach you to use AI in your own work. Introductory price: €250 a month (excl. VAT), going up soon.",
   "cons_link": "More about AI Consulting",
   "cons_cta": "Book a free demo"
  },
@@ -690,7 +690,7 @@
   "h2b": "before it starts running.",
   "kost": {
    "label": "What it costs:",
-   "text": "Automation has no separate price. It's part of Online Growth: €150 a month, cancellable monthly. All prices excl. VAT.",
+   "text": "Automation has no separate price. It's part of Online Growth: €200 a month, cancellable monthly. All prices excl. VAT.",
    "link": "All prices at a glance",
    "href": "Diensten#prijzen"
   },
@@ -701,7 +701,7 @@
    },
    {
     "q": "What does AI automation cost?",
-    "a": "Automation has no separate price. It's part of Online Growth: €150 a month, cancellable monthly. Want an AI chatbot as well? That's €50 a month extra. The AI receptionist costs €150 a month plus €750 one-off. All prices excl. VAT."
+    "a": "Automation has no separate price. It's part of Online Growth: €200 a month, cancellable monthly. Want an AI chatbot as well? That's €100 a month extra. The AI receptionist costs €200 a month plus €750 one-off. All prices excl. VAT."
    },
    {
     "q": "What can run by itself?",

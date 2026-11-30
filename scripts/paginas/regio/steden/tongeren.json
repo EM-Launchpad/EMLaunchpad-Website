@@ -12,21 +12,21 @@
     "klant": "'t Kleinhof: Portfolio (scripts/paginas/portfolio/nl.json: verhaal, bio- en zorgboerderij, producten), ai-team/kennis/martijn/claudecode-15 (regels van Martijn, navigatie en subpagina's, huisstijl). Mett-U: claudecode-15. Clinic3D-huisstijl: claudecode-12."
   },
   "meta": {
-    "title": "Website laten maken in Tongeren | EM Launchpad",
+    "title": "Gratis website laten maken in Tongeren | EM Launchpad",
     "ogtitle": "Website laten maken in Tongeren: je verhaal en je producten online",
-    "desc": "Website laten maken in Tongeren? Voor 't Kleinhof, vlak bij Tongeren, zetten we hun verhaal en producten online. €150 per maand, excl. btw.",
+    "desc": "Gratis website laten maken in Tongeren? Voor 't Kleinhof, vlak bij Tongeren, zetten we hun verhaal en producten online. Geen opstartkost, €100 per jaar.",
     "service": "Website laten maken in Tongeren",
     "areaServed": {"@type": "City", "name": "Tongeren", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
   },
   "hero": {
     "eyebrow": "Tongeren",
-    "h1a": "Website laten maken in Tongeren,",
+    "h1a": "Gratis website laten maken in Tongeren,",
     "h1b": "met een boerderij als dichtste punt op de kaart.",
     "lede": "Een website laten maken in Tongeren? We hebben er nog geen klant, maar zitten wel vlakbij, in Vechmaal. In dat dorp bouwden we de site van 't Kleinhof, een bio- en zorgboerderij. Hier lees je hoe je een zaak met een eigen verhaal en eigen producten online zet, zonder dat ze haar karakter verliest.",
     "cta": "Plan een gratis demo",
     "cta2": "Lees hoe we het aanpakten",
     "cta2_href": "#kleinhof",
-    "feiten": ["Nog geen klant in Tongeren", "'t Kleinhof in Vechmaal", "Jouw verhaal, jouw stijl", "€150 per maand, excl. btw"]
+    "feiten": ["Nog geen klant in Tongeren", "'t Kleinhof in Vechmaal", "Jouw verhaal, jouw stijl", "Gratis website, €100 per jaar"]
   },
   "kaart": {
     "titel": "Tongeren, met 't Kleinhof en Mett-U in de buurt",
@@ -113,7 +113,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Je verhaal online,",
       "h2b": "voor één vaste maandprijs.",
-      "lede": "Het pakket heet Online groeien. Een ontwerp in jouw stijl zit erin, net als het beheer achteraf.",
+      "lede": "Het pakket heet Online groeien. Een ontwerp in jouw stijl zit erin, net als het beheer achteraf. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Geen opstartkost, per maand op te zeggen",
@@ -126,7 +126,7 @@
         "Reviews op Google, met een vraag aan je klanten",
         "Hosting en beheer, en wijzigingen via een berichtje"
       ],
-      "extra": "Wil je dat klanten ook een moment kunnen boeken, zoals bij een kliniek of een sauna? Dat kan binnen hetzelfde pakket. Een AI-chatbot kost €50 per maand extra. Alles excl. btw.",
+      "extra": "Wil je dat klanten ook een moment kunnen boeken, zoals bij een kliniek of een sauna? Dat kan binnen hetzelfde pakket. Een AI-chatbot kost €100 per maand extra. Alles excl. btw.",
       "links": [
         {"label": "Bekijk wat er in elk pakket zit", "href": "Diensten"},
         {"label": "Welk pakket? De pakketkiezer helpt", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
@@ -149,7 +149,7 @@
     "h2a": "Vragen uit Tongeren",
     "h2b": "en omstreken.",
     "items": [
-      {"q": "Wat kost een website laten maken in Tongeren?", "a": "Het pakket Online groeien kost €150 per maand, excl. btw. Ontwerp, bouw, hosting en beheer zitten erin. Er is geen opstartkost, en je zit niet voor jaren vast: opzeggen kan per maand."},
+      {"q": "Wat kost een website laten maken in Tongeren?", "a": "Een website alleen is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Het pakket Online groeien, met ontwerp, bouw, hosting, beheer en alles wat erachter draait, kost €200 per maand. Opzeggen kan per maand."},
       {"q": "Hebben jullie al een klant in Tongeren?", "a": "We hebben nog geen klant in Tongeren. De dichtste is 't Kleinhof in Vechmaal, een deelgemeente van Heers. Ook Mett-U zit in Heers. Beide sites kun je zelf bekijken."},
       {"q": "Mijn teksten zijn goed. Moeten die herschreven worden?", "a": "Nee. Bij 't Kleinhof bleef de inhoud dezelfde, met dezelfde links in het menu. Alleen het ontwerp werd nieuw. Wil je wel nieuwe teksten, dan bespreken we dat in de demo."},
       {"q": "Kan de site er landelijk of klassiek uitzien?", "a": "Ja. Je site krijgt de stijl van je zaak. Voor 't Kleinhof kozen we een landelijke, wat ouderwetse look met veel groen en foto's van de velden, en zo staat de site nu online."},

@@ -76,7 +76,7 @@
       "NL · FR · EN",
       "Werkt op je bestaande nummer",
       "Meestal live binnen 14 dagen",
-      "€150 per maand + €750 eenmalig, bovenop Online groeien"
+      "€200 per maand + €750 eenmalig, bovenop Online groeien"
     ],
     "sr_title": "Voorbeeldgesprek",
     "dock_label": "Wat ze intussen regelt"
@@ -655,22 +655,22 @@
     "eyebrow": "Wat het kost",
     "h2a": "Je receptioniste erbij.",
     "h2b": "Voor een vast bedrag per maand.",
-    "lede": "Als uitbreiding op het pakket Online groeien (€150 per maand, maandelijks opzegbaar). De maandprijs dekt de extra kosten voor AI en koppelingen, met 300 belminuten per maand inbegrepen.",
-    "amount": "€150",
+    "lede": "Als uitbreiding op het pakket Online groeien (€200 per maand, maandelijks opzegbaar). De maandprijs dekt de extra kosten voor AI en koppelingen, met 300 belminuten per maand inbegrepen.",
+    "amount": "€200",
     "per": "/ maand",
     "plus": "bovenop Online groeien",
     "bill": [
       [
         "Online groeien",
-        "€150 / maand"
+        "€200 / maand"
       ],
       [
         "AI-receptioniste",
-        "+ €150 / maand"
+        "+ €200 / maand"
       ],
       [
         "Samen",
-        "€300 / maand"
+        "€400 / maand"
       ],
       [
         "Eenmalig",
@@ -737,7 +737,7 @@
       },
       {
         "q": "Wat kost een AI-receptioniste?",
-        "a": "€750 eenmalig en €150 per maand, als uitbreiding op het pakket Online groeien (€150 per maand, maandelijks opzegbaar). In de maandprijs zitten 300 belminuten; elke extra minuut kost €0,35. Alle prijzen excl. btw."
+        "a": "€750 eenmalig en €200 per maand, als uitbreiding op het pakket Online groeien (€200 per maand, maandelijks opzegbaar). In de maandprijs zitten 300 belminuten; elke extra minuut kost €0,35. Alle prijzen excl. btw."
       },
       {
         "q": "Werkt het op mijn bestaande nummer?",

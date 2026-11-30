@@ -5,21 +5,21 @@
   "crumb": "Limburg",
   "plaats": null,
   "meta": {
-    "title": "Website laten maken in Limburg | EM Launchpad",
+    "title": "Gratis website laten maken in Limburg | EM Launchpad",
     "ogtitle": "Website laten maken in Limburg, door twee broers uit Vechmaal",
-    "desc": "Webbureau uit Vechmaal (Heers) met klanten in Hasselt, Lommel, Hamont-Achel en Heers. Website met online boeken vanaf €150 per maand, excl. btw.",
+    "desc": "Webbureau uit Vechmaal (Heers) met klanten in Hasselt, Lommel, Hamont-Achel en Heers. Gratis website, €100 per jaar. Met online boeken €200 per maand.",
     "service": "Website laten maken in Limburg",
     "areaServed": {"@type": "AdministrativeArea", "name": "Limburg", "containedInPlace": {"@type": "Country", "name": "België"}}
   },
   "hero": {
     "eyebrow": "Limburg",
-    "h1a": "Website laten maken in Limburg,",
+    "h1a": "Gratis website laten maken in Limburg,",
     "h1b": "door twee broers uit Vechmaal.",
     "lede": "Een website laten maken in Limburg doe je bij ons rechtstreeks met de makers: Ebert en Martijn Vanbrabant, vanuit Vechmaal in Haspengouw. Op de kaart zie je waar onze klanten zitten, van een kliniek in Hasselt tot een privésauna aan de Nederlandse grens.",
     "cta": "Plan een gratis demo",
     "cta2": "Bekijk de klanten per streek",
     "cta2_href": "#streken",
-    "feiten": ["Vechmaal (Heers)", "Vijf klanten in Limburg", "€150 per maand, excl. btw", "Meestal live binnen 14 dagen"]
+    "feiten": ["Vechmaal (Heers)", "Vijf klanten in Limburg", "Gratis website, €100 per jaar", "Meestal live binnen 14 dagen"]
   },
   "kaart": {
     "titel": "Onze klanten in Limburg",
@@ -139,7 +139,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Overal in Limburg",
       "h2b": "dezelfde prijs.",
-      "lede": "Geen offerte per pagina en geen opstartkost. Je website zit in het pakket Online groeien, samen met wat erachter moet draaien.",
+      "lede": "Geen offerte per pagina. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar. Met alles wat erachter moet draaien, zit je website in het pakket Online groeien.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Maandelijks opzegbaar",
@@ -152,7 +152,7 @@
         "Al je berichten op één plek: WhatsApp, Instagram, e-mail en telefoon",
         "Mailcampagnes, en het beheer van alles door ons"
       ],
-      "extra": "Wil je er iets bij? Een AI-chatbot die vragen beantwoordt, kost €50 per maand extra. Een AI-receptioniste die je telefoon opneemt, kost eenmalig €750 en daarna €150 per maand, met 300 belminuten. Alle prijzen excl. btw.",
+      "extra": "Wil je er iets bij? Een AI-chatbot die vragen beantwoordt, kost €100 per maand extra. Een AI-receptioniste die je telefoon opneemt, kost eenmalig €750 en daarna €200 per maand, met 300 belminuten. Alle prijzen excl. btw.",
       "links": [{"label": "Alle diensten en prijzen", "href": "Diensten"}, {"label": "Twijfel je? Doe de pakketkiezer", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}]
     },
     {
@@ -169,7 +169,7 @@
     "h2a": "Wat je wil weten",
     "h2b": "voor je een demo plant.",
     "items": [
-      {"q": "Wat kost een website laten maken in Limburg?", "a": "Bij ons €150 per maand, excl. btw, waar in Limburg je zaak ook staat. Er is geen opstartkost en je kunt elke maand opzeggen. Je website, je online agenda, je Google-bedrijfsprofiel en de reviewverzoeken zitten erin."},
+      {"q": "Wat kost een website laten maken in Limburg?", "a": "Een website alleen is bij ons gratis: geen opstartkost, enkel €100 per jaar, excl. btw, waar in Limburg je zaak ook staat. Wil je er je online agenda, je Google-bedrijfsprofiel en de reviewverzoeken bij, dan is het Online groeien: €200 per maand, elke maand opzegbaar."},
       {"q": "Komen jullie langs?", "a": "Nee. We werken volledig online. De gratis demo duurt 30 minuten en loopt via Teams, en ook daarna regelen we alles op afstand. Zo maakt het niet uit of je zaak in Lommel, Hasselt of Sint-Truiden staat."},
       {"q": "Hoe lang duurt het voor mijn site online staat?", "a": "Meestal binnen 14 dagen. Hoe sneller we je foto's en teksten hebben, hoe sneller het gaat."},
       {"q": "Kan ik zelf iets aanpassen?", "a": "Je agenda en je beschikbaarheid beheer je zelf in ons platform. Ine van Bambine in Lommel doet dat ook zo. Teksten, foto's en prijzen op je site passen wij voor je aan: een berichtje volstaat."},

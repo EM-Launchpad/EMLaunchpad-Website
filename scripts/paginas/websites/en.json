@@ -49,11 +49,15 @@
   }
  ],
  "meta": {
-  "title": "Website design with online booking | EM Launchpad",
-  "desc": "We design, build and manage your website: fast on mobile, with online booking, forms and payments. Part of Online Growth, €150 a month, excl. VAT.",
-  "ogtitle": "Website design with online booking | EM Launchpad",
+  "title": "Free website design, €100 a year | EM Launchpad",
+  "desc": "Free website: no setup fee, just €100 a year, excl. VAT. With online booking, payments, reviews and follow-up in Online Growth, €200 a month.",
+  "ogtitle": "Free website design, €100 a year | EM Launchpad",
   "service": "Websites",
-  "offer": "Included in the Online Growth package"
+  "offer": "Included in the Online Growth package",
+  "offer_free": "Free website",
+  "offer_free_desc": "No setup fee, then €100 a year, excl. VAT.",
+  "offer_free_setup": "Setup fee",
+  "offer_free_year": "Per year"
  },
  "crumbs": [
   "Home",
@@ -69,7 +73,7 @@
   "cta": "Book a free demo",
   "cta2": "See real work",
   "foot": [
-   "Included in Online Growth, €150 a month, excl. VAT",
+   "Free website, €100 a year, excl. VAT",
    "We build and manage it",
    "Usually live within 14 days"
   ],
@@ -329,7 +333,7 @@
     "href": "Afsprakensysteem"
    },
    {
-    "label": "Answering questions in the evening too? That's the AI chatbot, + €50 per month, excl. VAT",
+    "label": "Answering questions in the evening too? That's the AI chatbot, + €100 per month, excl. VAT",
     "href": "AI%20Chatbots"
    }
   ]
@@ -411,9 +415,9 @@
  },
  "prijs": {
   "eyebrow": "What it costs",
-  "h2a": "No separate price tag.",
-  "h2b": "Your website is included in Online Growth.",
-  "lede": "€150 a month, excl. VAT and cancellable monthly. We build and manage your entire digital operation. Your website is where it starts.",
+  "h2a": "A free website.",
+  "h2b": "Or everything in Online Growth.",
+  "lede": "Your website is free: no setup fee, just €100 a year, excl. VAT. Want booking, payments and follow-up too? Online Growth is €200 a month, excl. VAT and cancellable monthly, and your website is included.",
   "head": "PARTS LIST · ONLINE GROWTH",
   "rows": [
    [
@@ -460,7 +464,7 @@
    ],
    [
     "PRICE",
-    "€150 / month"
+    "€200 / month"
    ],
    [
     "TERM",
@@ -476,7 +480,7 @@
    {
     "id": "cb",
     "label": "AI chatbot",
-    "price": 50,
+    "price": 100,
     "txt": "Answers questions on your site, even in the evening.",
     "row": "AI chatbot",
     "href": "AI%20Chatbots"
@@ -484,7 +488,7 @@
    {
     "id": "rc",
     "label": "AI receptionist",
-    "price": 150,
+    "price": 200,
     "txt": "Answers your phone.",
     "row": "AI receptionist",
     "href": "AI%20Voice%20Agents",
@@ -492,7 +496,7 @@
    }
   ],
   "total_label": "Your monthly price (excl. VAT)",
-  "cons": "Want to learn to work with AI yourself? That's AI Consulting, €200 a month (introductory price).",
+  "cons": "Want to learn to work with AI yourself? That's AI Consulting, €250 a month (introductory price).",
   "cons_link": "View the packages",
   "cta": "Book a free demo",
   "cta2": "View the package"
@@ -528,11 +532,11 @@
   "items": [
    {
     "q": "How much does it cost to get a website made?",
-    "a": "With us there's no separate price tag and no setup fee. Your website is part of Online Growth: €150 a month, excl. VAT and cancellable monthly. That also covers your Google profile, review requests, your CRM and online payments."
+    "a": "Your website is free: no setup fee, just €100 a year, excl. VAT. Want your Google profile, review requests, your CRM and online payments too? Then your website is part of Online Growth: €200 a month, excl. VAT and cancellable monthly."
    },
    {
     "q": "How much does a website cost per year?",
-    "a": "Twelve times €150, so €1,800 a year, excl. VAT. That already includes the design, the build, hosting and management. You pay monthly and can stop any month."
+    "a": "A free website costs €100 a year, excl. VAT, with no setup fee. In Online Growth your website is included: twelve times €200, so €2,400 a year, with online booking, reviews and follow-up. You pay monthly and can stop any month."
    },
    {
     "q": "How soon will my site be online?",
@@ -544,7 +548,7 @@
    },
    {
     "q": "Does it come with a chatbot?",
-    "a": "Not by default. The AI chatbot is an add-on at €50 a month. Want someone to answer your phone too? That's the AI receptionist: €150 a month plus €750 one-off. All prices excl. VAT."
+    "a": "Not by default. The AI chatbot is an add-on at €100 a month. Want someone to answer your phone too? That's the AI receptionist: €200 a month plus €750 one-off. All prices excl. VAT."
    },
    {
     "q": "I already have a site. Does it have to go?",

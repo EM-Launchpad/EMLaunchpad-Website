@@ -68,7 +68,7 @@ def scale_svg(L, u):
     ticks = ''.join('<path class="pk-aux" d="M%.2f %.2fL%.2f %.2f"></path>' % (ang(p, 58) + ang(p, 62 if p else 66)) for p in (-18, -12, -6, 0, 6, 12, 18))
     pan = lambda cx: ('<path class="pk-ln" d="M%d 150V130"></path><path class="pk-ln" d="M%d 128H%d"></path><path class="pk-aux" d="M%d 128Q%d 142 %d 128"></path>'
                       % (cx, cx - 80, cx + 80, cx - 80, cx, cx + 80))
-    eur50, eur150 = fill(L['eur'], {'n': 50}), fill(L['eur'], {'n': 150})
+    eur50, eur150 = fill(L['eur'], {'n': 100}), fill(L['eur'], {'n': 200})   # namen van voor 30/11/2026: chatbot (+€100) en Online groeien / receptioniste (€200)
     chat = pot(20, 17, 14, (2.5, 2.5), 2.8, '<path class="pk-ico pk-ico-s" d="M-4.5 -11h9v5h-5l-2.5 2v-2h-1.5z"></path>')
     recep = pot(30, 25, 24, (3.5, 3), 4.5, '<path class="pk-ico" d="M-5 -17c0 5.5 4.5 10 10 10l1.4-2.4-2.8-1.6-1.3 1.3a5.6 5.6 0 01-3.4-3.4l1.3-1.3-1.6-2.8z"></path>')
     return f'''<svg aria-hidden="true" class="pk-svg" data-pk-svg="" focusable="false" viewBox="0 0 560 344">
@@ -130,7 +130,7 @@ def body(L, lang, pre):
     # de receptioniste kost ook €750 eenmalig: aparte vermelding, niet in de maandprijs
     sw = ''.join('<button aria-pressed="false" class="pk-k" data-pk-k="%s" type="button"><span class="pk-k-dot" aria-hidden="true"></span><b>%s</b><span class="pk-k-p">%s</span>%s</button>'
                  % (k, esc(cap(u[k])), esc(p), '<span class="pk-k-p pk-k-once">%s</span>' % esc(u['once']) if k == 'recep' else '')
-                 for k, p in (('dg', eur(150)), ('chat', '+' + eur(50)), ('recep', '+' + eur(150))))
+                 for k, p in (('dg', eur(200)), ('chat', '+' + eur(100)), ('recep', '+' + eur(200))))
 
     # ---- secties ----
     def links(it):
@@ -139,8 +139,8 @@ def body(L, lang, pre):
                  % (i + 1, i + 1, esc(it['t']), esc(it['d']), links(it)) for i, it in enumerate(W['items']))
     g2 = ''.join('<li class="pk-wrow" data-pk-row="%s"><span class="pk-wn">+%s%s</span><div><b>%s</b><p>%s</p><a class="pk-link" href="%s">%s %s</a></div><em class="pk-tagx" hidden=""></em></li>'
                  % (k, esc(eur(p)), '<span class="pk-wonce">%s</span>' % esc(u['once']) if k == 'recep' else '', esc(cap(u[k])), esc(W[k + '_d']), link(rel, W[k + '_href']), esc(W[k + '_more']), ARROW)
-                 for k, p in (('chat', 50), ('recep', 150)))
-    # naast de schaal: AI Consulting (€200 per maand) en EML AI Team (vanaf €3.500); het prijslabel staat boven de naam
+                 for k, p in (('chat', 100), ('recep', 200)))
+    # naast de schaal: AI Consulting (€250 per maand) en EML AI Team (vanaf €3.500); het prijslabel staat boven de naam
     g3 = ''.join('<li class="pk-wrow pk-wrow-side" data-pk-row="%s"><div><span class="pk-wn">%s</span><b>%s</b><p>%s</p><a class="pk-link" href="%s">%s %s</a></div><em class="pk-tagx" hidden=""></em></li>'
                  % (k, esc(u[lbl]), esc(u[k]), esc(W[k + '_d']), link(rel, W[k + '_href']), esc(W[k + '_more']), ARROW)
                  for k, lbl in (('cons', 'on_request'), ('eml', 'eml_from')))
@@ -241,7 +241,7 @@ def body(L, lang, pre):
 <p class="lead">{esc(W['lede'])}</p>
 </div>
 <div class="pk-wgrid">
-<div class="pk-wg pk-wg1"><h3>{esc(W['g1'])} <span>{esc(eur(150))}</span></h3><p class="pk-wsub">{esc(W['g1_sub'])}</p><ol class="pk-wl">{g1}</ol></div>
+<div class="pk-wg pk-wg1"><h3>{esc(W['g1'])} <span>{esc(eur(200))}</span></h3><p class="pk-wsub">{esc(W['g1_sub'])}</p><ol class="pk-wl">{g1}</ol></div>
 <div class="pk-wcol">
 <div class="pk-wg"><h3>{esc(W['g2'])}</h3><p class="pk-wsub">{esc(W['g2_sub'])}</p><ul class="pk-wl">{g2}</ul></div>
 <div class="pk-wg"><h3>{esc(W['g3'])}</h3><ul class="pk-wl">{g3}</ul></div>

@@ -2,7 +2,7 @@
   "meta": {
     "title": "AI-chatbot laten maken voor je zaak | EM Launchpad",
     "ogtitle": "AI-chatbot: elke vraag beantwoord, ook om 23:47",
-    "desc": "Een AI-chatbot die vragen beantwoordt en afspraken boekt op je website, WhatsApp, Instagram en Messenger. +€50 per maand bovenop Online groeien, excl. btw.",
+    "desc": "Een AI-chatbot die vragen beantwoordt en afspraken boekt op je website, WhatsApp, Instagram en Messenger. +€100 per maand bovenop Online groeien, excl. btw.",
     "service": "AI-chatbots",
     "offer": "AI-chatbot (per maand)",
     "offer_unit": "Per maand"
@@ -384,9 +384,9 @@
   "price": {
     "eyebrow": "Wat het kost",
     "h2a": "Je chatbot erbij:",
-    "h2b": "+ €50 per maand.",
-    "text": "Als uitbreiding op het pakket Online groeien (€150 per maand, maandelijks opzegbaar). De extra kost dekt de AI-credits die je chatbot gebruikt. Alle prijzen excl. btw.",
-    "amount": "€50",
+    "h2b": "+ €100 per maand.",
+    "text": "Als uitbreiding op het pakket Online groeien (€200 per maand, maandelijks opzegbaar). De extra kost dekt de AI-credits die je chatbot gebruikt. Alle prijzen excl. btw.",
+    "amount": "€100",
     "per": "/ maand",
     "plus": "bovenop Online groeien · excl. btw",
     "points": [
@@ -425,7 +425,7 @@
     "h2b": "voor je start.",
     "cost": {
       "label": "Wat het kost:",
-      "text": "€50 per maand bovenop Online groeien (€150 per maand). Samen €200 per maand, maandelijks opzegbaar. Alle prijzen excl. btw.",
+      "text": "€100 per maand bovenop Online groeien (€200 per maand). Samen €300 per maand, maandelijks opzegbaar. Alle prijzen excl. btw.",
       "link": "Alle prijzen op een rij"
     },
     "items": [
@@ -451,7 +451,7 @@
       },
       {
         "q": "Wat kost een AI-chatbot?",
-        "a": "€50 per maand, als uitbreiding op het pakket Online groeien (€150 per maand, maandelijks opzegbaar). De extra kost dekt de AI-credits die je chatbot gebruikt. Alle prijzen excl. btw."
+        "a": "€100 per maand, als uitbreiding op het pakket Online groeien (€200 per maand, maandelijks opzegbaar). De extra kost dekt de AI-credits die je chatbot gebruikt. Alle prijzen excl. btw."
       },
       {
         "q": "Hoe snel staat de bot live?",

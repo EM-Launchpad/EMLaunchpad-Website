@@ -13,21 +13,21 @@
     "klant": "'t Kleinhof en Mett-U: Portfolio (scripts/paginas/portfolio/nl.json), ai-team/kennis/martijn/claudecode-15 (tijdlijn, regels van Martijn, mails Mett-U) en -05 (opbouw van de mails Mett-U). EM Launchpad: 15-STADSPAGINAS.md, deel 4."
   },
   "meta": {
-    "title": "Website laten maken in Heers | EM Launchpad",
+    "title": "Gratis website laten maken in Heers | EM Launchpad",
     "ogtitle": "Website laten maken in Heers: twee klanten in ons eigen dorp",
-    "desc": "Website laten maken in Heers? Wij zitten in Vechmaal en bouwden de sites van 't Kleinhof en Mett-U. €150 per maand, excl. btw.",
+    "desc": "Gratis website laten maken in Heers? Wij zitten in Vechmaal en bouwden de sites van 't Kleinhof en Mett-U. Geen opstartkost, €100 per jaar.",
     "service": "Website laten maken in Heers",
     "areaServed": {"@type": "City", "name": "Heers", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
   },
   "hero": {
     "eyebrow": "Heers",
-    "h1a": "Website laten maken in Heers,",
+    "h1a": "Gratis website laten maken in Heers,",
     "h1b": "de gemeente waar onze kaart begint.",
     "lede": "Een website laten maken in Heers? Dan zoek je eigenlijk bij ons om de hoek. Ons kantoor staat in de Brugstraat in Vechmaal, en twee van onze klanten zitten in dezelfde gemeente: de bio- en zorgboerderij 't Kleinhof, in onze eigen straat, en de vereniging Mett-U, met haar pluktuin in Heks.",
     "cta": "Plan een gratis demo",
     "cta2": "Bekijk het werk van onze buren",
     "cta2_href": "#kleinhof",
-    "feiten": ["Ons kantoor: Vechmaal", "Klanten in Vechmaal en Heks", "Website, opvolging en CRM", "€150 per maand, excl. btw"]
+    "feiten": ["Ons kantoor: Vechmaal", "Klanten in Vechmaal en Heks", "Website, opvolging en CRM", "Gratis website, €100 per jaar"]
   },
   "kaart": {
     "titel": "Twee klanten en ons kantoor, allemaal in Heers",
@@ -124,7 +124,7 @@
       "eyebrow": "Wat het kost",
       "h2a": "Voor een hoeve, een vereniging",
       "h2b": "of een praktijk: één pakket.",
-      "lede": "Of je nu producten, leden of afspraken hebt: het pakket heet Online groeien, en de prijs is overal dezelfde.",
+      "lede": "Of je nu producten, leden of afspraken hebt: het pakket heet Online groeien, en de prijs is overal dezelfde. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
       "voorwaarden": "Geen opstartkost, elke maand opzegbaar",
@@ -136,7 +136,7 @@
         "Je Google-bedrijfsprofiel, ingevuld en bijgehouden",
         "Hosting, beheer en support, door ons"
       ],
-      "extra": "Wil je dat vragen ook 's avonds een antwoord krijgen? Een AI-chatbot kost €50 per maand bovenop het pakket. Alle prijzen excl. btw.",
+      "extra": "Wil je dat vragen ook 's avonds een antwoord krijgen? Een AI-chatbot kost €100 per maand bovenop het pakket. Alle prijzen excl. btw.",
       "links": [
         {"label": "Alles wat in Online groeien zit", "href": "Diensten"},
         {"label": "Zoek je pakket met de pakketkiezer", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
@@ -159,7 +159,7 @@
     "h2a": "Vragen uit Heers,",
     "h2b": "van Vechmaal tot Heks.",
     "items": [
-      {"q": "Wat kost een website laten maken in Heers?", "a": "€150 per maand, excl. btw, voor het pakket Online groeien. Daarin zitten je site, het beheer en wat erachter draait, zoals formulieren met opvolging of een online agenda. Je betaalt geen opstartkost en zegt per maand op als je wil."},
+      {"q": "Wat kost een website laten maken in Heers?", "a": "Een website alleen is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Wil je ook wat erachter draait, zoals formulieren met opvolging of een online agenda, dan is het Online groeien: €200 per maand, per maand opzegbaar."},
       {"q": "Jullie zitten in Heers. Werken jullie dan ter plaatse?", "a": "Nee, ook voor een klant uit onze eigen gemeente werken we online. De demo doen we via Teams, en je materiaal stuur je per mail of via WhatsApp. Zo kies je zelf wanneer je iets doorstuurt."},
       {"q": "Maken jullie ook een website voor een vereniging?", "a": "Ja. Mett-U VZW uit Heks is een vereniging. Hun site toont wie ze zijn en wat ze doen, en achter het contactformulier zit automatische opvolging: een bevestiging voor wie een bericht stuurt, en een melding voor de vereniging."},
       {"q": "Ik heb een hoeve. Moet ik dan online verkopen?", "a": "Nee. Bij 't Kleinhof draait de site rond hun verhaal en wat ze telen. Wat jouw site moet kunnen, beslis je zelf. In de demo bekijken we wat bij jouw hoeve past."},

@@ -17,7 +17,7 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   /* 1. UITBREIDINGEN */
-  var BASE = 150;
+  var BASE = 200;
   var totals = $$('[data-total]');
   var lines = document.querySelector('[data-lines]');
   var onceLines = $$('[data-once-line]');

@@ -76,7 +76,7 @@
       "NL · FR · EN",
       "Works on your existing number",
       "Usually live within 14 days",
-      "€150 a month + €750 one-off, on top of Online Growth"
+      "€200 a month + €750 one-off, on top of Online Growth"
     ],
     "sr_title": "Sample call",
     "dock_label": "What she takes care of meanwhile"
@@ -671,22 +671,22 @@
     "eyebrow": "What it costs",
     "h2a": "Add your receptionist.",
     "h2b": "For one fixed monthly price.",
-    "lede": "As an add-on to the Online Growth package (€150 a month, cancellable monthly). The monthly price covers the extra costs for AI and integrations, with 300 call minutes a month included.",
-    "amount": "€150",
+    "lede": "As an add-on to the Online Growth package (€200 a month, cancellable monthly). The monthly price covers the extra costs for AI and integrations, with 300 call minutes a month included.",
+    "amount": "€200",
     "per": "/ month",
     "plus": "on top of Online Growth",
     "bill": [
       [
         "Online Growth",
-        "€150 / month"
+        "€200 / month"
       ],
       [
         "AI receptionist",
-        "+ €150 / month"
+        "+ €200 / month"
       ],
       [
         "Together",
-        "€300 / month"
+        "€400 / month"
       ],
       [
         "One-off",
@@ -753,7 +753,7 @@
       },
       {
         "q": "What does an AI receptionist cost?",
-        "a": "€750 one-off and €150 a month, as an add-on to the Online Growth package (€150 a month, cancellable monthly). The monthly price includes 300 call minutes; each extra minute costs €0.35. All prices excl. VAT."
+        "a": "€750 one-off and €200 a month, as an add-on to the Online Growth package (€200 a month, cancellable monthly). The monthly price includes 300 call minutes; each extra minute costs €0.35. All prices excl. VAT."
       },
       {
         "q": "Does it work on my existing number?",

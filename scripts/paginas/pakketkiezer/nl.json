@@ -53,7 +53,7 @@
   "meta": {
     "title": "Pakketkiezer: welk pakket past bij je zaak? | EM Launchpad",
     "ogtitle": "Pakketkiezer: eerlijk gewogen | EM Launchpad",
-    "desc": "Zes korte vragen en een eerlijk advies: Online groeien vanaf €150 per maand (excl. btw), AI Consulting, of EML AI Team voor bedrijven met een team."
+    "desc": "Zes korte vragen en een eerlijk advies: Online groeien vanaf €200 per maand (excl. btw), AI Consulting, of EML AI Team voor bedrijven met een team."
   },
   "crumbs": [
     "Home",
@@ -68,7 +68,7 @@
     "h1b": "Eerlijk gewogen.",
     "lede": "Zes korte vragen over je zaak. Bij elk antwoord zie je wat we ertegenover zetten, wat we laten liggen en wat het per maand kost.",
     "facts": "Zes vragen · geen e-mailadres nodig · je antwoorden blijven op je toestel",
-    "figcap": "Een toonbankweegschaal. Links legt je zaak wat ze vraagt, rechts zetten wij ertegenover wat dat opvangt: Online groeien (€150 per maand) en, alleen als het nodig is, de AI-chatbot (+€50) of de AI-receptioniste (+€150, plus €750 eenmalig). Prijzen excl. btw.",
+    "figcap": "Een toonbankweegschaal. Links legt je zaak wat ze vraagt, rechts zetten wij ertegenover wat dat opvangt: Online groeien (€200 per maand) en, alleen als het nodig is, de AI-chatbot (+€100) of de AI-receptioniste (+€200, plus €750 eenmalig). Prijzen excl. btw.",
     "noscript": "Zonder JavaScript zie je de weegschaal niet bewegen. Bij elk antwoord lees je wel wat het betekent, en hieronder staat precies hoe we wegen.",
     "start": "Antwoord, en kijk wat er gebeurt."
   },
@@ -95,9 +95,9 @@
     "chat": "AI-chatbot",
     "recep": "AI-receptioniste",
     "cons": "AI Consulting",
-    "on_request": "€200 per maand (introductieprijs)",
+    "on_request": "€250 per maand (introductieprijs)",
     "tag_dg": "ONLINE GROEIEN",
-    "tag_cons": "AI CONSULTING · €200 PER MAAND",
+    "tag_cons": "AI CONSULTING · €250 PER MAAND",
     "note_count": "tel een week je gemiste oproepen",
     "note_leave": "laten we liggen",
     "note_talk": "bespreken we",
@@ -111,7 +111,7 @@
     "off_recep": "AI-receptioniste · laten we liggen (scheelt {p} per maand en €750 eenmalig)",
     "off_chat": "AI-chatbot · laten we liggen (scheelt {p})",
     "off_cons": "AI Consulting · past niet op de schaal",
-    "cons_side": "AI Consulting · €200 per maand, naast de schaal",
+    "cons_side": "AI Consulting · €250 per maand, naast de schaal",
     "total_live": "Totaal: {p} per maand.",
     "total_none": "Nog niets in de prijs.",
     "euro_word": "euro",
@@ -226,7 +226,7 @@
           "c": "dag",
           "label": "Elke dag wel eens",
           "kort": "elke dag wel eens",
-          "eff": "Daar zetten we de AI-receptioniste tegenover: +€150 per maand bovenop Online groeien, plus €750 eenmalig. Ze neemt je telefoon op, dag en nacht."
+          "eff": "Daar zetten we de AI-receptioniste tegenover: +€200 per maand bovenop Online groeien, plus €750 eenmalig. Ze neemt je telefoon op, dag en nacht."
         },
         {
           "c": "week",
@@ -238,7 +238,7 @@
           "c": "zelden",
           "label": "Bijna nooit",
           "kort": "bijna nooit",
-          "eff": "Geen AI-receptioniste nodig. Scheelt €150 per maand en €750 eenmalig."
+          "eff": "Geen AI-receptioniste nodig. Scheelt €200 per maand en €750 eenmalig."
         },
         {
           "c": "onbekend",
@@ -258,25 +258,25 @@
           "c": "avond",
           "label": "Elke dag, ook 's avonds en in het weekend",
           "kort": "elke dag, ook 's avonds en in het weekend",
-          "eff": "Vragen als je dicht bent. Daar zetten we de AI-chatbot tegenover: +€50 per maand. Hij beantwoordt vragen en boekt afspraken, 24/7."
+          "eff": "Vragen als je dicht bent. Daar zetten we de AI-chatbot tegenover: +€100 per maand. Hij beantwoordt vragen en boekt afspraken, 24/7."
         },
         {
           "c": "werk",
           "label": "Elke dag, vooral tijdens de openingsuren",
           "kort": "elke dag, vooral overdag",
-          "eff": "Boeken je klanten via berichten? Dan raden we de AI-chatbot aan (+€50 per maand). Anders bespreken we hem samen: overdag kun je ook later antwoorden vanuit je inbox."
+          "eff": "Boeken je klanten via berichten? Dan raden we de AI-chatbot aan (+€100 per maand). Anders bespreken we hem samen: overdag kun je ook later antwoorden vanuit je inbox."
         },
         {
           "c": "paar",
           "label": "Een paar per week",
           "kort": "een paar per week",
-          "eff": "Die beantwoord je zelf vanuit één inbox. Geen AI-chatbot nodig. Scheelt €50 per maand."
+          "eff": "Die beantwoord je zelf vanuit één inbox. Geen AI-chatbot nodig. Scheelt €100 per maand."
         },
         {
           "c": "zelden",
           "label": "Bijna nooit",
           "kort": "bijna nooit",
-          "eff": "Geen AI-chatbot nodig. Scheelt €50 per maand."
+          "eff": "Geen AI-chatbot nodig. Scheelt €100 per maand."
         }
       ]
     },
@@ -340,13 +340,13 @@
           "c": "intern",
           "label": "Mijn zaak draait goed: ik wil zelf AI leren gebruiken",
           "kort": "zelf AI leren gebruiken",
-          "eff": "Dat is AI Consulting: we leren jou AI gebruiken in je eigen werk, voor €200 per maand (introductieprijs). Het past niet op de schaal."
+          "eff": "Dat is AI Consulting: we leren jou AI gebruiken in je eigen werk, voor €250 per maand (introductieprijs). Het past niet op de schaal."
         },
         {
           "c": "team",
           "label": "Mijn bedrijf heeft een team: ik wil AI-medewerkers die mee het werk doen",
           "kort": "AI-medewerkers voor mijn team",
-          "eff": "Dat is EML AI Team: een AI-team op maat, met een gratis analyse. Pakketten vanaf €3.500 + €750 per maand. Het past niet op de schaal."
+          "eff": "Dat is EML AI Team: een AI-team op maat, met een gratis analyse. Pakketten vanaf €3.500 + €800 per maand. Het past niet op de schaal."
         },
         {
           "c": "horen",
@@ -380,23 +380,23 @@
     "boek_bericht": "Op de schaal: afspraken via berichten. Daartegenover: Online groeien, met een online agenda en één inbox.",
     "boek_online": "Je agenda draait al. Telt niet mee.",
     "boek_binnen": "Geen afspraken nodig. Telt niet mee.",
-    "opr_dag": "Op de schaal: elke dag gemiste oproepen {werk}. Daartegenover: de AI-receptioniste, +€150 per maand, plus €750 eenmalig.",
+    "opr_dag": "Op de schaal: elke dag gemiste oproepen {werk}. Daartegenover: de AI-receptioniste, +€200 per maand, plus €750 eenmalig.",
     "opr_week_bel": "Op de rand: je klanten bellen en je mist soms een oproep. De AI-receptioniste bespreken we samen, niet in de prijs.",
-    "opr_week": "Geen AI-receptioniste: je telefoon zit mee in je inbox, naast WhatsApp, Instagram en e-mail. Scheelt €150 per maand en €750 eenmalig.",
-    "opr_zelden": "Geen AI-receptioniste: je mist bijna nooit een oproep. Scheelt €150 per maand en €750 eenmalig.",
+    "opr_week": "Geen AI-receptioniste: je telefoon zit mee in je inbox, naast WhatsApp, Instagram en e-mail. Scheelt €200 per maand en €750 eenmalig.",
+    "opr_zelden": "Geen AI-receptioniste: je mist bijna nooit een oproep. Scheelt €200 per maand en €750 eenmalig.",
     "opr_onbekend": "Niets op de schaal. Tip: tel eens een week je gemiste oproepen.",
-    "ber_avond": "Op de schaal: vragen als je dicht bent. Daartegenover: de AI-chatbot, +€50 per maand.",
-    "ber_werk_bericht": "Op de schaal: elke dag berichten terwijl je werkt. Daartegenover: de AI-chatbot, +€50 per maand.",
+    "ber_avond": "Op de schaal: vragen als je dicht bent. Daartegenover: de AI-chatbot, +€100 per maand.",
+    "ber_werk_bericht": "Op de schaal: elke dag berichten terwijl je werkt. Daartegenover: de AI-chatbot, +€100 per maand.",
     "ber_werk": "Op de rand: elke dag berichten, vooral overdag. De AI-chatbot bespreken we samen, niet in de prijs.",
-    "ber_paar": "Die beantwoord je zelf vanuit één inbox. Geen AI-chatbot nodig. Scheelt €50 per maand.",
-    "ber_zelden": "Geen AI-chatbot: er komen weinig berichten binnen. Scheelt €50 per maand.",
+    "ber_paar": "Die beantwoord je zelf vanuit één inbox. Geen AI-chatbot nodig. Scheelt €100 per maand.",
+    "ber_zelden": "Geen AI-chatbot: er komen weinig berichten binnen. Scheelt €100 per maand.",
     "inb_on": "Op de schaal: {need}. Zit in Online groeien, zonder meerprijs.",
     "inb_off": "Van de schaal: {need}.",
     "inb_niets": "Niets, dat loopt al. Telt niet mee.",
     "inb_cleared": "Niets, dat loopt al. De andere vinkjes zijn uitgezet.",
     "doel_klanten": "Op de schaal: meer klanten die je vinden. Zit in Online groeien: website, Google-profiel, campagnes en landingspagina's.",
     "doel_eenplek": "Op de schaal: te veel losse tools. Online groeien zet alles op één platform.",
-    "doel_intern": "AI Consulting past niet op de schaal: het is begeleiding, geen pakket. Introductieprijs: €200 per maand.",
+    "doel_intern": "AI Consulting past niet op de schaal: het is begeleiding, geen pakket. Introductieprijs: €250 per maand.",
     "doel_horen": "Geen haast. De demo is vrijblijvend.",
     "doel_team": "EML AI Team past niet op de schaal: het is een AI-team op maat, met vaste pakketten."
   },
@@ -465,11 +465,11 @@
     "opbouw_dg": "{p} Online groeien",
     "opbouw_chat": "{p} AI-chatbot",
     "opbouw_recep": "{p} AI-receptioniste",
-    "opbouw_cons": "AI Consulting, €200 per maand",
+    "opbouw_cons": "AI Consulting, €250 per maand",
     "mono": "maandelijks opzegbaar · meestal live binnen 14 dagen",
     "alt": "of {p} per maand als we samen beslissen dat de {x} nodig is",
-    "on_request": "€200 per maand (introductieprijs)",
-    "cons_txt": "Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk. Introductieprijs: €200 per maand (excl. btw), maandelijks opzegbaar. We zijn net gestart met AI Consulting: deze prijs geldt maar voor korte tijd en gaat binnenkort omhoog.",
+    "on_request": "€250 per maand (introductieprijs)",
+    "cons_txt": "Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk. Introductieprijs: €250 per maand (excl. btw), maandelijks opzegbaar. We zijn net gestart met AI Consulting: deze prijs geldt maar voor korte tijd en gaat binnenkort omhoog.",
     "b_txt": "Je antwoorden tonen ook werk aan de voorkant ({needs}). Daarvoor: {list}, {p} per maand{once}. Wat eerst komt, bekijken we in dezelfde demo.",
     "d_txt": "Je antwoorden vragen nu niets wat je niet al hebt. Hou je {p} per maand. Wil je toch eens samen kijken? De demo is gratis en vrijblijvend.",
     "why_h": "Waarom dit",
@@ -505,7 +505,7 @@
     "popup_note": "Je weegbriefje staat op je klembord · {advies}",
     "popup_note_fail": "Je weegbriefje kun je ook via WhatsApp sturen.",
     "opbouw_eml": "EML AI Team: gratis analyse",
-    "eml_price": "Vanaf €3.500 + €750 per maand",
+    "eml_price": "Vanaf €3.500 + €800 per maand",
     "eml_txt": "Een AI-team op maat, met AI-medewerkers per afdeling die je via Telegram aanstuurt. Eerst een gratis analyse van je processen, dan een voorstel met het juiste pakket. Vast contract van 12 maanden, prijzen excl. btw.",
     "eml_link": "Bekijk EML AI Team en de pakketten",
     "eml_href": "https://emlteam.eu/",
@@ -608,11 +608,11 @@
     "zelf": "Zelf aangepast: {v} ({p} per maand)",
     "adv_C": "{list}, {p} per maand",
     "adv_doubt": " ({x} bespreken we)",
-    "adv_A": "AI Consulting (€200 per maand, introductieprijs)",
-    "adv_B": "AI Consulting (€200 per maand) + Online groeien, {p} per maand",
+    "adv_A": "AI Consulting (€250 per maand, introductieprijs)",
+    "adv_B": "AI Consulting (€250 per maand) + Online groeien, {p} per maand",
     "adv_D": "nu niets",
     "and": " + ",
-    "adv_E": "EML AI Team (gratis analyse, pakketten vanaf €3.500 + €750 per maand)",
+    "adv_E": "EML AI Team (gratis analyse, pakketten vanaf €3.500 + €800 per maand)",
     "adv_F": "EML AI Team (gratis analyse) + Online groeien, {p} per maand"
   },
   "wa": {
@@ -629,7 +629,7 @@
       "h2b": "kan.",
       "lede": "Eén blok en twee losse gewichten. Wat we tegenover je antwoorden zetten, komt altijd uit deze lijst.",
       "g1": "Online groeien",
-      "g1_sub": "Eén blok, negen ribbels. €150 per maand, excl. btw, maandelijks opzegbaar.",
+      "g1_sub": "Eén blok, negen ribbels. €200 per maand, excl. btw, maandelijks opzegbaar.",
       "items": [
         {
           "t": "Website",
@@ -693,10 +693,10 @@
       "recep_href": "AI%20Voice%20Agents",
       "recep_more": "Meer over de AI-receptioniste",
       "g3": "Past niet op de schaal",
-      "cons_d": "Introductieprijs: €200 per maand (excl. btw), maandelijks opzegbaar. We zijn net gestart met AI Consulting: deze prijs geldt maar voor korte tijd en gaat binnenkort omhoog. Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk.",
+      "cons_d": "Introductieprijs: €250 per maand (excl. btw), maandelijks opzegbaar. We zijn net gestart met AI Consulting: deze prijs geldt maar voor korte tijd en gaat binnenkort omhoog. Ongeveer twee sessies per maand, support via WhatsApp en elk kwartaal een plan. Wij implementeren niet zelf: we leren jou AI gebruiken in je eigen werk.",
       "cons_href": "Diensten#pakket-2",
       "cons_more": "Meer over AI Consulting",
-      "eml_d": "Een AI-team op maat voor bedrijven met een team: AI-medewerkers per afdeling, aangestuurd via Telegram. Gratis analyse, pakketten vanaf €3.500 + €750 per maand, vast contract van 12 maanden.",
+      "eml_d": "Een AI-team op maat voor bedrijven met een team: AI-medewerkers per afdeling, aangestuurd via Telegram. Gratis analyse, pakketten vanaf €3.500 + €800 per maand, vast contract van 12 maanden.",
       "eml_href": "https://emlteam.eu/",
       "eml_more": "Meer over EML AI Team"
     },
@@ -718,7 +718,7 @@
         ],
         [
           "Je mist elke dag wel eens een oproep",
-          "AI-receptioniste, +€150 per maand en €750 eenmalig."
+          "AI-receptioniste, +€200 per maand en €750 eenmalig."
         ],
         [
           "Je mist een paar oproepen per week en je klanten bellen vooral",
@@ -738,11 +738,11 @@
         ],
         [
           "Elke dag berichten, ook 's avonds of in het weekend",
-          "AI-chatbot, +€50 per maand."
+          "AI-chatbot, +€100 per maand."
         ],
         [
           "Elke dag berichten overdag, en klanten boeken via berichten",
-          "AI-chatbot, +€50 per maand."
+          "AI-chatbot, +€100 per maand."
         ],
         [
           "Elke dag berichten overdag, maar klanten boeken anders",
@@ -758,11 +758,11 @@
         ],
         [
           "Je wil zelf AI leren gebruiken",
-          "AI Consulting, €200 per maand (introductieprijs)."
+          "AI Consulting, €250 per maand (introductieprijs)."
         ],
         [
           "Je bedrijf heeft een team en je wil AI-medewerkers",
-          "EML AI Team, naast de schaal: gratis analyse, pakketten vanaf €3.500 + €750 per maand."
+          "EML AI Team, naast de schaal: gratis analyse, pakketten vanaf €3.500 + €800 per maand."
         ],
         [
           "Niets van dit alles",
@@ -778,27 +778,27 @@
       "eyebrow": "Vier prijzen",
       "h2a": "Vier prijzen,",
       "h2b": "meer niet.",
-      "lede": "Per maand, excl. btw en maandelijks opzegbaar. Met de AI-receptioniste komt er eenmalig €750 bij. AI Consulting: €200 per maand (introductieprijs).",
+      "lede": "Per maand, excl. btw en maandelijks opzegbaar. Met de AI-receptioniste komt er eenmalig €750 bij. AI Consulting: €250 per maand (introductieprijs).",
       "items": [
         {
-          "p": 150,
+          "p": 200,
           "t": "Online groeien"
         },
         {
-          "p": 200,
+          "p": 300,
           "t": "met de AI-chatbot"
         },
         {
-          "p": 300,
+          "p": 400,
           "t": "met de AI-receptioniste (+ €750 eenmalig)"
         },
         {
-          "p": 350,
+          "p": 500,
           "t": "met allebei (+ €750 eenmalig)"
         }
       ],
-      "cons": "AI Consulting: €200 per maand, introductieprijs.",
-      "eml": "EML AI Team: vanaf €3.500 + €750 per maand, met een gratis analyse. Vast contract van 12 maanden."
+      "cons": "AI Consulting: €250 per maand, introductieprijs.",
+      "eml": "EML AI Team: vanaf €3.500 + €800 per maand, met een gratis analyse. Vast contract van 12 maanden."
     },
     "proof": {
       "eyebrow": "Gewogen in de praktijk",
@@ -859,11 +859,11 @@
       "items": [
         {
           "q": "Moet ik alles nemen?",
-          "a": "Online groeien is één pakket met alle negen onderdelen, voor €150 per maand, excl. btw. De AI-chatbot en de AI-receptioniste raden we alleen aan als je antwoorden erom vragen."
+          "a": "Online groeien is één pakket met alle negen onderdelen, voor €200 per maand, excl. btw. De AI-chatbot en de AI-receptioniste raden we alleen aan als je antwoorden erom vragen."
         },
         {
           "q": "Kan ik een uitbreiding nemen zonder Online groeien?",
-          "a": "Nee. De AI-chatbot en de AI-receptioniste komen altijd bovenop Online groeien. Daarom zijn er maar vier prijzen: €150, €200, €300 en €350 per maand, excl. btw. Met de AI-receptioniste komt er eenmalig €750 bij."
+          "a": "Nee. De AI-chatbot en de AI-receptioniste komen altijd bovenop Online groeien. Daarom zijn er maar vier prijzen: €200, €300, €400 en €500 per maand, excl. btw. Met de AI-receptioniste komt er eenmalig €750 bij."
         },
         {
           "q": "Wat als ik niets nodig heb?",
@@ -887,7 +887,7 @@
         },
         {
           "q": "En als mijn bedrijf een team heeft?",
-          "a": "Dan kan EML AI Team passen: een AI-team op maat, met AI-medewerkers per afdeling. De analyse is gratis. De pakketten beginnen bij €3.500 eenmalig + €750 per maand, excl. btw, met een vast contract van 12 maanden. Kies bij de laatste vraag: AI-medewerkers voor mijn team."
+          "a": "Dan kan EML AI Team passen: een AI-team op maat, met AI-medewerkers per afdeling. De analyse is gratis. De pakketten beginnen bij €3.500 eenmalig + €800 per maand, excl. btw, met een vast contract van 12 maanden. Kies bij de laatste vraag: AI-medewerkers voor mijn team."
         }
       ]
     },

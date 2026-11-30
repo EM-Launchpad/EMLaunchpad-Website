@@ -12,7 +12,7 @@ V_CSS = '20261106a'           # website-scan.css
 V_JS = '20261106a'            # website-scan.js
 V_SKIN = '20260925a'          # home-redesign.css
 V_FX = '20261106a'
-V_SITE = '20261126a'          # site.js (menu-item en footerlink naar de scan)
+V_SITE = '20261130a'          # site.js (menu-item en footerlink naar de scan)
 SITE = 'https://emlaunchpad.com/'
 TEMPLATE = 'website-voor-kappers.html'
 
@@ -243,7 +243,7 @@ def body(L):
 
 def tail(footer):
     return f'''{footer}
-<script src="i18n.js?v=20261103a"></script>
+<script src="i18n.js?v=20261130a"></script>
 <script src="site.js?v={V_SITE}"></script>
 <script src="fx.js?v={V_FX}"></script>
 <script src="website-scan.js?v={V_JS}"></script>
