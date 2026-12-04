@@ -63,7 +63,7 @@
   "eyebrow": "Vier bouwstenen",
   "h2a": "Wat je praktijk krijgt,",
   "h2b": "en wat je ervoor betaalt.",
-  "lede": "Website en online afsprakensysteem zitten samen in Online groeien. Chatbot en receptioniste zijn uitbreidingen: neem ze pas als je praktijk ze nodig heeft. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, enkel €100 per jaar.",
+  "lede": "Website en online afsprakensysteem zitten samen in Online groeien. Chatbot en receptioniste zijn uitbreidingen: neem ze pas als je praktijk ze nodig heeft. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, daarna €100 per jaar.",
   "items": [
    {"naam": "Website", "prijs": "€200", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Wie je bent, welke behandelingen je doet en wat ze kosten, en hoe patiënten je praktijk vinden. Rustig en duidelijk, zonder beloftes over resultaten.", "link": {"t": "Meer over websites", "href": "Websites"}},
    {"naam": "Online afsprakensysteem", "prijs": "Inbegrepen", "per": "in de €200", "noot": "Zelfde pakket", "tekst": "Patiënten kiezen zelf een consult of behandeling met de juiste duur. Bevestiging, herinnering en opvolging vertrekken automatisch. Een voorschot bij langere behandelingen kan ook.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
@@ -113,7 +113,7 @@
   "h2a": "Wat praktijken ons vragen,",
   "h2b": "eerlijk beantwoord.",
   "items": [
-   {"q": "Wat kost een website met online afspraken voor een praktijk?", "a": "€200 per maand, excl. btw, in het pakket Online groeien: website, online afsprakensysteem met herinneringen, Google-profiel, reviews, CRM en automatische opvolging, met hosting, beheer en support. Geen opstartkost, maandelijks opzegbaar. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, enkel €100 per jaar."},
+   {"q": "Wat kost een website met online afspraken voor een praktijk?", "a": "€200 per maand, excl. btw, in het pakket Online groeien: website, online afsprakensysteem met herinneringen, Google-profiel, reviews, CRM en automatische opvolging, met hosting, beheer en support. Geen opstartkost, maandelijks opzegbaar. Alleen een website, zonder online afspraken? Die is gratis: geen opstartkost, daarna €100 per jaar."},
    {"q": "Werkt het ook voor een kinesist of osteopaat?", "a": "Ja. Het systeem werkt voor elke praktijk met afspraken: je zet je behandelingen erin met hun duur, je uren en eventueel meerdere therapeuten met elk hun eigen agenda. Eerlijk gezegd: onze praktijkcase is een medisch-esthetische kliniek, Clinic3D. Een kinepraktijk of osteopaat hebben we nog niet als klant."},
    {"q": "Helpen herinneringen echt tegen no-shows?", "a": "Een herinnering geeft de patiënt de kans om op tijd te verplaatsen of af te zeggen, in plaats van weg te blijven. Bij Clinic3D kregen patiënten een bevestiging, een herinnering en achteraf een opvolging. Over 263 dagen werden daar 650 van de 681 ingeplande afspraken bevestigd en 31 op voorhand geannuleerd. Dat is een meting bij één praktijk, geen belofte voor de jouwe."},
    {"q": "Kan ik een voorschot vragen?", "a": "Ja. Bij Clinic3D betaalt een patiënt €25 voorschot voor behandelingen van 45 minuten of langer, zodat er minder geannuleerd wordt. Of en wanneer je een voorschot vraagt, beslis je zelf. Betalen gaat online."},

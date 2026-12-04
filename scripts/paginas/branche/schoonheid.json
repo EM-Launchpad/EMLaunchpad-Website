@@ -81,7 +81,7 @@
   "eyebrow": "Vier bouwstenen",
   "h2a": "Wat je salon krijgt,",
   "h2b": "en wat het kost.",
-  "lede": "De website en de online agenda zitten samen in het pakket Online groeien. De chatbot en de receptioniste neem je erbij als je ze nodig hebt. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar.",
+  "lede": "De website en de online agenda zitten samen in het pakket Online groeien. De chatbot en de receptioniste neem je erbij als je ze nodig hebt. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, daarna €100 per jaar.",
   "items": [
    {"naam": "Website", "prijs": "€200", "per": "per maand", "noot": "Pakket Online groeien, zonder opstartkost", "tekst": "Je behandelingen en prijzen als een overzichtelijke kaart, foto's van je ruimte en één duidelijke knop om te reserveren. Snel op de gsm en goed te lezen voor Google.", "link": {"t": "Meer over websites", "href": "Websites"}},
    {"naam": "Online agenda", "prijs": "Inbegrepen", "per": "in de €200", "noot": "Zelfde pakket, geen meerprijs", "tekst": "Klanten kiezen zelf behandeling, dag en uur, en boeken extra's in één keer mee. Bevestiging, herinnering en de vraag om een review vertrekken vanzelf, per mail.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
@@ -135,7 +135,7 @@
   "h2a": "Wat salons ons vragen,",
   "h2b": "voor ze starten.",
   "items": [
-   {"q": "Wat kost een website voor een schoonheidssalon?", "a": "€200 per maand, excl. btw, in het pakket Online groeien. Daarin zitten je website, de online agenda, je Google-profiel, reviews, je CRM en de automatische opvolging, plus hosting, beheer en support. Er is geen opstartkost en je zegt maandelijks op. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar."},
+   {"q": "Wat kost een website voor een schoonheidssalon?", "a": "€200 per maand, excl. btw, in het pakket Online groeien. Daarin zitten je website, de online agenda, je Google-profiel, reviews, je CRM en de automatische opvolging, plus hosting, beheer en support. Er is geen opstartkost en je zegt maandelijks op. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, daarna €100 per jaar."},
    {"q": "Kunnen klanten online reserveren en meteen betalen?", "a": "Ja. Je klant kiest een behandeling en een moment en betaalt meteen online. Zo werkt het bij Amakhosi: wie een arrangement reserveert, betaalt het meteen. Wil je liever dat er ter plaatse betaald wordt, zoals bij Bambine, dan kan dat ook."},
    {"q": "Kan ik een voorschot vragen bij een reservatie?", "a": "Ja. In plaats van het volledige bedrag kan je klant bij het boeken een voorschot betalen. Bij welke behandelingen en hoeveel, beslis je zelf. Clinic3D, een kliniek in Hasselt, vraagt zo een voorschot bij de langere behandelingen."},
    {"q": "Hoe annuleert een klant een reservatie?", "a": "Zoals jij het wil. In de bevestiging en de herinnering kan een link staan om te annuleren of te verplaatsen; het vrijgekomen moment staat dan weer open in je agenda. Wil je dat klanten bellen om af te zeggen, zoals bij Bambine, dan laten we die link weg en zetten we je afspraken in de mail."},

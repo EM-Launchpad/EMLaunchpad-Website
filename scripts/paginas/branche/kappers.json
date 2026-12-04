@@ -78,7 +78,7 @@
   "eyebrow": "Vier bouwstenen",
   "h2a": "Wat je kapsalon krijgt,",
   "h2b": "met de prijs erbij.",
-  "lede": "Website en agenda zitten in Online groeien. Wil je minder aan de telefoon hangen, dan komen de chatbot of de receptioniste erbij. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar.",
+  "lede": "Website en agenda zitten in Online groeien. Wil je minder aan de telefoon hangen, dan komen de chatbot of de receptioniste erbij. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, daarna €100 per jaar.",
   "items": [
    {"naam": "Website", "prijs": "€200", "per": "per maand", "noot": "Pakket Online groeien, geen opstartkost", "tekst": "Je team met foto, je prijslijst voor knippen, kleuren en brushen, en bovenaan een knop om te boeken die op elke gsm meteen werkt. Ook je openingsuren en je adres vind je in één oogopslag.", "link": {"t": "Meer over websites", "href": "Websites"}},
    {"naam": "Agenda per kapper", "prijs": "Inbegrepen", "per": "in de €200", "noot": "Zelfde pakket", "tekst": "Elke kapper krijgt eigen werkuren en de behandelingen die hij of zij doet. Je klant kiest bij wie hij boekt. Herinnering en reviewvraag vertrekken vanzelf.", "link": {"t": "Meer over het afsprakensysteem", "href": "Afsprakensysteem"}},
@@ -132,7 +132,7 @@
   "h2a": "Wat kappers willen weten",
   "h2b": "voor ze overstappen.",
   "items": [
-   {"q": "Wat kost een kapperswebsite?", "a": "Je betaalt €200 per maand, excl. btw, voor het pakket Online groeien: de website, de online agenda met een agenda per kapper, je Google-profiel, reviews, je CRM en de automatische opvolging. Hosting, beheer en support zitten erin. Je betaalt geen opstartkost en zegt maandelijks op. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, enkel €100 per jaar."},
+   {"q": "Wat kost een kapperswebsite?", "a": "Je betaalt €200 per maand, excl. btw, voor het pakket Online groeien: de website, de online agenda met een agenda per kapper, je Google-profiel, reviews, je CRM en de automatische opvolging. Hosting, beheer en support zitten erin. Je betaalt geen opstartkost en zegt maandelijks op. Alleen een website, zonder online agenda? Die is gratis: geen opstartkost, daarna €100 per jaar."},
    {"q": "Kan mijn klant zelf boeken bij zijn vaste kapper?", "a": "Ja. Elke kapper staat als medewerker in het systeem, met eigen uren en eigen behandelingen. Je klant kiest de behandeling en de kapper, en ziet alleen de uren waarop die kapper echt vrij is."},
    {"q": "Krijgt mijn klant een herinnering?", "a": "Ja, per mail, met het uur, de kapper en het adres. Wanneer de herinnering vertrekt, kies je zelf. In de bevestiging kan ook een link staan om te annuleren, zodat een vrij uur meteen terug openstaat."},
    {"q": "Hoe vraag ik een review na een knipbeurt?", "a": "Dat gebeurt vanzelf. Na de afspraak krijgt je klant een korte bedankmail met één knop naar je Google-reviews. Je vraagt het aan elke klant, zonder iets in ruil te beloven."},

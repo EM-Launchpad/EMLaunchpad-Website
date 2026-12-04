@@ -50,7 +50,7 @@
  ],
  "meta": {
   "title": "Site web gratuit, 100 € par an | EM Launchpad",
-  "desc": "Site web gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Avec réservation, paiement, avis et suivi dans Croissance en ligne, 200 € par mois.",
+  "desc": "Site web gratuit : pas de frais de démarrage, puis 100 € par an HTVA. Avec réservation, paiement, avis et suivi dans Croissance en ligne, 200 € par mois.",
   "ogtitle": "Site web gratuit, 100 € par an | EM Launchpad",
   "service": "Sites web",
   "offer": "Inclus dans le pack Croissance en ligne",
@@ -417,7 +417,7 @@
   "eyebrow": "Ce que ça coûte",
   "h2a": "Un site web gratuit.",
   "h2b": "Ou tout dans Croissance en ligne.",
-  "lede": "Votre site web est gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Vous voulez aussi la réservation, le paiement et le suivi ? Croissance en ligne coûte 200 € par mois HTVA, résiliable chaque mois, site compris.",
+  "lede": "Votre site web est gratuit : pas de frais de démarrage, puis 100 € par an HTVA. Vous payez votre nom de domaine à part. Vous voulez aussi la réservation, le paiement et le suivi ? Croissance en ligne coûte 200 € par mois HTVA, résiliable chaque mois, site compris.",
   "head": "NOMENCLATURE · CROISSANCE EN LIGNE",
   "rows": [
    [
@@ -532,11 +532,11 @@
   "items": [
    {
     "q": "Combien coûte la création d'un site web ?",
-    "a": "Votre site web est gratuit : pas de frais de démarrage, seulement 100 € par an HTVA. Vous voulez aussi votre profil Google, les demandes d'avis, votre CRM et le paiement en ligne ? Votre site est alors inclus dans Croissance en ligne : 200 € par mois HTVA, résiliable chaque mois."
+    "a": "Votre site web est gratuit : pas de frais de démarrage, puis 100 € par an HTVA. Vous payez votre nom de domaine à part. Vous voulez aussi votre profil Google, les demandes d'avis, votre CRM et le paiement en ligne ? Votre site est alors inclus dans Croissance en ligne : 200 € par mois HTVA, résiliable chaque mois."
    },
    {
     "q": "Combien coûte un site web par an ?",
-    "a": "Un site web gratuit coûte 100 € par an HTVA, sans frais de démarrage. Dans Croissance en ligne, votre site est compris : douze fois 200 €, soit 2 400 € par an, avec réservation, avis et suivi. Vous payez par mois et pouvez arrêter chaque mois."
+    "a": "Un site web gratuit coûte 100 € par an HTVA, sans frais de démarrage. Vous payez votre nom de domaine à part. Dans Croissance en ligne, votre site est compris : douze fois 200 €, soit 2 400 € par an, avec réservation, avis et suivi. Vous payez par mois et pouvez arrêter chaque mois."
    },
    {
     "q": "En combien de temps mon site est-il en ligne ?",

@@ -121,7 +121,7 @@
       "items": [
         [
           "Wat betaal ik in twee jaar?",
-          "Voor de gratis website is dat twee keer €100, excl. btw. Leg daar eens naast wat je elders eenmalig en per jaar betaalt."
+          "Voor de gratis website is dat twee keer €100, excl. btw, plus je domeinnaam. Leg daar eens naast wat je elders eenmalig en per jaar betaalt."
         ],
         [
           "Wie past mijn site aan?",
@@ -273,7 +273,7 @@
     "items": [
       {
         "q": "Wat kost een website laten maken in Sint-Truiden?",
-        "a": "Webbureaus die zich op Sint-Truiden richten, vragen tussen €350 en €6.500 voor een gewone website (december 2026). Bij ons is de bouw gratis en betaal je €100 per jaar, excl. btw."
+        "a": "Webbureaus die zich op Sint-Truiden richten, vragen tussen €350 en €6.500 voor een gewone website (december 2026). Bij ons is de bouw gratis en betaal je €100 per jaar, excl. btw. Je domeinnaam komt daar nog bij."
       },
       {
         "q": "Hoe kan het dat jullie de bouw gratis doen?",

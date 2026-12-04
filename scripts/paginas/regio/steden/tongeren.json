@@ -92,7 +92,7 @@
         ],
         [
           "Wat betaal je wel?",
-          "€100 per jaar, excl. btw."
+          "€100 per jaar, excl. btw, en je domeinnaam."
         ],
         [
           "Wat krijg je?",
@@ -266,7 +266,7 @@
     "items": [
       {
         "q": "Is de website echt gratis?",
-        "a": "Het ontwerp en de bouw wel. Je betaalt geen opstartkost. Daarna kost je website €100 per jaar, excl. btw."
+        "a": "Het ontwerp en de bouw wel. Je betaalt geen opstartkost. Daarna kost je website €100 per jaar, excl. btw. Je domeinnaam betaal je apart."
       },
       {
         "q": "Waarom doen jullie dat gratis?",
