@@ -13,7 +13,7 @@ import io, re, json, html, sys, os, glob, subprocess
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')).replace(os.sep, '/') + '/'
 HERE = os.path.dirname(os.path.abspath(__file__))
-V_CSS, V_JS = '20261019a', '20261019a'
+V_CSS, V_JS = '20261204a', '20261019a'
 V_SKIN = '20260925a'          # home-redesign.css
 V_FX = '20261106a'
 TEMPLATE = 'website-laten-maken-limburg.html'   # bron van de <head> voor een pagina die nog niet bestaat
@@ -105,7 +105,7 @@ def head(L, C, s):
 def tail(footer):
     return f'''{footer}
 <script src="i18n.js?v=20261130a"></script>
-<script src="site.js?v=20261130a"></script>
+<script src="site.js?v=20261204a"></script>
 <script src="fx.js?v={V_FX}"></script>
 <script src="regio.js?v={V_JS}"></script>
 </body>

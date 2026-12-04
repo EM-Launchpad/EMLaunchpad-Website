@@ -2,7 +2,8 @@
 # L = de json van de pagina (limburg.json of steden/<stad>.json), C = context uit build_regio.py:
 #   C['klanten'] (klanten.json), C['steden'] (lijst van gebouwde stadspagina's), C['regio'] (de regiopagina), C['slug']
 # De pagina bestaat uit een vaste hero met de kaart, daarna de secties in de volgorde van L['secties'],
-# dan de FAQ en de slot-CTA. Elke sectie heeft een type: tekst, streken, case, tijdlijn, stappen, prijs, steden, buren.
+# dan de FAQ en de slot-CTA. Elke sectie heeft een type: aanbod, tekst, streken, case, tijdlijn, stappen, prijs, steden, buren.
+# aanbod = de gratis website (4/12/2026): een kaart met €100 per jaar en ernaast korte vragen met hun antwoord.
 # In lopende tekst mag [label](href) staan: dat wordt een link. In de FAQ telt voor het schema alleen het label.
 import html, re
 import kaart as K
@@ -112,7 +113,7 @@ def kaart(L, C):
             n += 1
         lab = 'EM' if thuis else str(n)
         pts.append('<span aria-hidden="true" class="rg-pt%s" data-rg-pt="%s" style="left:%.2f%%;top:%.2f%%;--dx:%dpx;--dy:%dpx"><b>%s</b></span>'
-                   % (' is-thuis' if thuis else '', p['klant'], x, y, k.get('dx', 0), k.get('dy', 0), lab))
+                   % (' is-thuis' if thuis else '', p['klant'], x, y, p.get('dx', k.get('dx', 0)), p.get('dy', k.get('dy', 0)), lab))
         naam = '<b>%s</b>' % esc(k['naam'])
         if p.get('href'):
             naam = '<a href="%s">%s</a>' % (attr(p['href']), naam)
@@ -201,6 +202,15 @@ def s_prijs(s, C):
 <div class="rg-prows"><ul class="rg-list">{rows}</ul><p class="rg-extra">{rich(s['extra'])}</p>{links(s.get('links'))}</div>
 </div>'''
 
+def s_aanbod(s, C):
+    """de gratis website: het bedrag per jaar staat altijd naast het woord gratis"""
+    rows = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (esc(q), rich(a)) for q, a in s['rijen'])
+    return f'''{sec_head(s)}
+<div class="rg-prijs rg-aanbod">
+<div class="rg-pcard"><p class="rg-k">{esc(s['pakket'])}</p><p class="rg-bedrag"><b>€100</b><span>{esc(s['per'])}</span></p><p class="rg-pvw">{esc(s['voorwaarden'])}</p><a class="btn rg-pbtn" data-book="" href="Contact">{esc(s['cta'])} {ARROW}</a></div>
+<div class="rg-prows"><dl class="rg-dl">{rows}</dl>{links(s.get('links'))}</div>
+</div>'''
+
 def s_steden(s, C):
     ls = [x for x in C['steden'] if x['slug'] != C['slug']]
     if not ls:
@@ -221,7 +231,7 @@ def s_buren(s, C):
 {('<div class="rg-txt">%s</div>' % paras) if paras else ''}
 <ul class="rg-steden">{items}</ul>'''
 
-TYPES = {'tekst': s_tekst, 'streken': s_streken, 'case': s_case, 'tijdlijn': s_tijdlijn, 'stappen': s_stappen,
+TYPES = {'aanbod': s_aanbod, 'tekst': s_tekst, 'streken': s_streken, 'case': s_case, 'tijdlijn': s_tijdlijn, 'stappen': s_stappen,
          'prijs': s_prijs, 'steden': s_steden, 'buren': s_buren}
 
 def body(L, C):

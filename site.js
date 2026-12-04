@@ -124,7 +124,7 @@ document.documentElement.classList.add('js');
             <p class="foot-h">// <b>voor wie</b></p>
             <div class="foot-links">
               <a href="${B}website-voor-schoonheidssalons"${_HLNL}>schoonheidssalons</a><a href="${B}website-voor-kappers"${_HLNL}>kappers</a>
-              <a href="${B}website-voor-praktijken"${_HLNL}>praktijken</a><a href="${B}website-laten-maken-limburg"${_HLNL}>regio limburg</a>
+              <a href="${B}website-voor-praktijken"${_HLNL}>praktijken</a><a href="${B}website-laten-maken-limburg"${_HLNL}>regio limburg</a>${_LG==='nl'?`<a href="${B}website-laten-maken-tongeren">tongeren</a><a href="${B}website-laten-maken-sint-truiden">sint-truiden</a><a href="${B}website-laten-maken-hasselt">hasselt</a><a href="${B}website-laten-maken-genk">genk</a>`:''}
             </div>
           </div>
           <div class="foot-cell one">

@@ -1,21 +1,23 @@
 {
   "type": "stad",
   "klaar": true,
-  "volgorde": 1,
+  "volgorde": 2,
   "slug": "hasselt",
   "naam": "Hasselt",
   "crumb": "Hasselt",
   "plaats": "hasselt",
-  "kort": "Clinic3D: 650 van 681 afspraken bevestigd.",
+  "kort": "Wanneer een gratis website genoeg is, en wanneer niet.",
   "bronnen": {
-    "zoekvraag": "Rapport 03, cluster B: 'website laten maken hasselt / webdesign hasselt' = middel (Google- en Bing-autocomplete), google.be 15/10/2026.",
-    "klant": "Clinic3D: Portfolio (scripts/paginas/portfolio/nl.json), Clinic3D.html, ai-team/kennis/martijn/claudecode-12 en -05 (mails)."
+    "zoekvraag": "google.be 3/12/2026, 'website laten maken hasselt': p3media.be, brainlane.com, greenbananas.be. Zie rapporten/2026-12-03-online-klanten/klaar/A-lokaal.md.",
+    "klant": "Clinic3D: de drie cijfers die op /Clinic3D staan. Citaat: staat op /Clinic3D.",
+    "stad": "hasselt.be, gelezen op 4/12/2026: sluit-je-aan-bij-de-hasseltbon, neem-deel-aan-de-shoppingzondagen, ondernemerscafe, subsidie-lokale-economie-in-deelkernen. Nakijken op 3/6/2027.",
+    "aanbod": "kennis 02 en 03 (4/12/2026): alleen een website = gratis gebouwd, €100 per jaar excl. btw. Online groeien = €200 per maand."
   },
   "meta": {
-    "title": "Gratis website laten maken in Hasselt | EM Launchpad",
-    "ogtitle": "Website laten maken in Hasselt: zo begon het bij Clinic3D",
-    "desc": "Gratis website laten maken in Hasselt? Voor Clinic3D bouwden we site, online agenda en mails: 650 afspraken bevestigd. Geen opstartkost, €100 per jaar.",
-    "service": "Website laten maken in Hasselt",
+    "title": "Gratis website laten maken in Hasselt voor ondernemers",
+    "ogtitle": "Gratis website voor ondernemers in Hasselt: genoeg voor jouw zaak?",
+    "desc": "Gratis website voor je zaak in Hasselt: de bouw kost niets, daarna betaal je €100 per jaar, excl. btw. Lees wanneer dat genoeg is, en wanneer niet.",
+    "service": "Gratis website voor ondernemers in Hasselt",
     "areaServed": {
       "@type": "City",
       "name": "Hasselt",
@@ -27,17 +29,17 @@
   },
   "hero": {
     "eyebrow": "Hasselt",
-    "h1a": "Gratis website laten maken in Hasselt,",
-    "h1b": "waar ons eerste punt op de kaart staat.",
-    "lede": "Een website laten maken in Hasselt? Daar begon het voor ons. Clinic3D, een medisch-esthetische kliniek aan de Luikersteenweg, was onze allereerste klant. Hier lees je wat we voor de kliniek bouwden en wat het opleverde, met de cijfers uit de rapportage van ons platform.",
+    "h1a": "Gratis website voor ondernemers in Hasselt,",
+    "h1b": "en wanneer je meer nodig hebt.",
+    "lede": "De bouw van je website is bij ons gratis. Wat je betaalt, is €100 per jaar, excl. btw. Voor de ene zaak volstaat dat. Werk je op afspraak, dan heb je meer aan een site waar klanten zelf een uur kiezen, zoals bij Clinic3D in Hasselt.",
     "cta": "Plan een gratis demo",
-    "cta2": "Bekijk wat het opleverde",
-    "cta2_href": "#clinic3d",
+    "cta2": "Wat heb ik nodig?",
+    "cta2_href": "#nodig",
     "feiten": [
+      "Gratis gebouwd, €100 per jaar",
       "Klant in Hasselt: Clinic3D",
-      "650 van 681 afspraken bevestigd",
-      "3.250 automatische e-mails",
-      "Gratis website, €100 per jaar"
+      "Geen opstartkost",
+      "Met vier tips voor Hasselt"
     ]
   },
   "kaart": {
@@ -56,7 +58,7 @@
       },
       {
         "klant": "thuis",
-        "href": "#afstand"
+        "href": "#prijs"
       }
     ],
     "steden": [
@@ -74,49 +76,72 @@
   },
   "secties": [
     {
+      "type": "aanbod",
+      "id": "nodig",
+      "eyebrow": "Wat heb jij nodig?",
+      "h2a": "Website laten maken in Hasselt:",
+      "h2b": "is de gratis site genoeg?",
+      "lede": "Stel jezelf één vraag: wat zoekt iemand die jouw site opent? Het antwoord bepaalt wat je moet nemen, en wat niet.",
+      "pakket": "Gratis website",
+      "per": "per jaar, excl. btw",
+      "voorwaarden": "Je betaalt niets voor het ontwerp en de bouw.",
+      "cta": "Plan een gratis demo",
+      "rijen": [
+        [
+          "Je adres, je uren of je nummer",
+          "Dan is de gratis website genoeg."
+        ],
+        [
+          "Een afspraak",
+          "Dan hoort er een online agenda bij. Je klant kiest een dienst, een dag en een uur, en jij hoeft niet op te nemen. Dat is [Online groeien](#prijs), €200 per maand, excl. btw."
+        ],
+        [
+          "Iets wat je huidige site niet kan",
+          "Is je site goed, maar moeten mensen nog altijd bellen? Dan zetten we de agenda op de site die je al hebt."
+        ],
+        [
+          "Niets nieuws",
+          "Vinden klanten je vlot en boeken ze al online? Verander dan niets. Bekijk enkel [wat Hasselt voor je zaak doet](#stad)."
+        ]
+      ],
+      "links": [
+        {
+          "label": "Test je huidige site gratis",
+          "href": "gratis-website-scan"
+        }
+      ]
+    },
+    {
       "type": "case",
       "id": "clinic3d",
-      "eyebrow": "Onze eerste klant",
-      "h2a": "Website laten maken in Hasselt:",
-      "h2b": "het verhaal van Clinic3D.",
+      "eyebrow": "Klant in Hasselt",
+      "h2a": "Bij Clinic3D",
+      "h2b": "kiezen patiënten zelf hun uur.",
       "alineas": [
-        "Clinic3D is een medisch-esthetische kliniek in Hasselt, met één vestiging en één arts: Dr. Kenis. Het was de eerste zaak die met ons in zee ging.",
-        "We bouwden drie dingen die in elkaar haken. De website, waarop elke groep behandelingen een eigen pagina heeft. De online agenda, waarin patiënten zelf een moment kiezen, met voor elke behandeling haar eigen duur. En de mails die daarna vanzelf vertrekken, van de bevestiging tot de vraag om een review.",
-        "Op de pagina's van clinic3d.be staat rechtsonder een knop om een afspraak te boeken. Die opent de agenda meteen, zonder dat je de pagina verlaat. Wie geboekt heeft, komt op een eigen bedankpagina terecht, en de kliniek ziet de aanvraag binnenkomen.",
-        "Daarnaast schreven we artikels over de behandelingen voor de blog van de kliniek, zodat mensen met een vraag over een behandeling op hun site terechtkomen. De kliniek stuurt haar feedback via WhatsApp. Wij passen het aan en kijken het na op de live site voor we zeggen dat het klaar is."
+        "Clinic3D is een medisch-esthetische kliniek in Hasselt, met één arts. Patiënten kiezen op de website een behandeling en een vrij moment, ook als de kliniek gesloten is.",
+        "Wat daarna komt, gaat per mail. Eerst het bericht dat de aanvraag binnen is, dan de bevestiging en een herinnering. Wie niet kan komen, verplaatst zijn afspraak met een link in die mail. Na het bezoek volgt nog een korte vraag: hoe was het?",
+        "Ben je kapper, opticien, kinesist of schoonheidsspecialist? Dan werkt het op dezelfde manier, met jouw diensten, jouw uren en jouw woorden."
       ],
       "cijfers": {
         "rijen": [
           [
-            "650 van 681",
-            "afspraken bevestigd"
+            "681",
+            "afspraken in de agenda"
           ],
           [
-            "95,4%",
-            "bevestigd"
+            "650",
+            "daarvan bevestigd"
           ],
           [
             "3.250",
-            "automatische e-mails"
-          ],
-          [
-            "2.090",
-            "geopend (64%)"
-          ],
-          [
-            "40.280",
-            "websiteweergaven"
-          ],
-          [
-            "39",
-            "telefoontjes"
+            "mails die vanzelf vertrokken"
           ]
         ],
-        "noot": "Gemeten van 1 januari tot 20 september 2026, dat is 263 dagen. De cijfers komen uit de rapportage van ons platform."
+        "noot": "Bij Clinic3D, tussen 1 januari en 20 september 2026. Dit zijn de cijfers van één klant. Wat het bij jou doet, weten we pas als het loopt."
       },
       "citaat": {
-        "tekst": "227 afspraken in 104 dagen, […] en mijn agenda zit voller dan ooit. Mijn klanten boeken nu zelf. Ik moet niets meer doen.",
-        "wie": "Dr. Kenis, eigenaar Clinic3D, na 104 dagen"
+        "tekst": "Mijn klanten boeken nu zelf. Ik moet niets meer doen.",
+        "wie": "Dr. Kenis, eigenaar Clinic3D"
       },
       "beeld": {
         "src": "assets/werk/clinic3d-desk-960.webp",
@@ -129,7 +154,7 @@
       },
       "links": [
         {
-          "label": "Lees de volledige case",
+          "label": "Lees hoe we dat bouwden",
           "href": "Clinic3D"
         },
         {
@@ -140,90 +165,60 @@
     },
     {
       "type": "tijdlijn",
-      "id": "mails",
-      "eyebrow": "Wat er vanzelf loopt",
-      "h2a": "Zes mails die niemand",
-      "h2b": "nog met de hand verstuurt.",
-      "lede": "Een patiënt van Clinic3D merkt er weinig van, en dat is de bedoeling. Dit gebeurt er vanaf het moment dat iemand een afspraak aanvraagt.",
+      "id": "stad",
+      "eyebrow": "Gratis van de stad",
+      "h2a": "Vier dingen die Hasselt",
+      "h2b": "voor je zaak doet.",
+      "lede": "Hier heb je ons niet voor nodig. Je regelt het zelf, en het helpt mensen om je te vinden.",
       "items": [
         [
-          "Bij het boeken",
-          "De patiënt krijgt meteen bericht dat zijn aanvraag binnen is. De kliniek krijgt een melding om de afspraak te bevestigen."
+          "De Hasseltbon",
+          "Mensen betalen met die geschenkbon bij meer dan 500 zaken. Jij krijgt het volledige bedrag terug van de stad, en je komt in de lijst van deelnemende zaken. [Schrijf je gratis in](https://www.hasselt.be/nl/sluit-je-aan-bij-de-hasseltbon). De bon is er voor handels- en horecazaken. Heb je een salon of een praktijk, vraag dan eerst of je mag meedoen."
         ],
         [
-          "Bevestigd",
-          "Zodra de kliniek bevestigt, vertrekt de bevestiging. Met een knop om de route te plannen en links om te verplaatsen of te annuleren."
+          "De shoppingzondag",
+          "Die is er elke eerste zondag van de maand. [Meld je zaak gratis aan](https://www.hasselt.be/nl/neem-deel-aan-de-shoppingzondagen), dan toont de stad online dat jij open bent."
         ],
         [
-          "Vooraf",
-          "Een herinnering, zodat niemand de afspraak vergeet."
+          "Het Ondernemerscafé",
+          "Ondernemers uit Hasselt zien elkaar op de eerste maandag van de maand, van 19 tot 22 uur, telkens op een andere plek. Je krijgt er een gratis drankje. [Bekijk waar het volgende is](https://www.hasselt.be/nl/ondernemerscafe)."
         ],
         [
-          "Verplaatst of geannuleerd",
-          "Wie verplaatst, krijgt het nieuwe moment in de mailbox. Wie annuleert, krijgt bevestiging, en het moment komt weer vrij."
-        ],
-        [
-          "Na het bezoek",
-          "Een korte vraag: hoe was je bezoek aan Clinic3D? Met een link om een review achter te laten."
+          "Geld voor een actie samen",
+          "Organiseer je met een andere zaak een gratis activiteit in een deelkern, dus buiten het kernwinkelgebied? Dan betaalt de stad tot de helft terug, hoogstens €2.500. [Lees de voorwaarden](https://www.hasselt.be/nl/subsidie-lokale-economie-in-deelkernen) en vraag het minstens acht weken vooraf aan."
         ]
       ],
       "alineas": [
-        "Werkt jouw zaak in Hasselt ook met afspraken, als kinesist, schoonheidsspecialist, kapper of garage? Dan loopt het bij jou op dezelfde manier. Alleen je diensten, je teksten en je kleuren zijn anders."
+        "Nagekeken op hasselt.be op 4 december 2026."
       ]
-    },
-    {
-      "type": "tekst",
-      "id": "afstand",
-      "eyebrow": "Hoe we werken",
-      "h2a": "Hasselt is dichtbij.",
-      "h2b": "Toch werken we volledig online.",
-      "alineas": [
-        "Ons kantoor staat in Vechmaal, in Haspengouw. Voor een zaak in Hasselt maakt dat weinig uit, want we werken volledig online. De gratis demo duurt dertig minuten en loopt via Teams. Je hoeft niets voor te bereiden: je vertelt wat je doet, en wij tonen hoe een site met online agenda er voor jou uitziet.",
-        "Daarna gaat alles op afstand. Je bezorgt je foto's, je teksten en je prijzen, en wij bouwen. Feedback geef je zoals het jou past: per mail, aan de telefoon of via WhatsApp. Ebert volgt op, Martijn past aan.",
-        "Reviews van klanten hebben we nog niet. Daarom tonen we liever wat je zelf kunt nagaan: de site van Clinic3D staat online, en de cijfers op deze pagina komen uit de rapportage van ons platform, niet uit een schatting."
-      ],
-      "kader": {
-        "k": "Clinic3D",
-        "tekst": [
-          "Medisch-esthetische kliniek",
-          "Luikersteenweg, Hasselt",
-          "Klant van EM Launchpad: website, online agenda, automatische mails en blog",
-          "[clinic3d.be](https://clinic3d.be)"
-        ]
-      }
     },
     {
       "type": "prijs",
       "id": "prijs",
       "eyebrow": "Wat het kost",
-      "h2a": "Een site met online agenda",
-      "h2b": "voor een vaste maandprijs.",
-      "lede": "Het pakket heet Online groeien. Hierin zit wat een zaak met afspraken nodig heeft om klanten zelf te laten boeken. Een website alleen, zonder online agenda, is gratis: enkel €100 per jaar.",
+      "h2a": "Boeken je klanten online?",
+      "h2b": "Dan is dit de prijs.",
+      "lede": "Dit pakket heet Online groeien. Je website zit erin, met alles wat nodig is om klanten te laten boeken.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
-      "voorwaarden": "Zonder opstartkost, maandelijks opzegbaar",
+      "voorwaarden": "Geen kosten om te starten, maandelijks opzegbaar",
       "rijen": [
-        "Een website die vlot laadt op de gsm en die Google goed kan lezen",
-        "Online boeken, met voor elke dienst de juiste duur",
-        "Bevestiging en herinnering per mail",
-        "Een reviewverzoek na elke afspraak",
-        "Je Google-bedrijfsprofiel, ingevuld en bijgehouden",
-        "Online betalen en facturen",
-        "Eén inbox voor WhatsApp, Instagram, mail en telefoon"
+        "Een website, of een agenda op de site die je al hebt",
+        "Voor elke dienst de juiste duur en prijs",
+        "Een mail bij het boeken en een herinnering vooraf",
+        "Na het bezoek de vraag om een review op Google",
+        "Je bedrijfsprofiel op Google, met een knop naar je agenda",
+        "Wij passen alles aan. Jij stuurt een berichtje."
       ],
-      "extra": "Bellen je klanten liever? Dan neemt een AI-receptioniste de telefoon op: eenmalig €750 en daarna €200 per maand, met 300 belminuten. Een AI-chatbot op je site kost €100 per maand extra. Prijzen excl. btw.",
+      "extra": "Werk je met iemand samen? Dan krijgt elk een eigen agenda. In de demo tonen we hoe dat eruitziet.",
       "links": [
         {
-          "label": "Bekijk alle diensten en prijzen",
+          "label": "Alle diensten en prijzen",
           "href": "Diensten"
         },
         {
-          "label": "Welk pakket past? Doe de pakketkiezer",
+          "label": "Welk pakket past bij mij?",
           "href": "Pakketkiezer"
-        },
-        {
-          "label": "Check je huidige site met de gratis website scan",
-          "href": "gratis-website-scan"
         }
       ]
     },
@@ -231,53 +226,57 @@
       "type": "buren",
       "id": "meer",
       "eyebrow": "Elders in Limburg",
-      "h2a": "Niet in Hasselt?",
-      "h2b": "Kijk op de kaart van Limburg.",
+      "h2a": "Zit je zaak",
+      "h2b": "net buiten Hasselt?",
       "alineas": [
-        "Op de pagina over Limburg staan al onze klanten per streek, van de Nederlandse grens tot ons eigen dorp in Haspengouw."
+        "Op de kaart van Limburg zie je al ons werk. Of ga meteen naar een stad bij jou in de buurt."
       ],
-      "regio_kort": "Alle klanten op één kaart, per streek."
+      "regio_kort": "Al onze klanten op één kaart."
     }
   ],
   "faq": {
     "eyebrow": "Veelgestelde vragen",
-    "h2a": "Vragen uit Hasselt,",
-    "h2b": "eerlijk beantwoord.",
+    "h2a": "Wat zaakvoerders",
+    "h2b": "in Hasselt ons vragen.",
     "items": [
       {
         "q": "Wat kost een website laten maken in Hasselt?",
-        "a": "Een website alleen is bij ons gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Wil je er een online agenda, Google-bedrijfsprofiel en reviewverzoeken bij, dan is het Online groeien: een vaste maandprijs van €200, en je kunt elke maand stoppen."
+        "a": "De bouw is bij ons gratis. Een gewone website kost daarna €100 per jaar. Met een online agenda, herinneringen en de vraag om reviews is het €200 per maand. Beide prijzen zijn excl. btw."
       },
       {
-        "q": "Hebben jullie een kantoor in Hasselt?",
-        "a": "Nee. We zitten in Vechmaal, een deelgemeente van Heers. We werken volledig online, dus voor een zaak in Hasselt verandert dat niets: de demo loopt via Teams, de rest per mail, telefoon of WhatsApp."
+        "q": "Wat is er precies gratis?",
+        "a": "Het ontwerp en de bouw. Voor de site zelf betaal je €100 per jaar, excl. btw. Daarom zetten we die prijs er altijd bij."
       },
       {
-        "q": "Werkt een online agenda ook met één arts of therapeut?",
-        "a": "Ja. Bij Clinic3D werkt één arts. Elke behandeling heeft in de agenda haar eigen duur, en patiënten kiezen zelf een vrij moment. Werk je met meer mensen, dan bekijken we in de demo hoe jouw agenda eruit moet zien."
+        "q": "Kan een klant op mijn site betalen met een Hasseltbon?",
+        "a": "Nee. Je scant de bon op het moment dat je hem aanneemt. Wie een bon heeft, betaalt dus bij jou in de zaak."
       },
       {
-        "q": "Hoe krijgen klanten een herinnering?",
-        "a": "Per mail. Bij Clinic3D vertrekken de bevestiging en de herinnering automatisch, met links om te verplaatsen of te annuleren."
+        "q": "Ik heb al een website. Moet die weg?",
+        "a": "Nee. We kunnen de agenda op je huidige site zetten. Is je site traag of moeilijk te lezen op een gsm, dan zeggen we dat eerlijk in de demo."
       },
       {
-        "q": "Waar komen de cijfers van Clinic3D vandaan?",
-        "a": "Uit de rapportage van ons platform, gemeten van 1 januari tot 20 september 2026. In die 263 dagen werden 650 van de 681 afspraken bevestigd. De uitleg per cijfer staat op de pagina van de [case](Clinic3D)."
+        "q": "Ik werk alleen. Heeft een online agenda dan zin?",
+        "a": "Net dan. Als je met een klant bezig bent, kan je niet opnemen. Wie online boekt, hoeft daar niet op te wachten. Ook bij Clinic3D werkt er maar één arts."
       },
       {
-        "q": "Ik heb al een website. Kan de online agenda daarop?",
-        "a": "Ja. We zetten het boekingssysteem op je bestaande site met een stukje code, of je gebruikt een eigen boekingslink. Een nieuwe site is dus niet verplicht."
+        "q": "Waar zitten jullie?",
+        "a": "In Vechmaal, een dorp van Heers. Je spreekt altijd met Ebert of Martijn. De gratis demo doen we via Teams en duurt dertig minuten."
       },
       {
-        "q": "Wat als ik stop?",
-        "a": "Online groeien is maandelijks opzegbaar. Stop je, dan dragen we alles aan je over: je website en al je gegevens gaan naar jou."
+        "q": "Hoe snel staat mijn site online?",
+        "a": "Meestal binnen 14 dagen. We hebben daarvoor je foto's, je diensten en je prijzen nodig."
+      },
+      {
+        "q": "Wat als ik met Online groeien stop?",
+        "a": "Je zegt maandelijks op. Stop je, dan dragen we alles aan je over: je website en al je gegevens gaan naar jou."
       }
     ]
   },
   "cta": {
-    "h2a": "Benieuwd hoe dat",
-    "h2b": "voor jouw zaak werkt?",
-    "text": "Plan een gratis demo van 30 minuten via Teams. We tonen je een online agenda zoals die van Clinic3D, maar dan met jouw diensten.",
+    "h2a": "Gratis website, of meer?",
+    "h2b": "We zoeken het samen uit.",
+    "text": "Weet je nog niet wat je nodig hebt? Dat zien we samen in een gratis demo van 30 minuten via Teams. Je hoeft niets voor te bereiden.",
     "btn": "Plan een gratis demo",
     "demo": "Of vraag je demo aan via het formulier",
     "demo_href": "Gratis%20Demo",

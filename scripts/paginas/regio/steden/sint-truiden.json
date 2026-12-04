@@ -1,109 +1,222 @@
 {
   "type": "stad",
   "klaar": true,
-  "volgorde": 4,
+  "volgorde": 3,
   "slug": "sint-truiden",
   "naam": "Sint-Truiden",
   "crumb": "Sint-Truiden",
   "plaats": "sint-truiden",
-  "kort": "Mett-U: een contactformulier dat zelf opvolgt.",
+  "kort": "Wat vier webbureaus er vragen, en wat bij ons gratis is.",
   "bronnen": {
-    "zoekvraag": "Rapport 03, cluster B: 'website laten maken sint-truiden' = laag (Google- en Bing-autocomplete), google.be 15/10/2026.",
-    "klant": "Mett-U: Portfolio (scripts/paginas/portfolio/nl.json, 'Website + Automatisering & CRM'), ai-team/kennis/martijn/claudecode-15 (pagina's, regel 'teksten hetzelfde', mails) en -05 (opbouw klantmail en interne mail). 't Kleinhof: claudecode-15."
+    "zoekvraag": "google.be 3/12/2026, 'website laten maken sint-truiden': webassict.be, indevise.be, addvalue-agency.be.",
+    "prijzen": "Nagekeken op 3/12 en 4/12/2026 op de pagina's over Sint-Truiden van vier webbureaus (namen: ai-team/rapporten/2026-12-03-online-klanten/klaar/A-lokaal.md). Om de 6 maanden nakijken, eerst op 3/6/2027.",
+    "klant": "Clinic3D: kennis 12 en de live case.",
+    "aanbod": "kennis 02 en 03 (4/12/2026): alleen een website = gratis gebouwd, €100 per jaar excl. btw. Online groeien = €200 per maand."
   },
   "meta": {
-    "title": "Gratis website laten maken in Sint-Truiden | EM Launchpad",
-    "ogtitle": "Website laten maken in Sint-Truiden: een site die aanvragen opvolgt",
-    "desc": "Gratis website laten maken in Sint-Truiden? Wij zitten in Heers. Een site die aanvragen zelf opvolgt, zoals bij Mett-U. Geen opstartkost, €100 per jaar.",
-    "service": "Website laten maken in Sint-Truiden",
-    "areaServed": {"@type": "City", "name": "Sint-Truiden", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
+    "title": "Gratis website laten maken in Sint-Truiden voor ondernemers",
+    "ogtitle": "Gratis website voor ondernemers in Sint-Truiden, met de prijzen naast elkaar",
+    "desc": "Een website in Sint-Truiden kost bij webbureaus €350 tot €6.500. Bij ons is de bouw gratis en betaal je €100 per jaar, excl. btw. Vergelijk zelf.",
+    "service": "Gratis website voor ondernemers in Sint-Truiden",
+    "areaServed": {
+      "@type": "City",
+      "name": "Sint-Truiden",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "Limburg"
+      }
+    }
   },
   "hero": {
     "eyebrow": "Sint-Truiden",
-    "h1a": "Gratis website laten maken in Sint-Truiden,",
-    "h1b": "en de twee dichtste punten op onze kaart.",
-    "lede": "Een website laten maken in Sint-Truiden? In de stad zelf hebben we nog geen klant. Wel twee in Heers, in hetzelfde stuk Haspengouw, waar ook ons kantoor staat. Hier tonen we wat we voor een van hen bouwden: een site die niet alleen vertelt wie je bent, maar ook opvolgt wat er binnenkomt.",
+    "h1a": "Gratis website voor ondernemers in Sint-Truiden,",
+    "h1b": "en wat je elders betaalt.",
+    "lede": "Voor een website in Sint-Truiden vraagt het ene webbureau €350 en het andere €6.500. Bij ons is de bouw gratis en betaal je €100 per jaar, excl. btw. Hier staan de prijzen naast elkaar, zodat je zelf kan vergelijken.",
     "cta": "Plan een gratis demo",
-    "cta2": "Zo volgt de site op",
-    "cta2_href": "#opvolging",
-    "feiten": ["Nog geen klant in Sint-Truiden", "Twee klanten in Heers", "Formulier met opvolging en CRM", "Gratis website, €100 per jaar"]
+    "cta2": "Bekijk de prijzen",
+    "cta2_href": "#vergelijken",
+    "feiten": [
+      "Bouw gratis, €100 per jaar",
+      "Vier bureaus vergeleken",
+      "Prijzen van december 2026",
+      "Kantoor in Haspengouw"
+    ]
   },
   "kaart": {
-    "titel": "Sint-Truiden, en onze klanten in Heers",
-    "alt": "Vereenvoudigde kaart van het zuiden van Limburg met Sint-Truiden in het vet, en in Heers twee genummerde punten: Mett-U in Heks en 't Kleinhof in Vechmaal, naast ons kantoor.",
+    "titel": "Sint-Truiden, en wij in Vechmaal",
+    "alt": "Vereenvoudigde kaart van het zuiden van Limburg met Sint-Truiden, en in Heers ons kantoor in Vechmaal met twee websites die we maakten: Mett-U en 't Kleinhof.",
     "zoom": 1.5,
-    "focus": [50.8, 5.27],
-    "punten": [
-      {"klant": "mettu", "href": "#mettu", "soort": "vereniging, formulier met opvolging"},
-      {"klant": "kleinhof", "href": "#haspengouw"},
-      {"klant": "thuis"}
+    "focus": [
+      50.8,
+      5.27
     ],
-    "steden": ["sint-truiden", "heers", "gingelom", "borgloon", "herk-de-stad", "tongeren"],
+    "punten": [
+      {
+        "klant": "thuis",
+        "href": "#werken"
+      },
+      {
+        "klant": "mettu",
+        "href": "#werken",
+        "soort": "vereniging, formulier met opvolging"
+      },
+      {
+        "klant": "kleinhof",
+        "href": "#werken"
+      }
+    ],
+    "steden": [
+      "sint-truiden",
+      "heers",
+      "gingelom",
+      "borgloon",
+      "herk-de-stad",
+      "tongeren"
+    ],
     "streken": [],
-    "bijschrift": "Vereenvoudigde kaart van het zuiden van Limburg. In Sint-Truiden zelf staat nog geen punt."
+    "bijschrift": "Vereenvoudigde kaart van het zuiden van Limburg."
   },
   "secties": [
     {
-      "type": "case",
-      "id": "mettu",
-      "eyebrow": "De dichtste case",
+      "type": "aanbod",
+      "id": "vergelijken",
+      "eyebrow": "De prijzen naast elkaar",
       "h2a": "Website laten maken in Sint-Truiden:",
-      "h2b": "leer van een vereniging uit Heks.",
-      "alineas": [
-        "Mett-U VZW komt uit Heks en Vechmaal, twee dorpen van Heers. De vereniging heeft een pluktuin in Heks en begon met bijen. Op haar site lees je wat ze doet en voor wie, en je vindt er pagina's om vrijwilliger of lid te worden, of om te doneren.",
-        "We gaven die site een nieuw ontwerp, met de teksten die de vereniging zelf geschreven had. Het meeste werk zie je niet: de website hangt vast aan automatische opvolging en een CRM. Een bericht via het contactformulier komt zo op een vaste plek terecht, en de afzender hoort meteen iets terug.",
-        "Dat is een ander soort site dan die van een kliniek of een sauna. Er wordt niets geboekt en niets betaald. Toch moet er iets gebeuren met wie zich meldt, en dat gebeurt nu vanzelf, zonder dat een vrijwilliger eraan moet denken."
-      ],
-      "beeld": {
-        "src": "assets/werk/mettu-lang-1200.webp",
-        "sizes": "(max-width: 760px) 92vw, 520px",
-        "w": 1200,
-        "h": 1625,
-        "domein": "mett-u.be",
-        "alt": "De startpagina van mett-u.be op een computer: een groen vlak met de naam VZW Mett-U, de zin over een duurzame natuur- en voedselvoorziening en twee knoppen, Lid worden of doneren en Galerij."
-      },
-      "links": [
-        {"label": "Bekijk mett-u.be", "href": "https://mett-u.be"},
-        {"label": "Mett-U in ons portfolio", "href": "Portfolio"}
+      "h2b": "wat vragen webbureaus?",
+      "lede": "We keken begin december 2026 naar vier webbureaus met een eigen pagina over Sint-Truiden. Dit zijn de startprijzen die ze zelf online zetten.",
+      "pakket": "Bij ons",
+      "per": "per jaar, excl. btw",
+      "voorwaarden": "De bouw is gratis. Er is geen opstartkost.",
+      "cta": "Plan een gratis demo",
+      "rijen": [
+        [
+          "Bureau 1",
+          "€350 tot €1.000, voor 1 tot 5 pagina's en een contactpagina."
+        ],
+        [
+          "Bureau 2",
+          "Vanaf €500, excl. btw, voor 3 tot 5 pagina's."
+        ],
+        [
+          "Bureau 3",
+          "Vanaf €600 voor één pagina, vanaf €1.000 voor een website."
+        ],
+        [
+          "Bureau 4",
+          "Vanaf €2.500 voor één pagina, vanaf €6.500 voor een bedrijfssite."
+        ],
+        [
+          "Waar let je op?",
+          "Niet elk bureau zegt of de btw erbij is. Vraag overal wat er elk jaar nog bijkomt, zoals je domeinnaam. Vraag het ook aan ons."
+        ]
       ]
     },
     {
       "type": "tijdlijn",
-      "id": "opvolging",
-      "eyebrow": "Na het formulier",
-      "h2a": "Eén bericht,",
-      "h2b": "twee mails en een vaste plek.",
-      "lede": "Zo loopt het bij Mett-U, vanaf het moment dat iemand op verzenden klikt.",
+      "id": "vragen",
+      "eyebrow": "Voor je tekent",
+      "h2a": "Vier vragen",
+      "h2b": "die je elk bureau stelt.",
+      "lede": "Ook aan ons. Daarom staat ons antwoord er meteen bij.",
       "items": [
-        ["Het formulier", "Iemand vult op de contactpagina zijn naam, zijn gegevens en een bericht in, en verstuurt het."],
-        ["Mail naar de afzender", "Die krijgt meteen een bedankje met zijn voornaam erin, een kopie van wat hij stuurde en een knop terug naar de website. Ondertekend door het team van de vereniging, met hun logo bovenaan."],
-        ["Melding voor de vereniging", "Tegelijk komt er een interne mail binnen: een nieuwe contactaanvraag, met het label actie nodig. Gegevens en bericht staan erin, met een knop om te antwoorden en een knop om te bellen."],
-        ["In het CRM", "De aanvraag belandt in het klantenbestand. Zo ziet de vereniging wie zich meldde en wanneer, ook als de mail al lang uit beeld is."]
+        [
+          "Wat betaal ik in twee jaar?",
+          "Voor de gratis website is dat twee keer €100, excl. btw. Leg daar eens naast wat je elders eenmalig en per jaar betaalt."
+        ],
+        [
+          "Wie past mijn site aan?",
+          "Bij Online groeien doen wij dat. Je stuurt een berichtje, Martijn past het aan."
+        ],
+        [
+          "Kunnen klanten er boeken?",
+          "Bij Online groeien wel. Ze kiezen zelf een dienst, een dag en een uur."
+        ],
+        [
+          "Wat krijg ik mee als ik stop?",
+          "Bij Online groeien gaan je website en al je gegevens naar jou."
+        ]
       ],
       "alineas": [
-        "Een detail dat telt: de melding gaat naar het algemene mailadres van de vereniging, niet naar de privémailbox van één bestuurslid. En het bericht zelf staat in die melding apart in de kijker, met een gekleurde rand, zodat niemand eerst door een rij gegevens moet scrollen.",
-        "Werk je in Sint-Truiden met offertes, inschrijvingen of aanvragen in plaats van afspraken? Denk aan een aannemer, een tuinaanlegger, een cursus of een vereniging. Dan past deze opbouw bij jou. De mails schrijven we in jouw toon, met jouw naam eronder."
+        "Wil je één keer betalen en je site daarna volledig zelf bijhouden? Kies dan een bureau met een eenmalige prijs. Dan heb je ons niet nodig."
       ]
     },
     {
       "type": "tekst",
-      "id": "haspengouw",
-      "eyebrow": "Waar we zitten",
-      "h2a": "Van Vechmaal naar Sint-Truiden",
-      "h2b": "is niet ver. We werken toch online.",
+      "id": "soorten",
+      "eyebrow": "Welke site past bij je?",
+      "h2a": "Drie soorten websites,",
+      "h2b": "drie soorten zaken.",
       "alineas": [
-        "Sint-Truiden en Heers liggen allebei in Haspengouw, de fruitstreek in het zuiden van Limburg. Ons kantoor staat in Vechmaal. Dicht genoeg om de streek te kennen, maar bij ons verloopt alles online.",
-        "De gratis demo duurt een halfuur en doen we via Teams. Jij vertelt wat je zaak doet en hoe aanvragen nu binnenkomen: per mail, aan de telefoon, via Facebook of via een formulier dat al jaren hetzelfde is. Wij tonen hoe dat er bij ons uitziet. Daarna bouwen we, en meestal staat je site binnen 14 dagen online.",
-        "Wie dan je aanspreekpunt is? Ebert voert het gesprek en volgt op, Martijn bouwt en past aan. Twee broers, zonder tussenpersoon.",
-        "Naast Mett-U zit ook 't Kleinhof in Heers, een bio- en zorgboerderij in onze straat. Daar ging het minder om opvolging en meer om het verhaal: hoe je een boerderij online toont zoals ze is. Dat lees je op de [pagina over Heers](website-laten-maken-heers)."
+        "Je wil enkel gevonden worden. Klanten zoeken je adres, je uren of je telefoonnummer. Dan volstaat de gratis website. Zorg daarnaast dat je Google-profiel klopt.",
+        "Je krijgt aanvragen. Een aannemer, een tuinaanlegger of een vereniging leeft van vragen die op tijd een antwoord krijgen. Dan heb je een formulier nodig dat meteen bevestigt en jou een melding stuurt. Zo'n site maakten we voor Mett-U. Het formulier hoort bij Online groeien.",
+        "Je werkt op afspraak. Een salon, een praktijk, een optiekzaak of een studio verliest klanten als niemand opneemt. Dan moet je site zelf een dag en een uur kunnen geven, ook op zondagavond. Ook dat is Online groeien.",
+        "Twijfel je tussen twee soorten? Kijk dan hoe je laatste tien klanten bij je terechtkwamen. Belden ze voor een uur, of vroegen ze een prijs?"
+      ]
+    },
+    {
+      "type": "case",
+      "id": "clinic3d",
+      "eyebrow": "Een zaak op afspraak",
+      "h2a": "Waarvoor je",
+      "h2b": "wél elke maand betaalt.",
+      "alineas": [
+        "Clinic3D is een kliniek in Hasselt. Patiënten kiezen er online hun behandeling en hun uur. Wat daarna komt, de bevestiging, de herinnering en de vraag om een review, gaat vanzelf.",
+        "Werk jij in Sint-Truiden ook op afspraak, dan zit daar het verschil met een gewone website. Een gewone site toont je telefoonnummer. Deze vult je agenda terwijl je werkt."
+      ],
+      "cijfers": {
+        "rijen": [
+          [
+            "681",
+            "afspraken ingepland"
+          ],
+          [
+            "650",
+            "afspraken bevestigd"
+          ],
+          [
+            "3.250",
+            "automatische mails"
+          ]
+        ],
+        "noot": "Clinic3D, van 1 januari tot 20 september 2026, uit de rapportage van ons platform. Een meting bij één zaak, geen belofte voor de jouwe."
+      },
+      "beeld": {
+        "src": "assets/werk/clinic3d-desk-960.webp",
+        "srcset": "assets/werk/clinic3d-desk-960.webp 960w, assets/werk/clinic3d-desk-1440.webp 1440w",
+        "sizes": "(max-width: 760px) 92vw, 520px",
+        "w": 1440,
+        "h": 900,
+        "domein": "clinic3d.be",
+        "alt": "De startpagina van clinic3d.be op een computer: een lichte site met een foto van de arts aan de balie en een knop om een gratis consult te boeken."
+      },
+      "links": [
+        {
+          "label": "Lees de case",
+          "href": "Clinic3D"
+        },
+        {
+          "label": "Zo werkt de online agenda",
+          "href": "Afsprakensysteem"
+        }
+      ]
+    },
+    {
+      "type": "tekst",
+      "id": "werken",
+      "eyebrow": "Wie we zijn",
+      "h2a": "Ebert en Martijn,",
+      "h2b": "ook uit Haspengouw.",
+      "alineas": [
+        "We zijn twee broers uit Vechmaal, een dorp van Heers. Ebert toont je in een demo wat kan, Martijn bouwt het.",
+        "Werk je niet met afspraken maar met aanvragen? Voor Mett-U, een vereniging uit Heks, maakten we een formulier dat zelf opvolgt. Wie iets vraagt, krijgt meteen antwoord dat het goed aankwam, en de vereniging krijgt een melding."
       ],
       "kader": {
-        "k": "Dichtstbij",
+        "k": "In de buurt",
         "tekst": [
-          "Mett-U VZW, Heks (Heers)",
-          "'t Kleinhof, Vechmaal (Heers)",
           "EM Launchpad, Brugstraat 2A, Vechmaal",
-          "[ebert@emlaunchpad.com](mailto:ebert@emlaunchpad.com)"
+          "+32 476 01 54 51",
+          "[ebert@emlaunchpad.com](mailto:ebert@emlaunchpad.com)",
+          "Site in Heers: [mett-u.be](https://mett-u.be)"
         ]
       }
     },
@@ -111,25 +224,34 @@
       "type": "prijs",
       "id": "prijs",
       "eyebrow": "Wat het kost",
-      "h2a": "Een site die zelf opvolgt,",
-      "h2b": "voor een vast bedrag per maand.",
-      "lede": "Opvolging en een CRM zijn geen extra's. Ze zitten in hetzelfde pakket als de website: Online groeien. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar.",
+      "h2a": "Online groeien:",
+      "h2b": "als je site meer moet doen.",
+      "lede": "De gratis website toont wie je bent, voor €100 per jaar. Wil je dat klanten er ook boeken of een aanvraag doen, dan is dit je pakket.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
-      "voorwaarden": "Zonder opstartkost, per maand opzegbaar",
+      "voorwaarden": "Zonder opstartkost, maandelijks opzegbaar",
       "rijen": [
-        "Een nieuwe website, vlot leesbaar op elke gsm",
-        "Formulieren met een automatische bevestiging",
-        "Een interne melding bij elke nieuwe aanvraag",
-        "Een CRM waarin elk contact bewaard blijft",
-        "Mailcampagnes naar je eigen contacten",
-        "Je Google-bedrijfsprofiel, volledig in orde",
-        "Hosting, beheer en support"
+        "Website met online agenda",
+        "Bevestigingen en herinneringen per mail",
+        "Formulieren die zelf opvolgen",
+        "Vraag om een Google-review na elke afspraak",
+        "Je Google-bedrijfsprofiel ingevuld",
+        "Hosting, onderhoud en aanpassingen"
       ],
-      "extra": "Wil je toch ook afspraken laten boeken of online laten betalen? Dat kan binnen hetzelfde pakket. Een AI-chatbot die vragen beantwoordt, komt erbij voor €100 per maand. Prijzen excl. btw.",
+      "extra": "Een AI-chatbot komt erbij voor €100 per maand. Prijzen excl. btw.",
       "links": [
-        {"label": "Wat er nog in Online groeien zit", "href": "Diensten"},
-        {"label": "Vind je pakket met de pakketkiezer", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
+        {
+          "label": "Wat er nog in Online groeien zit",
+          "href": "Diensten"
+        },
+        {
+          "label": "Vind je pakket met de pakketkiezer",
+          "href": "Pakketkiezer"
+        },
+        {
+          "label": "Test je huidige site gratis",
+          "href": "gratis-website-scan"
+        }
       ]
     },
     {
@@ -139,9 +261,9 @@
       "h2a": "Andere steden,",
       "h2b": "andere verhalen.",
       "alineas": [
-        "Alle klanten samen vind je op de kaart van Limburg, ook de twee in Heers."
+        "Geen Truienaar? Elders in Limburg is de bouw even gratis."
       ],
-      "regio_kort": "Alle vijf de klanten, per streek."
+      "regio_kort": "Al ons werk, per streek."
     }
   ],
   "faq": {
@@ -149,22 +271,51 @@
     "h2a": "Vragen uit Sint-Truiden,",
     "h2b": "en wat we erop antwoorden.",
     "items": [
-      {"q": "Wat kost een website laten maken in Sint-Truiden?", "a": "Een website alleen is bij ons gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Met de formulieren met opvolging, je CRM en het beheer erbij is het Online groeien: €200 per maand, per maand opzegbaar."},
-      {"q": "Hebben jullie klanten in Sint-Truiden?", "a": "We hebben nog geen klant in Sint-Truiden. De dichtste zitten in Heers: Mett-U in Heks en 't Kleinhof in Vechmaal. Hun sites staan online, dus je kunt zelf gaan kijken."},
-      {"q": "Mijn zaak werkt niet met afspraken. Heb ik hier iets aan?", "a": "Ja. Ook bij Mett-U wordt niets geboekt. Daar draait het om berichten via een formulier: de afzender krijgt een bevestiging, de vereniging een melding, en alles komt in het CRM."},
-      {"q": "Wat is een CRM eigenlijk?", "a": "Een klantenbestand dat meer doet dan een lijst. Elke aanvraag komt erin met naam en gegevens, en je ziet wie zich wanneer meldde. Zo hoef je geen mailbox te doorzoeken om iemand terug te vinden."},
-      {"q": "Kunnen de mails in mijn eigen stijl?", "a": "Ja. Bij Mett-U dragen ze het logo van de vereniging en sluiten ze af met het team van Mett-U. Bij jou staan jouw naam, jouw kleuren en jouw manier van praten erin."},
-      {"q": "Moet ik voor de demo naar Heers komen?", "a": "Nee. De demo doen we via Teams, en ook de rest regelen we online. Je teksten, foto's en vragen stuur je per mail of via WhatsApp."},
-      {"q": "Wat als ik stop?", "a": "Online groeien kun je elke maand opzeggen. We dragen alles aan je over: je website en al je gegevens gaan naar jou."}
+      {
+        "q": "Wat kost een website laten maken in Sint-Truiden?",
+        "a": "Webbureaus die zich op Sint-Truiden richten, vragen tussen €350 en €6.500 voor een gewone website (december 2026). Bij ons is de bouw gratis en betaal je €100 per jaar, excl. btw."
+      },
+      {
+        "q": "Hoe kan het dat jullie de bouw gratis doen?",
+        "a": "We verdienen aan de €100 per jaar, en aan zaken die ook online willen laten boeken. Die kiezen Online groeien, voor €200 per maand. Je bent dat niet verplicht."
+      },
+      {
+        "q": "Waarom is het verschil tussen bureaus zo groot?",
+        "a": "Voor €350 krijg je één pagina en een contactpagina. Voor €6.500 krijg je een volledige bedrijfssite. Vraag altijd hoeveel pagina's je krijgt, wie de teksten schrijft en wat je er elk jaar nog voor betaalt."
+      },
+      {
+        "q": "Wanneer is een maandprijs beter?",
+        "a": "Als je site elke week iets voor je moet doen, zoals afspraken aannemen en herinneringen sturen. Moet hij enkel je adres en je uren tonen, dan is de gratis website genoeg."
+      },
+      {
+        "q": "Hebben jullie klanten in Sint-Truiden?",
+        "a": "Nog niet. De dichtste sites maakten we in Heers, voor Mett-U en 't Kleinhof, en in Borgloon, voor Frituur Madelyn. Je kan ze zelf bekijken."
+      },
+      {
+        "q": "Wat kan ik zelf gratis doen om gevonden te worden?",
+        "a": "Kijk of je zaak in de lijst van [Shop & The City](https://www.shopandthecity.be/handelaars/) staat en of je gegevens kloppen. Vul daarna je profiel op Google volledig in."
+      },
+      {
+        "q": "Kan ik eerst zien hoe het wordt?",
+        "a": "Ja. In een gratis demo van dertig minuten via Teams tonen we een site voor een zaak zoals de jouwe."
+      },
+      {
+        "q": "Wat als ik met Online groeien stop?",
+        "a": "Opzeggen kan elke maand. Je website en al je gegevens gaan naar jou."
+      }
     ]
   },
   "cta": {
-    "h2a": "Komen er bij jou aanvragen",
-    "h2b": "binnen die opvolging vragen?",
-    "text": "Plan een gratis demo van 30 minuten via Teams. We tonen hoe een formulier met opvolging er voor jouw zaak uitziet.",
+    "h2a": "Eerst vergelijken,",
+    "h2b": "dan pas kiezen.",
+    "text": "Plan een gratis demo van 30 minuten via Teams. Je ziet wat je krijgt voor €100 per jaar en vergelijkt daarna op je gemak.",
     "btn": "Plan een gratis demo",
     "demo": "Of vraag je demo aan via het formulier",
     "demo_href": "Gratis%20Demo",
-    "badges": ["Gratis en vrijblijvend", "Via Teams, vanuit Heers", "Meestal live binnen 14 dagen"]
+    "badges": [
+      "Gratis en vrijblijvend",
+      "Via Teams",
+      "Geen opstartkost"
+    ]
   }
 }

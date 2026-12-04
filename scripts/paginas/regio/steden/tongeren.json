@@ -1,170 +1,314 @@
 {
   "type": "stad",
   "klaar": true,
-  "volgorde": 5,
+  "volgorde": 1,
   "slug": "tongeren",
   "naam": "Tongeren",
   "crumb": "Tongeren",
   "plaats": "tongeren",
-  "kort": "'t Kleinhof: een boerderij die haar eigen verhaal vertelt.",
+  "ook_plaatsen": [
+    "borgloon"
+  ],
+  "kort": "Wat gratis is, wat je betaalt, en Frituur Madelyn in Borgloon.",
   "bronnen": {
-    "zoekvraag": "Rapport 03, cluster B: 'website laten maken tongeren' = laag (Google-autocomplete), google.be 15/10/2026.",
-    "klant": "'t Kleinhof: Portfolio (scripts/paginas/portfolio/nl.json: verhaal, bio- en zorgboerderij, producten), ai-team/kennis/martijn/claudecode-15 (regels van Martijn, navigatie en subpagina's, huisstijl). Mett-U: claudecode-15. Clinic3D-huisstijl: claudecode-12."
+    "zoekvraag": "Martijn, 4/12/2026: wie 'gratis website voor ondernemers in Tongeren' zoekt, moet bij ons uitkomen. google.be 4/12/2026: geen enkele titel op pagina 1 zegt dat de website gratis is.",
+    "aanbod": "kennis 02 en 03 (4/12/2026): alleen een website = gratis gebouwd, €100 per jaar excl. btw. Online boeken, reviews en opvolging = Online groeien, €200 per maand.",
+    "klant": "Frituur Madelyn: scripts/paginas/portfolio/nl.json en frituurmadelyn.be (nagekeken 4/12/2026).",
+    "stad": "ambi.kado: shopintongeren-borgloon.be. Begeleidingscel Ondernemen: tongeren-borgloon.be. Nagekeken op 4/12/2026, opnieuw nakijken op 3/6/2027."
   },
   "meta": {
-    "title": "Gratis website laten maken in Tongeren | EM Launchpad",
-    "ogtitle": "Website laten maken in Tongeren: je verhaal en je producten online",
-    "desc": "Gratis website laten maken in Tongeren? Voor 't Kleinhof, vlak bij Tongeren, zetten we hun verhaal en producten online. Geen opstartkost, €100 per jaar.",
-    "service": "Website laten maken in Tongeren",
-    "areaServed": {"@type": "City", "name": "Tongeren", "containedInPlace": {"@type": "AdministrativeArea", "name": "Limburg"}}
+    "title": "Gratis website laten maken in Tongeren voor ondernemers",
+    "ogtitle": "Gratis website voor ondernemers in Tongeren en Borgloon",
+    "desc": "Gratis website voor je zaak in Tongeren of Borgloon? De bouw is gratis, daarna betaal je €100 per jaar, excl. btw. Meestal online binnen 14 dagen.",
+    "service": "Gratis website voor ondernemers in Tongeren-Borgloon",
+    "areaServed": {
+      "@type": "City",
+      "name": "Tongeren-Borgloon",
+      "containedInPlace": {
+        "@type": "AdministrativeArea",
+        "name": "Limburg"
+      }
+    }
   },
   "hero": {
-    "eyebrow": "Tongeren",
-    "h1a": "Gratis website laten maken in Tongeren,",
-    "h1b": "met een boerderij als dichtste punt op de kaart.",
-    "lede": "Een website laten maken in Tongeren? We hebben er nog geen klant, maar zitten wel vlakbij, in Vechmaal. In dat dorp bouwden we de site van 't Kleinhof, een bio- en zorgboerderij. Hier lees je hoe je een zaak met een eigen verhaal en eigen producten online zet, zonder dat ze haar karakter verliest.",
+    "eyebrow": "Tongeren en Borgloon",
+    "h1a": "Gratis website voor ondernemers in Tongeren,",
+    "h1b": "gebouwd door de buren.",
+    "lede": "Heb je een zaak in Tongeren of Borgloon? Wij ontwerpen en bouwen je website gratis. Er is geen opstartkost. Daarna betaal je €100 per jaar, excl. btw. Wij zijn Ebert en Martijn, twee broers uit Vechmaal, in de gemeente naast de jouwe.",
     "cta": "Plan een gratis demo",
-    "cta2": "Lees hoe we het aanpakten",
-    "cta2_href": "#kleinhof",
-    "feiten": ["Nog geen klant in Tongeren", "'t Kleinhof in Vechmaal", "Jouw verhaal, jouw stijl", "Gratis website, €100 per jaar"]
+    "cta2": "Wat is gratis en wat niet?",
+    "cta2_href": "#gratis",
+    "feiten": [
+      "De bouw is gratis",
+      "Daarna €100 per jaar, excl. btw",
+      "Klant in Borgloon: Frituur Madelyn",
+      "Meestal online binnen 14 dagen"
+    ]
   },
   "kaart": {
-    "titel": "Tongeren, met 't Kleinhof en Mett-U in de buurt",
-    "alt": "Vereenvoudigde kaart van het zuidoosten van Limburg met Tongeren in het vet, en in Heers 't Kleinhof en Mett-U als genummerde punten bij ons kantoor in Vechmaal.",
+    "titel": "Frituur Madelyn in Borgloon, en wij in Vechmaal",
+    "alt": "Vereenvoudigde kaart van het zuidoosten van Limburg met Tongeren in het vet, Frituur Madelyn in Borgloon als genummerd punt en ons kantoor in Vechmaal.",
     "zoom": 1.6,
-    "focus": [50.79, 5.43],
-    "punten": [
-      {"klant": "kleinhof", "href": "#kleinhof", "soort": "bio- en zorgboerderij van Liesbeth en Gert"},
-      {"klant": "mettu", "href": "#werken"},
-      {"klant": "thuis", "href": "#werken"}
+    "focus": [
+      50.79,
+      5.43
     ],
-    "steden": ["tongeren", "borgloon", "heers", "riemst", "bilzen"],
+    "punten": [
+      {
+        "klant": "madelyn",
+        "href": "#madelyn"
+      },
+      {
+        "klant": "thuis",
+        "href": "#wie"
+      }
+    ],
+    "steden": [
+      "tongeren",
+      "borgloon",
+      "heers",
+      "riemst",
+      "bilzen"
+    ],
     "streken": [],
-    "bijschrift": "Vereenvoudigde kaart. In Tongeren zelf hebben we nog geen klant; de dichtste punten liggen in Heers."
+    "bijschrift": "Vereenvoudigde kaart. Tongeren en Borgloon zijn één gemeente, ons kantoor ligt ernaast."
   },
   "secties": [
     {
-      "type": "case",
-      "id": "kleinhof",
-      "eyebrow": "De dichtste case",
+      "type": "aanbod",
+      "id": "gratis",
+      "eyebrow": "Gratis website",
       "h2a": "Website laten maken in Tongeren:",
-      "h2b": "begin bij je eigen verhaal.",
-      "alineas": [
-        "'t Kleinhof is een kleinschalige bio-boerderij met een zorgboerderij, in Vechmaal. Liesbeth en Gert houden ze samen draaiende. Wie hen online zoekt, moet meteen zien wie ze zijn, wat ze doen en wat er op hun land groeit en rondloopt.",
-        "Daarom vertrekt de site van hun verhaal. Je leest hun visie, je maakt kennis met de bio-boerderij en met de zorgboerderij, en je ziet wat ze aanbieden: eieren, aardappelen, vlees, groenten en fruit. Er zijn aparte pagina's over de koeien, over de bijen en over hun bio-weide-eieren.",
-        "Wat we bewust niet deden: hun teksten herschrijven. De inhoud en de links in het menu bleven zoals Liesbeth en Gert ze kenden. Alleen het ontwerp is nieuw, zodat hun verhaal beter uitkomt.",
-        "Ook wat onderaan de oude site stond, kreeg een plaats in de nieuwe: de nieuwsberichten, de inschrijving voor hun nieuwsbrief en de link naar hun Facebookpagina. Wie de oude site kende, vindt dus alles terug."
-      ],
-      "beeld": {
-        "src": "assets/werk/kleinhof-lang-1200.webp",
-        "sizes": "(max-width: 760px) 92vw, 520px",
-        "w": 1200,
-        "h": 1519,
-        "domein": "kleinhof.be",
-        "alt": "De startpagina van kleinhof.be op een computer: een groen logovlak, een menu, een veld met hoog gras onder de kop Biologisch kleinschalig, en daaronder blokken voor de bio-boerderij en de zorgboerderij."
-      },
-      "links": [
-        {"label": "Bekijk kleinhof.be", "href": "https://kleinhof.be"},
-        {"label": "Liesbeth en Gert in ons portfolio", "href": "Portfolio"}
+      "h2b": "wat is gratis, en wat betaal je?",
+      "lede": "Dat lees je liever vooraf dan op een factuur.",
+      "pakket": "Gratis gebouwd",
+      "per": "per jaar, excl. btw",
+      "voorwaarden": "Het ontwerp en de bouw zijn gratis. Geen opstartkost.",
+      "cta": "Plan een gratis demo",
+      "rijen": [
+        [
+          "Wat is gratis?",
+          "Het ontwerp en de bouw van je website. Voor dat werk krijg je geen factuur."
+        ],
+        [
+          "Wat betaal je wel?",
+          "€100 per jaar, excl. btw."
+        ],
+        [
+          "Wat krijg je?",
+          "Een site in de stijl van je zaak, met je eigen foto's, teksten en kleuren. Hij leest vlot op een gsm en is zo gebouwd dat Google hem goed kan lezen."
+        ],
+        [
+          "Hoe snel?",
+          "Meestal binnen 14 dagen. Hoe sneller we je foto's en teksten hebben, hoe sneller het gaat."
+        ],
+        [
+          "Voor wie?",
+          "Voor ondernemers: een winkel, een café, een salon, een praktijk of een hoeve. Ook als je alleen werkt."
+        ],
+        [
+          "Wat zit er niet in?",
+          "Online boeken, online betalen, reviews en opvolging. Daarvoor is er [Online groeien](#prijs), €200 per maand, excl. btw."
+        ]
       ]
     },
     {
-      "type": "tekst",
-      "id": "stijl",
-      "eyebrow": "Hun stijl, niet de onze",
-      "h2a": "Een site die eruitziet",
-      "h2b": "zoals de zaak zelf.",
+      "type": "case",
+      "id": "madelyn",
+      "eyebrow": "Klant in Borgloon",
+      "h2a": "Frituur Madelyn:",
+      "h2b": "je ziet meteen of ze open zijn.",
       "alineas": [
-        "Een boerderij hoort er online niet uit te zien als een webwinkel. Voor 't Kleinhof wilden we een site die landelijk aanvoelt, een tikje ouderwets zelfs, met grote foto's van hun velden en hun eigen appelgroen. Na de eerste versie wilden we nog meer groen en meer veld zien, en zo is het ook gebeurd.",
-        "Zo werken we bij elke klant: de stijl komt van de zaak, niet van ons. Bij een kliniek in Hasselt werd het goud en ivoor, bij een privésauna espresso en goud, bij de boerderij groen en veld. Heb je in Tongeren een winkel, een atelier of een hoeve met een eigen gezicht, dan hoort je site dat gezicht te tonen.",
-        "Dat geldt ook voor je woorden. Kloppen je teksten al, dan blijven ze. Moeten ze nog geschreven worden, dan vertrekken we van wat jij vertelt in de demo, niet van algemene zinnen die bij om het even welke zaak passen."
-      ],
-      "lijst": [
-        "Je verhaal en je visie, in je eigen woorden",
-        "Een eigen pagina per product of activiteit",
-        "Foto's van je eigen zaak, waar je ze hebt",
-        "Kleuren en letters die bij je zaak passen"
-      ]
-    },
-    {
-      "type": "tekst",
-      "id": "werken",
-      "eyebrow": "Hoe we werken",
-      "h2a": "Vanuit Vechmaal,",
-      "h2b": "zonder dat je de deur uit moet.",
-      "alineas": [
-        "Ons kantoor staat in Vechmaal, niet ver van Tongeren. Toch komen we niet langs, want alles gaat online. In een gratis demo van dertig minuten via Teams vertel jij over je zaak, en tonen wij hoe je site eruit kan zien. Daarna stuur je je foto's en teksten door, en bouwen wij. Meestal staat de site binnen 14 dagen online.",
-        "In dezelfde gemeente bouwden we ook voor Mett-U, een vereniging met een pluktuin in Heks. Daar zit achter het contactformulier automatische opvolging en een CRM. Wie een vraag stuurt, krijgt meteen bericht dat ze goed aankwam, en de vereniging krijgt een melding.",
-        "Een site voor een zaak in Tongeren kan dus allebei: je verhaal vertellen zoals bij 't Kleinhof, en aanvragen opvolgen zoals bij Mett-U. Wat jij nodig hebt, bekijken we samen. Ebert stelt in de demo de vragen, Martijn bouwt daarna."
+        "Aan de Graethempoort in Borgloon baten Ravi en Sam een frituur en fietscafé uit, zeven dagen op zeven. Wij bouwden hun nieuwe website, in rood en wit, met echte foto's van de zaak en de vitrine.",
+        "Wie honger heeft, zoekt op zijn gsm drie dingen. Wat staat er op de kaart? Zijn ze nu open? Hoe bel ik? Die drie antwoorden staan bovenaan. De openingsuren zeggen zelf of de frituur op dat moment open is.",
+        "Er is ook een pagina voor fietsers, autocars en verenigingen. Een groep vraagt haar offerte aan met een formulier, en dat bericht komt in ons platform binnen. Zo'n formulier met opvolging hoort bij Online groeien. De menukaart, de uren en het telefoonnummer zijn gewoon de website."
       ],
       "beeld": {
-        "src": "assets/werk/mettu-gsm-780.webp",
-        "srcset": "assets/werk/mettu-gsm-390.webp 390w, assets/werk/mettu-gsm-780.webp 780w",
-        "sizes": "220px",
+        "src": "assets/werk/madelyn-gsm-780.webp",
+        "sizes": "260px",
         "w": 780,
         "h": 1688,
         "vorm": "gsm",
-        "alt": "De startpagina van mett-u.be op een gsm, in groen, met de naam VZW Mett-U en twee knoppen."
+        "alt": "De startpagina van frituurmadelyn.be op een gsm: een foto van verse friet met de kop Frituur Madelyn, de knoppen Bekijk het menu en Bel, en de melding Nu open."
+      },
+      "links": [
+        {
+          "label": "Bekijk frituurmadelyn.be",
+          "href": "https://frituurmadelyn.be"
+        },
+        {
+          "label": "Alle zes de websites in ons portfolio",
+          "href": "Portfolio"
+        }
+      ]
+    },
+    {
+      "type": "tijdlijn",
+      "id": "boeken",
+      "eyebrow": "Als je op afspraak werkt",
+      "h2a": "Een gratis website toont je nummer.",
+      "h2b": "Online groeien vult je agenda.",
+      "lede": "Heb je een salon, een praktijk of een optiekzaak? Dan wil je meer dan gevonden worden. Stel: het is zondagavond en je telefoon ligt in de keuken.",
+      "items": [
+        [
+          "Zondag, 20:40",
+          "Iemand zoekt een gelaatsverzorging en opent je site op haar gsm. Ze ziet je behandelingen, met de duur en de prijs erbij."
+        ],
+        [
+          "Zondag, 20:43",
+          "Ze kiest dinsdag om 14 uur. Dat uur staat meteen in je agenda, dus niemand anders kan het nog nemen."
+        ],
+        [
+          "Een tel later",
+          "De bevestiging zit in haar mailbox."
+        ],
+        [
+          "Maandag",
+          "Ze krijgt een herinnering. Jij hoeft niets te sturen."
+        ],
+        [
+          "Dinsdagavond",
+          "Na de behandeling volgt de vraag om een review op Google."
+        ]
+      ],
+      "alineas": [
+        "Dit is een voorbeeld, geen meting. Welke mails vertrekken en wanneer, kiezen we samen. Lees ook hoe het werkt voor [schoonheidssalons](website-voor-schoonheidssalons), [kappers](website-voor-kappers) en [praktijken](website-voor-praktijken)."
+      ]
+    },
+    {
+      "type": "tekst",
+      "id": "google",
+      "eyebrow": "Zelf doen, kost niets",
+      "h2a": "Vindt Tongeren",
+      "h2b": "jouw zaak al op de kaart?",
+      "alineas": [
+        "Wie in de buurt een kapper of een bakker zoekt, kijkt vaak eerst naar de kaart van Google. Je website komt pas daarna. Dit kan je deze week zelf nakijken, zonder ons.",
+        "Zoek jezelf zoals een klant dat doet. Typ je beroep en Tongeren of Borgloon, niet de naam van je zaak. Sta je er niet bij, kijk dan of je categorie klopt.",
+        "Controleer je uren, ook die van de feestdagen. Wie voor een gesloten deur staat, schrijft dat soms in een review.",
+        "Kijk of je zaak meedoet met de [ambi.kado](https://www.shopintongeren-borgloon.be/ambi-kado/). Met die geschenkbon kan je in Tongeren-Borgloon bij meer dan 100 handels- en horecazaken terecht.",
+        "Start je pas? De [Begeleidingscel Ondernemen](https://www.tongeren-borgloon.be/begeleidingscel-ondernemen) van de stad helpt starters, onder meer met een overzicht van de vergunningen."
+      ],
+      "kader": {
+        "k": "Heb je al een site?",
+        "tekst": [
+          "Laat hem eerst gratis nakijken.",
+          "Je ziet meteen hoe hij scoort in Google en op de gsm.",
+          "[Doe de gratis website scan](gratis-website-scan)"
+        ]
+      }
+    },
+    {
+      "type": "tekst",
+      "id": "wie",
+      "eyebrow": "Wie we zijn",
+      "h2a": "Twee broers",
+      "h2b": "uit de gemeente hiernaast.",
+      "alineas": [
+        "EM Launchpad is van Ebert en Martijn. Ebert doet het eerste gesprek, Martijn bouwt je site. Bel je ons, dan krijg je een van ons twee.",
+        "We beginnen met een gratis demo van dertig minuten via Teams. Je vertelt wat je zaak doet, en je ziet hoe je website eruit kan zien. Daarna bezorg je ons je foto's, je diensten en je prijzen, en gaan wij bouwen. Zeg je na de demo nee, dan kost het je niets."
+      ],
+      "kader": {
+        "k": "In de buurt",
+        "tekst": [
+          "EM Launchpad, Brugstraat 2A, Vechmaal",
+          "[+32 476 01 54 51](tel:+32476015451)",
+          "[ebert@emlaunchpad.com](mailto:ebert@emlaunchpad.com)"
+        ]
       }
     },
     {
       "type": "prijs",
       "id": "prijs",
-      "eyebrow": "Wat het kost",
-      "h2a": "Je verhaal online,",
-      "h2b": "voor één vaste maandprijs.",
-      "lede": "Het pakket heet Online groeien. Een ontwerp in jouw stijl zit erin, net als het beheer achteraf. Een website alleen is gratis: geen opstartkost, enkel €100 per jaar.",
+      "eyebrow": "Meer dan een website",
+      "h2a": "Website, agenda en mails",
+      "h2b": "in één maandprijs.",
+      "lede": "Online groeien is ons pakket voor zaken die klanten online willen laten boeken. Heb je dat niet nodig, dan blijft het bij de gratis website van €100 per jaar, excl. btw.",
       "pakket": "Online groeien",
       "per": "per maand, excl. btw",
-      "voorwaarden": "Geen opstartkost, per maand op te zeggen",
+      "voorwaarden": "Geen opstartkost, maandelijks opzegbaar",
       "rijen": [
-        "Een website in de stijl van je zaak, met je eigen foto's",
-        "Pagina's voor je verhaal, je aanbod en je producten",
-        "Contactformulieren met automatische opvolging",
-        "Online betalen en facturen, als je dat wil",
-        "Je Google-bedrijfsprofiel, volledig ingevuld",
-        "Reviews op Google, met een vraag aan je klanten",
-        "Hosting en beheer, en wijzigingen via een berichtje"
+        "Je website, in de stijl van je zaak",
+        "Een online agenda met je diensten, uren en prijzen",
+        "Bevestiging en herinnering per mail",
+        "Online betalen of een voorschot, als je dat wilt",
+        "Na elke afspraak de vraag om een Google-review",
+        "Je Google-bedrijfsprofiel in orde",
+        "Hosting, beheer en aanpassingen via een berichtje"
       ],
-      "extra": "Wil je dat klanten ook een moment kunnen boeken, zoals bij een kliniek of een sauna? Dat kan binnen hetzelfde pakket. Een AI-chatbot kost €100 per maand extra. Alles excl. btw.",
+      "extra": "Een AI-chatbot die vragen beantwoordt, kost €100 per maand extra. Alles excl. btw.",
       "links": [
-        {"label": "Bekijk wat er in elk pakket zit", "href": "Diensten"},
-        {"label": "Welk pakket? De pakketkiezer helpt", "href": "Pakketkiezer"}, {"label": "Check je huidige site met de gratis website scan", "href": "gratis-website-scan"}
+        {
+          "label": "Alles over Online groeien",
+          "href": "Diensten"
+        },
+        {
+          "label": "Doe de pakketkiezer",
+          "href": "Pakketkiezer"
+        }
       ]
     },
     {
       "type": "buren",
       "id": "meer",
       "eyebrow": "Elders in Limburg",
-      "h2a": "Van Haspengouw",
-      "h2b": "tot aan de Nederlandse grens.",
+      "h2a": "Zit je zaak",
+      "h2b": "in een andere gemeente?",
       "alineas": [
-        "Zoek je een klant dichter bij jou, of wil je alle punten tegelijk zien? Kijk dan op de kaart van Limburg."
+        "De gratis website is er voor elke ondernemer, waar je ook zit. Kies je stad, of bekijk al ons werk op één kaart."
       ],
-      "regio_kort": "Alle klanten van EM Launchpad samen."
+      "regio_kort": "Zes websites op één kaart."
     }
   ],
   "faq": {
     "eyebrow": "Veelgestelde vragen",
-    "h2a": "Vragen uit Tongeren",
-    "h2b": "en omstreken.",
+    "h2a": "Gratis? Dan heb je",
+    "h2b": "vast nog een vraag.",
     "items": [
-      {"q": "Wat kost een website laten maken in Tongeren?", "a": "Een website alleen is gratis: geen opstartkost, enkel €100 per jaar, excl. btw. Het pakket Online groeien, met ontwerp, bouw, hosting, beheer en alles wat erachter draait, kost €200 per maand. Opzeggen kan per maand."},
-      {"q": "Hebben jullie al een klant in Tongeren?", "a": "We hebben nog geen klant in Tongeren. De dichtste is 't Kleinhof in Vechmaal, een deelgemeente van Heers. Ook Mett-U zit in Heers. Beide sites kun je zelf bekijken."},
-      {"q": "Mijn teksten zijn goed. Moeten die herschreven worden?", "a": "Nee. Bij 't Kleinhof bleef de inhoud dezelfde, met dezelfde links in het menu. Alleen het ontwerp werd nieuw. Wil je wel nieuwe teksten, dan bespreken we dat in de demo."},
-      {"q": "Kan de site er landelijk of klassiek uitzien?", "a": "Ja. Je site krijgt de stijl van je zaak. Voor 't Kleinhof kozen we een landelijke, wat ouderwetse look met veel groen en foto's van de velden, en zo staat de site nu online."},
-      {"q": "Kan ik mijn producten op de site tonen?", "a": "Ja. Bij 't Kleinhof staan de eieren, de aardappelen, het vlees, de groenten en het fruit op de site, met aparte pagina's over de koeien en de bijen. Wat jij aanbiedt, krijgt een eigen plek."},
-      {"q": "Komen jullie naar Tongeren voor een gesprek?", "a": "Nee, ook al zitten we dichtbij. We werken volledig online: de demo loopt via Teams, en daarna regelen we alles per mail, telefoon of WhatsApp."},
-      {"q": "Wat als ik stop?", "a": "Online groeien zeg je per maand op. We dragen alles aan je over: je website en al je gegevens gaan naar jou."}
+      {
+        "q": "Is de website echt gratis?",
+        "a": "Het ontwerp en de bouw wel. Je betaalt geen opstartkost. Daarna kost je website €100 per jaar, excl. btw."
+      },
+      {
+        "q": "Waarom doen jullie dat gratis?",
+        "a": "Aan de bouw verdienen we niets. We verdienen aan de €100 per jaar en aan Online groeien, ons pakket van €200 per maand voor zaken die ook online willen laten boeken. Heb je dat niet nodig, dan hoef je het niet te nemen."
+      },
+      {
+        "q": "Wat kost de website na het eerste jaar?",
+        "a": "Ook dan betaal je €100 per jaar, excl. btw."
+      },
+      {
+        "q": "Wat zit er niet in de gratis website?",
+        "a": "Online boeken, online betalen, de vraag om reviews en automatische opvolging. Die zitten in Online groeien, samen met je website: €200 per maand, excl. btw en maandelijks opzegbaar."
+      },
+      {
+        "q": "Kan ik later nog online boeken toevoegen?",
+        "a": "Ja. Dan stap je over op Online groeien en zetten we een online agenda op je site."
+      },
+      {
+        "q": "Werken jullie ook in Borgloon?",
+        "a": "Ja. Tongeren en Borgloon zijn één gemeente, en wij zitten ernaast, in Vechmaal. Voor Frituur Madelyn in Borgloon bouwden we de website."
+      },
+      {
+        "q": "Hebben jullie al een klant in de stad Tongeren?",
+        "a": "In de stad zelf nog niet. De dichtste is Frituur Madelyn in Borgloon. Reviews hebben we ook nog niet. Daarom tonen we websites die je zelf kan bekijken."
+      },
+      {
+        "q": "Wat moet ik zelf doen?",
+        "a": "Je bezorgt ons je foto's, je diensten en je prijzen. Wij doen de rest. Meestal staat je site binnen 14 dagen online."
+      }
     ]
   },
   "cta": {
-    "h2a": "Een zaak met een eigen verhaal",
-    "h2b": "in Tongeren?",
-    "text": "Plan een gratis demo via Teams. Een halfuur is genoeg om te tonen hoe jouw verhaal en je aanbod online kunnen staan.",
+    "h2a": "Jouw zaak in Tongeren,",
+    "h2b": "binnenkort online?",
+    "text": "Plan een gratis demo via Teams. In een halfuur zie je hoe je website eruit kan zien. De bouw is gratis, daarna betaal je €100 per jaar, excl. btw.",
     "btn": "Plan een gratis demo",
     "demo": "Of vraag je demo aan via het formulier",
     "demo_href": "Gratis%20Demo",
-    "badges": ["Gratis en vrijblijvend", "Dertig minuten, via Teams", "Jouw stijl, jouw teksten"]
+    "badges": [
+      "Gratis en vrijblijvend",
+      "Dertig minuten, via Teams",
+      "Geen opstartkost"
+    ]
   }
 }

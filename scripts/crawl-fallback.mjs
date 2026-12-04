@@ -15,7 +15,8 @@
  * 3. "Voor wie" (fase 2): de drie branchepagina's en de regiopagina Limburg. Ze bestaan alleen
  *    in het Nederlands; op de EN- en FR-pagina's staat de link er ook, met hreflang="nl".
  *    Een link komt er pas bij als het bestand bestaat, dus het script maakt nooit een dode link.
- *    De stadspagina's (/website-laten-maken-<stad>) staan hier niet: die hangen aan de regiopagina.
+ *    Op de Nederlandse pagina's staan ook vier stadspagina's (STEDEN, sinds 4/12/2026), zoals in de footer van site.js.
+ *    Lommel en Heers hangen aan de regiopagina.
  *
  * Veilig om vaker te draaien. Draai het opnieuw na het toevoegen of herbouwen van pagina's;
  * de EM Times-build doet het zelf.
@@ -40,11 +41,18 @@ const VOOR_WIE = [
   ["website-voor-praktijken", "Website voor praktijken"],
   ["website-laten-maken-limburg", "Website laten maken in Limburg"],
 ];
+/** Stadspagina's over de gratis website, dezelfde vier als in de footer van site.js. Alleen op Nederlandse pagina's. */
+const STEDEN = [
+  ["website-laten-maken-tongeren", "Gratis website voor ondernemers in Tongeren"],
+  ["website-laten-maken-sint-truiden", "Website laten maken in Sint-Truiden"],
+  ["website-laten-maken-hasselt", "Gratis website in Hasselt"],
+  ["website-laten-maken-genk", "Website laten maken in Genk"],
+];
 /** Hulpmiddelen die alleen in het Nederlands bestaan (sinds 2026-11-03: de gratis website scan). Zelfde regels als Voor wie. */
 const NL_TOOLS = [
   ["gratis-website-scan", "Gratis website scan"],
 ];
-const voorWie = () => [...VOOR_WIE, ...NL_TOOLS].filter(([slug]) => existsSync(path.join(ROOT, `${slug}.html`)));
+const voorWie = (lang) => [...VOOR_WIE, ...(lang === "nl" ? STEDEN : []), ...NL_TOOLS].filter(([slug]) => existsSync(path.join(ROOT, `${slug}.html`)));
 const LANG_NAMES = { nl: "Nederlands", en: "English", fr: "Français" };
 /** NAP (naam, adres, telefoon) zoals in de footer van site.js; zo staat het ook zonder JavaScript op elke pagina. */
 const NAP = { name: "EM Launchpad", street: "Brugstraat 2A", postal: "3870", city: "Vechmaal", tel: "+32 476 01 54 51", telHref: "+32476015451", email: "ebert@emlaunchpad.com" };
@@ -64,7 +72,7 @@ export function staticFooter(lang = "nl", alternates = {}) {
   links.push([`${pre}privacy`, T.privacy]);
   const li = (href, label, attrs = "") => `<li><a href="${esc(href)}"${attrs}>${esc(label)}</a></li>`;
   const nlAttr = lang === "nl" ? "" : ` hreflang="nl" lang="nl"`;
-  const forLinks = voorWie().map(([slug, label]) => li(`/${slug}`, label, nlAttr)).join("");
+  const forLinks = voorWie(lang).map(([slug, label]) => li(`/${slug}`, label, nlAttr)).join("");
   const langs = Object.keys(LANG_NAMES).filter((l) => alternates[l])
     .map((l) => li(alternates[l], LANG_NAMES[l], ` hreflang="${l}" lang="${l}"`)).join("");
   return `<!-- crawl-fallback: wordt door site.js vervangen --><nav class="crawl-fallback" aria-label="${esc(T.nav)}" style="padding:48px 24px">`

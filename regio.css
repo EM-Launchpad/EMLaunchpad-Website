@@ -158,6 +158,14 @@ html.rg-js .rg-kaart:not(.is-in) .rg-pt{opacity:0;transform:translate(calc(-50% 
 .rg-prows .rg-list{margin-top:0}
 .rg-extra{margin:22px 0 0;font-size:15.5px;line-height:1.6;color:var(--mid)}
 
+/* de gratis website: kaart met het bedrag per jaar, ernaast vragen met hun antwoord */
+.rg-pbtn{margin-top:22px}
+.rg-dl{margin:0;border-top:1px solid var(--line)}
+.rg-dl > div{display:grid;grid-template-columns:168px minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rg-dl dt{font-size:16px;line-height:1.5;font-weight:700;color:var(--hi)}
+.rg-dl dd{margin:0;font-size:16px;line-height:1.6;color:var(--mid)}
+.rg-dl .rg-link,.rg-extra .rg-link{display:inline;font-weight:inherit}
+
 /* links naar de andere pagina's */
 .rg-steden{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .rg-stadlink{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;height:100%;padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(10,20,36,.5);color:var(--hi);text-decoration:none;transition:border-color .2s ease,transform .2s ease}
@@ -184,6 +192,7 @@ html.rg-js .rg-kaart:not(.is-in) .rg-pt{opacity:0;transform:translate(calc(-50% 
   .rg-cases,.rg-cases > .rg-case:only-child{grid-template-columns:1fr}
   .rg-legend{grid-template-columns:1fr}
   .rg-tl li{grid-template-columns:1fr;gap:4px}
+  .rg-dl > div{grid-template-columns:1fr}
   .rg-steden{grid-template-columns:1fr}
   .rg-nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .rg-nums b{font-size:24px}

@@ -52,5 +52,14 @@
     "url": "https://mett-u.be",
     "domein": "mett-u.be",
     "dx": -12, "dy": 10
+  },
+  "madelyn": {
+    "naam": "Frituur Madelyn",
+    "gemeente": "Borgloon",
+    "plaats": "borgloon",
+    "soort": "frituur en fietscafé",
+    "url": "https://frituurmadelyn.be",
+    "domein": "frituurmadelyn.be",
+    "dx": 0, "dy": 0
   }
 }
