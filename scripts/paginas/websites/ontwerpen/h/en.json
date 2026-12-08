@@ -1,0 +1,235 @@
+{
+ "x": {
+  "hero": {
+   "label": "Proof",
+   "kies": "Choose a business",
+   "hint": "Choose a business: its own type and colours take over the screen.",
+   "fb": "still in Archivo here",
+   "bron": "Photo from their own site",
+   "cap": "Proof: the heading of {domein} in {font}, in the colours of {naam}.",
+   "archivo": "Archivo, the typeface of this page",
+   "vorige": "Previous business",
+   "volgende": "Next business"
+  },
+  "werk": {
+   "label": "Six proofs",
+   "l_letters": "Typefaces",
+   "l_kleur": "Colour",
+   "l_schema": "For Google",
+   "l_actie": "Action",
+   "titels": "headings",
+   "tekst": "text",
+   "niet": "not measured",
+   "alt_desk": "Home page of {domein} on a computer",
+   "alt_gsm": "Home page of {domein} on a phone",
+   "datum": "Typefaces, colour and schema type measured on 27 November 2026."
+  },
+  "rust": {
+   "t": "Six businesses, six times different type, different colours and a different button.",
+   "t2": "What they share, you cannot see: they are fast on a phone and easy for Google to read."
+  },
+  "prijs": {
+   "label": "Prices excl. VAT",
+   "of": "or"
+  },
+  "stappen": {
+   "detail": "What we do and what you do, step by step",
+   "wij": "We do",
+   "jij": "You do"
+  },
+  "vergelijk": {
+   "open": "See the comparison, question by question"
+  },
+  "bewijs": {
+   "label": "Result",
+   "alt": "Dr Sasha Kenis of Clinic3D, still from an interview in his clinic"
+  },
+  "team": {
+   "label": "Made by"
+  },
+  "meer": {
+   "h2": "Read more about your new website",
+   "intro": "For those who like to know everything. Open whatever interests you.",
+   "blokken": [
+    {
+     "t": "Why your website should look like your business",
+     "p": "Anyone who visits your site decides quickly whether they are in the right place. A private sauna that looks like a clinic, or a chip shop that looks like a law firm, does not feel right, even if the text is correct. That is why we start with your business: how it looks, who your customers are and what they need to do on your site. Only then do we choose type, colours and photos."
+    },
+    {
+     "t": "How we choose type and colours",
+     "p": "For each site we choose one typeface for the headings and one for the running text. For Amakhosi that is an elegant serif, for Frituur Madelyn a narrow, bold face like the lettering on a shopfront. The colours come from your business itself: your logo, your interior, your products. That way a customer recognises your business before reading a single word."
+    },
+    {
+     "t": "One clear action per site",
+     "p": "Every site has one button that matters. For Amakhosi that is booking a visit, for Clinic3D booking an appointment, for Frituur Madelyn viewing the menu. For 't Kleinhof it is not a booking button but the story of the farm. On a phone that action sits high on the page, so nobody has to search for it."
+    },
+    {
+     "t": "What Google reads from your site",
+     "p": "Besides what you see, the code of every site holds a short description for search engines: the schema type. That is how Google reads whether you are a sauna (DaySpa), a clinic (MedicalClinic) or a chip shop (FastFoodRestaurant). We measured it on 27 November 2026 on the live sites. We set that up for each business too."
+    },
+    {
+     "t": "About the typefaces on this page",
+     "p": "The client typefaces on this page have an open licence (SIL Open Font License 1.1). They are on our own server and only load when you look at that business; those of the first business load straight away. Our own text is set in Archivo, the small labels in JetBrains Mono."
+    }
+   ]
+  },
+  "slot": {
+   "groot": "Your business, in your own type."
+  },
+  "sites": [
+   {
+    "id": "amakhosi",
+    "fonts": [
+     "Playfair Display",
+     "Manrope"
+    ],
+    "theme": "#1d0000",
+    "schema": "DaySpa",
+    "kleur": "--h-bg:#1d0000;--h-bg2:#0b0000;--h-ink:#ffffff;--h-acc:#f6c13a;--h-kb:#fbd245;--h-kt:#1d0000",
+    "img": "assets/websites-h/diep-amakhosi",
+    "pos": "50% 45%",
+    "kop": "Koninklijk|genieten,|*helemaal privé.*",
+    "fd": "playfair-400",
+    "fi": "playfair-400i",
+    "ft": "manrope-500",
+    "fam": "playfair",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.04,
+    "ital": true,
+    "knop": "Reserveer uw moment",
+    "desk": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/websites-h/gsm-amakhosi-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "clinic3d",
+    "fonts": [
+     "Cormorant Garamond",
+     "Jost"
+    ],
+    "theme": "#FDFAF5",
+    "schema": "MedicalClinic",
+    "kleur": "--h-bg:#1f180f;--h-bg2:#0f0b06;--h-ink:#f2eadf;--h-acc:#b58c55;--h-kb:#946f3c;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-clinic3d",
+    "pos": "50% 30%",
+    "kop": "Natuurlijke *schoonheid*,|wetenschappelijk|onderbouwd",
+    "fd": "cormorant-500",
+    "fi": "",
+    "ft": "jost-400",
+    "fam": "cormorant",
+    "gw": "500",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Boek je afspraak",
+    "desk": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/websites-h/gsm-clinic3d-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "bambine",
+    "fonts": [
+     "Fraunces",
+     "Mulish"
+    ],
+    "theme": "#42342a",
+    "schema": "HealthAndBeautyBusiness",
+    "kleur": "--h-bg:#2a211b;--h-bg2:#120d0a;--h-ink:#fcf5f1;--h-acc:#c8aa67;--h-kb:#c8aa67;--h-kt:#2a211b",
+    "img": "assets/websites-h/diep-bambine",
+    "pos": "40% 40%",
+    "kop": "Een warm bad|voor de|*allerkleinsten*",
+    "fd": "fraunces-400",
+    "fi": "fraunces-400i",
+    "ft": "mulish-500",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.02,
+    "ital": true,
+    "knop": "Reserveer jullie moment",
+    "desk": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/websites-h/gsm-bambine-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "madelyn",
+    "fonts": [
+     "Barlow Condensed",
+     "Barlow"
+    ],
+    "theme": "#b3261e",
+    "schema": "FastFoodRestaurant",
+    "kleur": "--h-bg:#15100b;--h-bg2:#070504;--h-ink:#ffffff;--h-acc:#d8322a;--h-kb:#b3261e;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-madelyn",
+    "pos": "50% 50%",
+    "kop": "Frituur|Madelyn",
+    "fd": "barlowc-700",
+    "fi": "",
+    "ft": "barlow-400",
+    "fam": "barlowc",
+    "gw": "700",
+    "tw": "400",
+    "lh": 0.94,
+    "ital": false,
+    "knop": "Bekijk het menu",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/websites-h/gsm-madelyn-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "kleinhof",
+    "fonts": [
+     "Fraunces",
+     "Nunito Sans"
+    ],
+    "theme": "#f6f2e9",
+    "schema": "LocalBusiness",
+    "kleur": "--h-bg:#1c1a14;--h-bg2:#0c0b08;--h-ink:#f6f2e9;--h-acc:#8fa48f;--h-kb:#465647;--h-kt:#f6f2e9",
+    "img": "assets/websites-h/diep-kleinhof",
+    "pos": "50% 30%",
+    "kop": "Biologisch|kleinschalig",
+    "fd": "fraunces-400",
+    "fi": "",
+    "ft": "nunito-400",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Lees het verhaal",
+    "desk": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/websites-h/gsm-kleinhof-390.webp",
+    "extra": "and a handwritten face",
+    "noot": "Here the action is reading, not booking: the site tells the story of the farm."
+   },
+   {
+    "id": "mett-u",
+    "fonts": [],
+    "theme": "",
+    "schema": "",
+    "kleur": "--h-bg:#0f160e;--h-bg2:#060a06;--h-ink:#ffffff;--h-acc:#26d03c;--h-kb:#6a8f63;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-mett-u",
+    "pos": "50% 40%",
+    "kop": "VZW|*METT-U*",
+    "fd": "",
+    "fi": "",
+    "ft": "",
+    "fam": "",
+    "gw": "800",
+    "tw": "500",
+    "lh": 0.96,
+    "ital": false,
+    "knop": "Lid worden of doneren",
+    "desk": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/websites-h/gsm-mett-u-390.webp",
+    "extra": "",
+    "noot": "No measured font pairing: this name is set in Archivo, the typeface of this page."
+   }
+  ]
+ }
+}

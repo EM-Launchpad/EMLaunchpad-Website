@@ -1,0 +1,53 @@
+{
+ "x": {
+  "gsm": {
+   "titel": "Trois vrais sites sur un smartphone, avec le bouton de réservation mesuré",
+   "op": "Sur le smartphone",
+   "kies": "Choisissez un commerce",
+   "knop": "Bouton de réservation",
+   "knop2": "Plus un bouton de réservation dans la barre du haut",
+   "van": "du premier écran",
+   "zone": "Zone du pouce, une approximation",
+   "maat": "390 × 844 pixels, mesuré le 6/11/2026",
+   "hint": "Touchez le smartphone ou balayez pour changer de commerce.",
+   "alt": "Premier écran du site web de {naam} sur un smartphone",
+   "lees": "{naam} : le bouton de réservation commence à {px} du haut, soit {pct} du premier écran.",
+   "waar": {
+    "amakhosi": "Le bouton se trouve sous le texte sur le sauna, avec un deuxième bouton pour les formules en dessous.",
+    "clinic3d": "Le bouton se trouve juste sous la courte présentation, avec un bouton pour les traitements en dessous.",
+    "bambine": "Le bouton se trouve sous le texte, sur la photo, avec un bouton pour les bons cadeaux en dessous."
+   }
+  },
+  "meet": {
+   "h2": "À hauteur de pouce : où est le bouton de réservation ?",
+   "kort": "Votre client réserve sur son smartphone, souvent d'une seule main. C'est pourquoi, sur chaque site, nous mesurons à quelle hauteur se trouve le bouton de réservation dans le premier écran.",
+   "onder": "depuis le haut du premier écran",
+   "meer": "Comment nous mesurons et pourquoi le pouce compte",
+   "tekst": "Sur smartphone, votre client réserve avec le pouce. C'est pourquoi, sur chaque site que nous construisons, nous vérifions où se trouve le bouton avec lequel votre client prend rendez-vous. Nous ouvrons le site comme un smartphone l'affiche, 390 sur 844 pixels, et nous mesurons chaque bloc du premier écran : logo, titre, texte, photo et bouton.",
+   "noot": "Mesuré le 6/11/2026 sur les sites en ligne, dans une fenêtre de smartphone de 390 sur 844 pixels. Les captures d'écran datent du même jour.",
+   "tweede": "Clinic3D a aussi un bouton de réservation dans la barre du haut, pour ceux qui tiennent leur smartphone à deux mains.",
+   "zone": "La zone du pouce sur le smartphone montre à peu près où le pouce arrive facilement. C'est une approximation, pas une mesure : chaque main et chaque smartphone sont différents. La position du bouton, elle, est mesurée.",
+   "duim_h3": "Pourquoi nous pensons au pouce",
+   "duim": "Qui prend rendez-vous sur son smartphone le fait souvent d'une main, entre deux choses. Le bouton doit donc être assez grand pour être touché sans viser, et se trouver là où va le pouce. C'est pourquoi nous plaçons le bouton le plus important dans le premier écran, et nous vérifions chaque site sur smartphone avant sa mise en ligne, aussi sur un écran étroit de 320 pixels."
+  },
+  "prijs": {
+   "of": "ou",
+   "twaalf": "Les 12 éléments"
+  },
+  "stappen": {
+   "duur": "Durée",
+   "wij": "Ce que nous faisons",
+   "jij": "Ce que vous faites",
+   "meer": "Les quatre étapes en détail"
+  },
+  "vergelijk": {
+   "meer": "Voir la comparaison"
+  },
+  "bewijs": {
+   "alt": "Dr Sasha Kenis de Clinic3D pendant une interview dans sa clinique"
+  },
+  "team": {
+   "alt": "Photo de {naam}"
+  }
+ }
+}

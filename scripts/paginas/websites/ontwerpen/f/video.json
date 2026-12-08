@@ -1,0 +1,30 @@
+{
+ "1440": [
+  {"wacht": 1500},
+  {"muis": [82, 30], "duur": 200},
+  {"wacht": 900},
+  {"muis": [45, 72], "duur": 200},
+  {"wacht": 700},
+  {"tik": ".wf-kies-b:nth-child(2)"},
+  {"wacht": 1700},
+  {"muis": [88, 55], "duur": 200},
+  {"wacht": 700},
+  {"tik": ".wf-kies-b:nth-child(3)"},
+  {"wacht": 1700},
+  {"tik": ".wf-toestel"},
+  {"wacht": 1200},
+  {"muis": [62, 25], "duur": 200},
+  {"wacht": 2000}
+ ],
+ "390": [
+  {"wacht": 1800},
+  {"sleep": [62, 40, 18, 42], "duur": 300},
+  {"wacht": 1600},
+  {"sleep": [60, 35, 34, 37], "duur": 300},
+  {"wacht": 900},
+  {"sleep": [62, 40, 14, 42], "duur": 300},
+  {"wacht": 1600},
+  {"tik": ".wf-kies-b:nth-child(1)"},
+  {"wacht": 2400}
+ ]
+}

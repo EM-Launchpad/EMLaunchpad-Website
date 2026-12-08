@@ -1,0 +1,47 @@
+{
+ "x": {
+  "wand": {
+   "hint_muis": "Survolez le mur",
+   "hint_sleep": "Faites glisser pour regarder autour"
+  },
+  "werk": {
+   "knop": "Le bouton sur le site",
+   "alt_desk": "{naam} : la page d'accueil sur ordinateur",
+   "alt_gsm": "{naam} : la page d'accueil sur mobile",
+   "meer_titel": "Comment nous concevons un site web autour de votre commerce",
+   "meer": [
+    "Nous ne partons pas d'un modèle, mais de votre commerce. Pendant la démo, nous vous demandons ce que votre client doit pouvoir faire sur votre site : réserver, prendre rendez-vous, consulter le menu ou appeler. Cette action-là reçoit la meilleure place, sur ordinateur et sur mobile.",
+    "Ensuite, nous choisissons des couleurs, des polices et des images qui conviennent à votre commerce. Un sauna peut être chaleureux et sombre, une clinique calme et soignée, une friterie franche et rouge. C'est pourquoi aucun des six sites ci-dessus ne ressemble à un autre.",
+    "Regardez aussi les boutons sur les cartels ci-dessus. Amakhosi vous invite à réserver un moment, Clinic3D à prendre rendez-vous et Frituur Madelyn à consulter le menu. Chaque commerce attend autre chose d'un visiteur, donc chaque site demande autre chose.",
+    "Nous concevons le premier écran sur mobile avec autant de soin que celui sur ordinateur : ce que vous voyez d'abord, où se trouve le bouton et quelle est la taille du texte. C'est pourquoi chaque site ci-dessus est aussi accroché en version mobile.",
+    "Nous avons construit cinq des six sites à la main. Mett-U, nous l'avons construit dans l'éditeur de pages de notre plateforme. Votre site web peut être en néerlandais, en français ou en anglais.",
+    "Toutes les images du mur et ci-dessus sont des captures d'écran des vrais sites, pas des maquettes qui ne sont jamais allées en ligne. Vous voulez voir comment ils fonctionnent ? Ouvrez-les vous-même sur votre mobile."
+   ],
+   "bouw": {
+    "hand": "Construit à la main",
+    "platform": "Construit dans l'éditeur de pages de notre plateforme"
+   }
+  },
+  "prijs": {
+   "of": "ou"
+  },
+  "stappen": {
+   "open": "Ce que nous faisons, ce que vous faites",
+   "wij": "Nous",
+   "jij": "Vous"
+  },
+  "vergelijk": {
+   "open": "Voir la comparaison, point par point"
+  },
+  "bewijs": {
+   "alt": "Le Dr Sasha Kenis de Clinic3D dans sa clinique, pendant l'interview"
+  },
+  "team": {
+   "alt": "Photo de {naam}"
+  },
+  "slot": {
+   "leeg": "Votre commerce",
+   "leeg_sub": "Votre site web trouve sa place ici."
+  }
+ }
+}

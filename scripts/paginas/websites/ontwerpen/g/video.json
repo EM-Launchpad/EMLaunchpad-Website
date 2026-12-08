@@ -1,0 +1,7 @@
+{
+ "1440": [{"wacht": 600}, {"muis": [74, 28], "duur": 200}, {"wacht": 700}, {"muis": [30, 62], "duur": 200}, {"wacht": 900},
+          {"scroll": 820, "duur": 600}, {"wacht": 900}, {"scroll": 820, "duur": 600}, {"wacht": 900},
+          {"scroll": 820, "duur": 600}, {"wacht": 900}, {"scroll": 700, "duur": 600}, {"wacht": 2500}],
+ "390": [{"wacht": 1000}, {"scroll": 760, "duur": 900}, {"wacht": 700}, {"scroll": 760, "duur": 900}, {"wacht": 700},
+         {"scroll": 760, "duur": 900}, {"wacht": 600}, {"scroll": 700, "duur": 900}, {"wacht": 2500}]
+}

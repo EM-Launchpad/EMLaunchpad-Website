@@ -1,0 +1,111 @@
+{
+ "1440": [
+  {
+   "wacht": 1500
+  },
+  {
+   "muis": [
+    66,
+    36
+   ],
+   "duur": 350
+  },
+  {
+   "tik": ".wh-k[data-id=madelyn]"
+  },
+  {
+   "wacht": 1500
+  },
+  {
+   "tik": ".wh-k[data-id=clinic3d]"
+  },
+  {
+   "wacht": 1300
+  },
+  {
+   "muis": [
+    42,
+    40
+   ],
+   "duur": 350
+  },
+  {
+   "tik": ".wh-k[data-id=kleinhof]"
+  },
+  {
+   "wacht": 1500
+  },
+  {
+   "tik": ".wh-k[data-id=bambine]"
+  },
+  {
+   "wacht": 1500
+  },
+  {
+   "tik": ".wh-k[data-id=mett-u]"
+  },
+  {
+   "wacht": 1500
+  },
+  {
+   "tik": ".wh-k[data-id=amakhosi]"
+  },
+  {
+   "wacht": 2000
+  }
+ ],
+ "390": [
+  {
+   "wacht": 2000
+  },
+  {
+   "sleep": [
+    82,
+    38,
+    18,
+    40
+   ],
+   "duur": 450
+  },
+  {
+   "wacht": 1900
+  },
+  {
+   "sleep": [
+    82,
+    38,
+    18,
+    40
+   ],
+   "duur": 450
+  },
+  {
+   "wacht": 1900
+  },
+  {
+   "tik": ".wh-k[data-id=madelyn]"
+  },
+  {
+   "wacht": 2000
+  },
+  {
+   "sleep": [
+    82,
+    38,
+    18,
+    40
+   ],
+   "duur": 450
+  },
+  {
+   "wacht": 1900
+  },
+  {
+   "scroll": 500,
+   "duur": 1200
+  },
+  {
+   "wacht": 600
+  }
+ ]
+}

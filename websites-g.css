@@ -1,0 +1,485 @@
+/* Websites, ontwerp G "Uit elkaar, over het volle scherm". Eigen prefix wg-. Laadt na home.css en home-redesign.css.
+   Het ene bewegende object: de startpagina van Clinic3D in negen lagen (.wg-podium). Alle meetkunde staat hier in CSS;
+   websites-g.js zet alleen de voortgang: --e (uit elkaar), --d (de lagen van Online groeien komen binnen), --lt (labels),
+   --g (samen in twee groepen), --mx/--my (muis). Zonder JS en met minder beweging: uit elkaar, met labels, alles onder elkaar. */
+.wg-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#main{display:block;outline:0;--wg-free:#5b93ec;--wg-grow:#43b581;--wg-gold:#e6c46e;--navh:86px;color:var(--hi);font-family:var(--font)}
+@media (max-width:979px){#main{--navh:74px}}
+#main :focus-visible{outline:2px solid #9dbcf0;outline-offset:3px;border-radius:4px}
+.wg-w{width:100%;max-width:1280px;margin:0 auto;padding:0 40px}
+:where(#main) p{margin:0;line-height:1.55}
+#main :where(a:not([class])){color:var(--wg-grow);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#main :where(a:not([class])):hover{color:var(--hi)}
+
+/* knoppen */
+.wg-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.wg-btn,.wg-btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px/1.2 var(--font);text-decoration:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+.wg-btn{background:#1f9e5f;color:#06130d;box-shadow:0 10px 26px rgba(10,60,35,.35)}
+.wg-btn:hover{background:#25b06b}
+.wg-btn2{border:1px solid var(--line-2);color:var(--hi);background:rgba(8,15,28,.5)}
+.wg-btn2:hover{border-color:rgba(67,181,129,.6)}
+.wg-btn2--s{min-height:40px;padding:0 16px;font-size:14px}
+.wg-pijl{font-family:var(--mono);font-size:13px;color:var(--wg-grow)!important;text-decoration:none!important}
+.wg-pijl::after{content:" \2192"}
+
+/* markeringen: gratis website = open blauw vierkant, Online groeien = vol groen vierkant */
+.wg-m{display:inline-block;flex:none;width:9px;height:9px;margin-right:8px;border:1.5px solid var(--wg-free);vertical-align:0}
+.wg-m--groeien{background:var(--wg-grow);border-color:var(--wg-grow)}
+@media (forced-colors:active){.wg-m{border-color:CanvasText}.wg-m--groeien{background:CanvasText}}
+
+/* koppen */
+.wg-h1{margin:14px 0 0;font-weight:800;font-size:clamp(21px,calc(4.6vw + 3px),48px);line-height:1.06;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.wg-u{background:linear-gradient(90deg,#2f74e0,#1f9e5f) left bottom/100% 2px no-repeat;padding-bottom:.04em}
+.wg-sec h2,.wg-prijs h2,.wg-fase h2{margin:0;font-weight:750;font-size:clamp(21px,calc(3.6vw + 6px),44px);line-height:1.1;letter-spacing:-.025em;color:#fff;max-width:22em;text-wrap:balance}
+.wg-kop p{margin-top:16px;max-width:60ch;color:var(--mid);font-size:17px;line-height:1.6}
+.wg-sec h3,.wg-prijs h3{margin:0;color:#fff}
+
+/* ======================================================================================== de buhne */
+.wg-buhne{position:relative;display:grid;grid-template-columns:minmax(0,1fr);margin-top:calc(var(--navh) * -1);
+  --pw:min(60vw,90svh);--ph:calc(var(--pw) * .625)}
+.wg-hero{grid-area:1/1;position:relative;z-index:3;display:flex;flex-direction:column;justify-content:flex-end;min-height:100vh;min-height:100svh;padding:var(--navh) 0 44px;pointer-events:none}
+.wg-hero a,.wg-hero p,.wg-hero h1,.wg-hero nav{pointer-events:auto}
+.wg-podium{grid-area:1/1;position:relative;z-index:1;margin:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;
+  background:
+    radial-gradient(60% 50% at var(--cx) var(--cy),rgba(232,214,184,.11),rgba(232,214,184,0) 70%),
+    radial-gradient(70% 60% at 88% 8%,rgba(47,116,224,.16),rgba(47,116,224,0) 70%),
+    radial-gradient(60% 55% at 6% 96%,rgba(31,158,95,.14),rgba(31,158,95,0) 70%),
+    linear-gradient(180deg,#070d18 0%,#0a1424 55%,#08111f 100%)}
+.wg-podium::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;z-index:2;
+  background:linear-gradient(180deg,rgba(7,13,24,0),rgba(7,13,24,.82) 72%,rgba(7,13,24,.94));opacity:var(--scrim,1)}
+.wg-service{grid-area:2/1;position:relative;z-index:2}
+
+/* intro (eerste scherm, linksonder) */
+.wg-intro{width:100%;max-width:1280px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);column-gap:48px;align-items:end}
+.wg-kb{padding-bottom:2px}
+.wg-crumb{font-family:var(--mono);font-size:12.5px;color:var(--dim);display:flex;gap:10px}
+.wg-crumb a{color:var(--mid)!important;text-decoration:none!important}
+.wg-crumb a:hover{color:var(--hi)!important}
+.wg-zij{padding-bottom:4px}
+.wg-lede{font-size:16px;line-height:1.6;color:var(--mid);max-width:52ch}
+.wg-zij .wg-cta{margin-top:22px}
+.wg-note{margin-top:12px!important;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.wg-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font:500 11.5px/1 var(--mono);color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+.wg-hint[hidden]{display:none}
+.wg-meta{position:absolute;right:max(20px,calc(50vw - 600px));top:calc(var(--navh) + 18px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:3px;font:500 11.5px/1.3 var(--mono);color:var(--hi);opacity:var(--metao,1);text-shadow:0 0 6px #0a1222,0 0 14px #0a1222}
+.wg-meta span{color:var(--dim)}
+
+/* ---------------------------------------------------------------- het object
+   Pose = P0 (dicht) gemengd naar P1 (uit elkaar, --e) en P2 (in twee groepen, --g). Per breedte andere waarden. */
+.wg-podium{
+  --e:1;--l:0;--g:0;--d:1;--lt:1;--mx:0;--my:0;--ee:max(var(--e), var(--l));
+  --cx0:51vw;--cy0:34svh;--ax0:34deg;--ay0:0deg;--az0:-3deg;--k0:1.2;--per0:1700px;
+  --cx1:46vw;--cy1:calc(46svh + var(--gap) * var(--k1) * 3.4);--ax1:58deg;--az1:-36deg;--k1:.42;--per1:20000px;
+  --cx2:var(--cx1);--cy2:var(--cy1);--k2:var(--k1);
+  --gap:calc(var(--ph) * .2);--gs:calc(var(--ph) * .07);--gg:calc(var(--ph) * .42);--up:calc(var(--ph) * 1.1);--b:.6px;
+  --sp:.07;--lead:30px;--tilt:0deg;
+  --cx:calc(var(--cx0) + (var(--cx1) - var(--cx0)) * var(--e) + (var(--cx2) - var(--cx1)) * var(--g));
+  --cy:calc(var(--cy0) + (var(--cy1) - var(--cy0)) * var(--e) + (var(--cy2) - var(--cy1)) * var(--g));
+  --k:calc(var(--k0) + (var(--k1) - var(--k0)) * var(--e) + (var(--k2) - var(--k1)) * var(--g));
+  --ax:calc(var(--ax0) + (var(--ax1) - var(--ax0)) * var(--e) + var(--my) * var(--tilt));
+  --ay:calc(var(--ay0) * (1 - var(--e)) + var(--mx) * var(--tilt) * 1.4 * (1 - var(--e)));
+  --az:calc(var(--az0) + (var(--az1) - var(--az0)) * var(--e) + var(--mx) * var(--tilt) * var(--e));
+  --per:calc(var(--per0) + (var(--per1) - var(--per0)) * var(--e) * var(--e));
+  /* rechterpunt van de pagina (hoek rechtsonder) na de rotaties, zonder diepte: daar hangen de labels aan */
+  --tx:calc(var(--k) * (var(--pw) / 2 * cos(var(--az)) - var(--ph) / 2 * sin(var(--az))));
+  --ty:calc(var(--k) * (var(--pw) / 2 * sin(var(--az)) + var(--ph) / 2 * cos(var(--az))) * cos(var(--ax)));
+  --sx:calc(var(--k) * sin(var(--ax)))
+}
+.wg-scene{position:absolute;inset:0;perspective:var(--per);perspective-origin:var(--cx) var(--cy);forced-color-adjust:none;pointer-events:none}
+.wg-stack{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);
+  transform-style:preserve-3d;transform:translate(calc(var(--cx) - var(--pw) / 2),calc(var(--cy) - var(--ph) / 2)) rotateX(var(--ax)) rotateY(var(--ay)) rotateZ(var(--az)) scale3d(var(--k),var(--k),var(--k));
+  font-size:calc(var(--pw) * .021)}
+.wg-l{
+  --zz:calc(var(--i) * (var(--b) + var(--gap) * var(--ee)) * (1 - var(--g)) + var(--i) * var(--gs) * var(--g));
+  position:absolute;inset:0;transform:translateZ(var(--zz))
+}
+.wg-p--groeien.wg-l{--zz:calc(var(--i) * (var(--b) + var(--gap) * var(--ee)) * (1 - var(--g)) + (var(--i) * var(--gs) + var(--gg)) * var(--g) + (1 - var(--d)) * var(--up));
+  opacity:calc(var(--d) * 1.4 - .2)}
+/* de rand van elke laag verschijnt als ze loskomen */
+.wg-l::before{content:"";position:absolute;inset:0;border:1px solid rgba(243,246,250,.5);opacity:clamp(0, (var(--ee) - .25) * 1.6, .9)}
+.wg-p--groeien.wg-l::before{border:1px dashed rgba(67,181,129,.75);background:rgba(67,181,129,.035)}
+.wg-l--ontwerp::before{display:none}
+/* uitsneden van de echte schermafbeelding */
+.wg-v,.wg-o,.wg-c{position:absolute}
+.wg-v{inset:0}
+.wg-v--gsm{display:none}
+.wg-c{
+  left:calc(var(--x) * 1%);top:calc(var(--y) * 1%);width:calc(var(--w) * 1%);height:calc(var(--h) * 1%);
+  background-image:url(assets/werk/websites/clinic3d-desk-1440.webp);
+  background-size:calc(10000% / var(--w)) calc(10000% / var(--h));
+  background-position:calc(var(--x) / (100 - var(--w)) * 100%) calc(var(--y) / (100 - var(--h)) * 100%);
+  transform:translate(calc((var(--x) + var(--w) / 2 - 50) * var(--sp) * var(--ee) * (1 - var(--g)) * var(--pw) / 100),
+                      calc((var(--y) + var(--h) / 2 - 50) * var(--sp) * var(--ee) * (1 - var(--g)) * var(--ph) / 100));
+  box-shadow:0 .5em 1.4em rgba(25,14,0,calc(var(--ee) * .45))
+}
+.wg-o{inset:0;background:#f7f1e8 url(assets/websites-g/clinic3d-ontwerp-desk-1440.webp) 0 0/100% 100%}
+/* schaduw van de hele pagina op de vloer */
+.wg-l--beheer{opacity:1}
+.wg-l--beheer::after{content:"";position:absolute;inset:4%;background:rgba(0,0,0,.01);box-shadow:0 2em 5em 1.4em rgba(0,0,0,.6);transform:translateZ(-2px)}
+/* hosting en beheer: de plaat onder alles */
+.wg-plaat{position:absolute;inset:-5%;border:1px solid rgba(243,246,250,.45);background:#0d1a2e;display:flex;align-items:flex-end;gap:6%;padding:3% 5%;
+  font:500 1.25em/1 var(--mono);color:var(--mid);opacity:clamp(0, var(--e) * 2.2 - .3, 1)}
+.wg-plaat span:first-child{color:#fff}
+/* Online groeien: kaarten boven de pagina, zichtbaar als Voorbeeld */
+.wg-kaart{position:absolute;display:flex;flex-direction:column;gap:.5em;padding:1.1em 1.2em;border-radius:.8em;background:#f3f6fa;color:#0b1526;
+  font:600 1.35em/1.15 var(--font);box-shadow:0 .6em 1.6em rgba(0,0,0,.35)}
+.wg-vb{align-self:flex-start;padding:.3em .65em;border:1px solid #1f6b45;border-radius:99px;color:#1f6b45;font:600 .62em/1 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.wg-kt{font-weight:700;font-size:1.15em}
+.wg-ks{font-weight:400;color:#3b4a5e;font-size:.8em;margin-top:-.3em}
+.wg-kaart--agenda{left:6%;top:42%;width:40%}
+.wg-dagen{display:flex;gap:4%}
+.wg-dag{flex:1;display:flex;flex-direction:column;gap:.35em;font:500 .72em/1 var(--mono);color:#3b4a5e;text-transform:uppercase}
+.wg-dag i{display:block;height:.85em;border-radius:99px;border:1px solid #b9c4d2}
+.wg-dag i.wg-kies{background:#1f9e5f;border-color:#1f9e5f}
+.wg-kaart--google{left:31%;top:5%;width:38%}
+.wg-acties{display:flex;flex-wrap:wrap;gap:.3em;margin-top:.1em}
+.wg-acties span{font-size:.7em;font-weight:500;padding:.4em .7em;border:1px solid #b9c4d2;border-radius:99px;color:#1a4fa8}
+.wg-kaart--mails{left:57%;top:48%;width:36%;gap:.55em}
+.wg-mail{display:flex;align-items:center;gap:.6em;font-size:.82em;font-weight:500}
+.wg-mail i{width:1.5em;height:1.05em;border:1.5px solid #0b1526;border-radius:2px;flex:none;background:linear-gradient(32deg,transparent 46%,#0b1526 47% 53%,transparent 54%) 0 0/50% 100% no-repeat,linear-gradient(-32deg,transparent 46%,#0b1526 47% 53%,transparent 54%) 100% 0/50% 100% no-repeat}
+
+/* labels met leidlijn, aan de rechterpunt van elke laag */
+.wg-labels{position:absolute;inset:0;z-index:3;margin:0;padding:0;list-style:none;pointer-events:none}
+.wg-lab{
+  --zz:calc(var(--i) * (var(--b) + var(--gap) * var(--e)));
+  position:absolute;left:0;top:0;transform:translate(calc(var(--cx) + var(--tx)),calc(var(--cy) + var(--ty) - var(--zz) * var(--sx)));
+  margin-top:-10px;padding-left:var(--lead);max-width:300px;
+  display:flex;flex-direction:column;gap:2px;
+  opacity:clamp(0, var(--lt) * 11 - var(--i) * 1.05, 1);opacity:clamp(0, (var(--lt) * 11 - var(--i) * 1.05) * (1 - var(--g) * 3.4), 1)
+}
+.wg-p--groeien.wg-lab{--zz:calc(var(--i) * (var(--b) + var(--gap) * var(--e)) + (1 - var(--d)) * var(--up))}
+.wg-lab::before{content:"";position:absolute;left:0;top:10px;width:calc(var(--lead) - 7px);height:1px;background:rgba(243,246,250,.6)}
+.wg-lab::after{content:"";position:absolute;left:-3px;top:7px;width:7px;height:7px;border-radius:50%;background:#f3f6fa;box-shadow:0 0 0 3px rgba(7,13,24,.6)}
+.wg-ln{font-weight:650;font-size:15px;line-height:20px;color:#fff;white-space:nowrap}
+.wg-lp{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;font-family:var(--mono);font-size:11px;line-height:1.35;color:var(--mid);white-space:nowrap}
+.wg-lp .wg-m{width:8px;height:8px;margin-right:-2px}
+.wg-lvb{color:var(--wg-grow)}
+.wg-lvb::before{content:"\00b7";margin-right:8px;color:var(--dim)}
+
+/* de twee groepen met hun prijs (alleen in de laatste fase) */
+.wg-groepen{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:clamp(0, var(--g) * 2 - .8, 1)}
+.wg-beugel{position:absolute;left:0;top:0;width:1px;background:rgba(243,246,250,.6);transform:translate(calc(var(--cx) + var(--tx) + var(--bo)),calc(var(--cy) + var(--ty) - var(--bt) * var(--sx)))}
+.wg-beugel::before,.wg-beugel::after{content:"";position:absolute;left:-5px;width:6px;height:1px;background:inherit}
+.wg-beugel::before{top:0}.wg-beugel::after{bottom:0}
+.wg-groepen{--bo1:34px;--bo2:22px;--go:52px}
+.wg-beugel--gratis{--bo:var(--bo1);--bt:calc(var(--gs) * 5);height:calc(var(--gs) * 5 * var(--sx));background:var(--wg-free)}
+.wg-beugel--groeien{--bo:var(--bo2);--bt:calc(var(--gs) * 8 + var(--gg));height:calc((var(--gs) * 8 + var(--gg)) * var(--sx));background:var(--wg-grow)}
+.wg-g{position:absolute;left:0;top:0;display:flex;flex-direction:column;gap:4px;
+  transform:translate(calc(var(--cx) + var(--tx) + var(--go)),calc(var(--cy) + var(--ty) - var(--gt) * var(--sx))) translateY(-50%)}
+.wg-g--gratis{--gt:calc(var(--gs) * 2.5)}
+.wg-g--groeien{--gt:calc(var(--gs) * 7 + var(--gg))}
+.wg-gk{display:flex;align-items:center;font:500 12px/1.2 var(--mono);color:var(--hi)}
+.wg-g b{font-weight:800;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.03em;color:#fff}
+.wg-gs{font-size:14px;color:var(--mid);max-width:22ch;line-height:1.35}
+
+/* ---------------------------------------------------------------- de fasen (korte tekst bij het object) */
+.wg-fasen{position:relative;width:100%;max-width:1280px;margin:0 auto;padding:56px 40px 24px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.wg-fb{display:flex;flex-direction:column;gap:12px}
+.wg-fk{display:flex;align-items:center;font:500 12px/1.3 var(--mono);color:var(--hi);letter-spacing:.02em}
+.wg-fase h2{font-size:clamp(21px,calc(1.4vw + 6px),26px)}
+.wg-ft{font-size:16.5px;line-height:1.55;color:var(--mid)}
+.wg-fl{margin-top:2px}
+
+/* ======================================================================================== levend (JS, beweging toegestaan)
+   Het podium blijft staan (sticky) terwijl de pagina gewoon doorscrolt over hero, fasen en prijs. */
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .wg-podium{grid-area:1/1/3/1;position:sticky;top:0;align-self:start;
+    --e:0;--d:0;--lt:0;
+    --cx1:53vw;--k1:.62;--gap:calc(var(--ph) * .195);--cy1:calc(51svh + var(--gap) * var(--k1) * 3.4);
+    --cx2:48vw;--k2:.66;--cy2:calc(53svh + (var(--gs) * 8 + var(--gg)) * var(--k2) * .42);--tilt:5deg}
+  .wg-hero{min-height:100vh;min-height:100svh}
+  .wg-intro{opacity:var(--io,1)}
+  /* elke korte tekst komt van onder, blijft onderaan staan terwijl het object verandert, en verdwijnt dan */
+  .wg-fasen{display:block;max-width:none;padding:0;margin-top:-12svh}
+  .wg-fase{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:16svh}
+  .wg-fase:last-child{min-height:120svh}
+  .wg-fb{position:sticky;bottom:7svh;width:100%;max-width:1280px;margin:0 auto;padding:0 40px;opacity:var(--fo,0)}
+  .wg-fb>*{max-width:350px}
+  .wg-fase h2{font-size:clamp(22px,calc(2.2vw + 6px),34px)}
+  .wg-fb::before{content:"";position:absolute;left:16px;top:-22px;bottom:-24px;width:calc(min(350px, 100% - 40px) + 48px);z-index:-1;border-radius:14px;
+    background:rgba(7,13,24,.74);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+}
+
+/* ======================================================================================== #prijs (blad dat over het podium schuift) */
+.wg-prijs{position:relative;z-index:4;padding:96px 0 84px;border-radius:28px 28px 0 0;border-top:1px solid var(--line-2);
+  background:
+    radial-gradient(55% 40% at 12% 18%,rgba(31,158,95,.13),rgba(31,158,95,0) 70%),
+    radial-gradient(50% 40% at 92% 70%,rgba(47,116,224,.12),rgba(47,116,224,0) 70%),
+    linear-gradient(180deg,#0b1a26 0%,#09141f 100%);
+  box-shadow:0 -40px 90px rgba(0,0,0,.55)}
+.wg-pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;margin-top:44px}
+.wg-pkol{position:relative;padding:32px 32px 30px;border:1px solid var(--line-2);border-radius:18px;background:rgba(8,15,28,.55)}
+.wg-pkol.wg-p--groeien{border-color:rgba(67,181,129,.38);background:linear-gradient(160deg,rgba(18,52,44,.5),rgba(8,15,28,.6) 60%)}
+.wg-pkol h3{display:flex;align-items:center;font:500 13px/1.3 var(--mono);letter-spacing:.02em}
+.wg-bedrag{margin-top:18px!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.wg-bedrag b{font-weight:800;font-size:clamp(48px,6vw,76px);line-height:1;letter-spacing:-.035em;color:#fff}
+.wg-bedrag span{font-size:15px;color:var(--mid)}
+.wg-jaar{margin-top:8px!important;font-size:16px;color:#fff;font-weight:600}
+.wg-pi{margin-top:18px!important;font-size:15.5px;color:var(--mid);max-width:52ch}
+.wg-pl{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.wg-pl li{position:relative;padding-left:22px;font-size:15px;line-height:1.45;color:var(--hi)}
+.wg-pl li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:4px;border-left:1.5px solid var(--wg-grow);border-bottom:1.5px solid var(--wg-grow);transform:rotate(-45deg)}
+.wg-pl--12{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.wg-pl--12 li{padding-left:0;display:flex;align-items:baseline}
+.wg-pl--12 li::before{display:none}
+.wg-pl--12 .wg-m{transform:translateY(1px)}
+.wg-leg{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px!important;font:500 11.5px/1.4 var(--mono);color:var(--dim)}
+.wg-leg span{display:flex;align-items:center}
+.wg-pn{margin-top:18px!important;font-family:var(--mono);font-size:12px;color:var(--dim)}
+.wg-agenda{margin-top:18px!important;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;font-size:14.5px;color:var(--mid)}
+.wg-uit{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;margin-top:28px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wg-uit h3{font:500 12.5px/1.3 var(--mono);color:var(--dim)}
+.wg-uit ul{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:0;list-style:none}
+.wg-uit li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.wg-uit li span{color:var(--mid);font-size:14px}
+.wg-plinks{margin-top:18px!important;font-size:15px;color:var(--mid)}
+
+/* uitklapblokken (lange tekst, gewone <details>) */
+.wg-meer{margin-top:18px;border-top:1px solid var(--line)}
+.wg-meer>summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:12px 0;cursor:pointer;list-style:none;font:500 13px/1.35 var(--mono);color:var(--hi)}
+.wg-meer>summary::-webkit-details-marker{display:none}
+.wg-meer>summary::before{content:"+";display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border:1px solid var(--line-2);border-radius:50%;font:400 15px/1 var(--mono);color:var(--wg-grow)}
+.wg-meer[open]>summary::before{content:"\2212"}
+.wg-meer>summary:hover{color:#fff}
+.wg-meer--lagen{margin-top:36px}
+.wg-zl{margin:4px 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px}
+.wg-zl li{display:flex;flex-direction:column;gap:6px}
+.wg-zn{display:flex;align-items:center;font-weight:650;font-size:15.5px;color:#fff}
+.wg-zz{font-size:14.5px;line-height:1.55;color:var(--mid)}
+
+/* ======================================================================================== secties */
+.wg-sec{position:relative;padding:112px 0}
+.wg-werk{background:linear-gradient(180deg,#09141f 0%,#0c1a2e 40%,#0b1729 100%)}
+.wg-sites{list-style:none;margin:52px auto 0;padding:0 40px;max-width:1440px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 28px}
+.wg-site{display:flex;flex-direction:column;gap:18px}
+.wg-site--0{grid-column:1/8}
+.wg-site--1{grid-column:8/13;margin-top:120px}
+.wg-site--2{grid-column:2/7}
+.wg-site--3{grid-column:7/13;margin-top:-60px}
+.wg-site--4{grid-column:1/7}
+.wg-site--5{grid-column:7/12;margin-top:90px}
+.wg-sf{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px rgba(0,0,0,.45),0 6px 18px rgba(0,0,0,.3);background:#0e1a2f;transform:perspective(1600px) rotateX(var(--rx,0deg));transition:transform .5s cubic-bezier(.2,.7,.15,1)}
+.wg-simg{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.wg-site:hover .wg-sf{transform:perspective(1600px) translateY(-6px)}
+.wg-sb{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;row-gap:4px;align-items:baseline}
+.wg-sb h3{font-weight:700;font-size:22px;letter-spacing:-.01em}
+.wg-sz{grid-column:1/-1;order:-1;font:500 12px/1.3 var(--mono);color:var(--dim)}
+.wg-sw{grid-column:1/-1;font-size:15px;color:var(--mid);max-width:56ch}
+.wg-sl{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14.5px;margin-top:4px!important}
+.wg-more{margin-top:64px!important}
+
+.wg-bewijs{padding-top:0;background:#060b14;overflow:hidden}
+.wg-bbeeld{position:relative;height:min(72vh,720px);min-height:340px}
+.wg-bbeeld::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,11,20,.15) 0%,rgba(6,11,20,.2) 45%,#060b14 100%),linear-gradient(90deg,rgba(6,11,20,.55),rgba(6,11,20,0) 55%)}
+.wg-bimg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.wg-bewijs .wg-w{position:relative;margin-top:-180px}
+.wg-quote{margin:40px 0 0;max-width:30em}
+.wg-quote blockquote{margin:0}
+.wg-quote blockquote p{font-weight:600;font-size:clamp(21px,2.4vw,32px);line-height:1.3;letter-spacing:-.015em;color:#fff;text-wrap:pretty}
+.wg-quote figcaption{margin-top:14px;font:500 12.5px/1.3 var(--mono);color:var(--mid)}
+.wg-cijf{list-style:none;margin:52px 0 0;padding:28px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.wg-cijf li{display:flex;flex-direction:column;gap:8px}
+.wg-cijf b{font-weight:800;font-size:clamp(28px,3.2vw,44px);line-height:1;letter-spacing:-.03em;color:var(--wg-gold)}
+.wg-cijf span{font-size:14px;line-height:1.5;color:var(--mid)}
+.wg-blink{margin-top:40px!important}
+
+.wg-stappen{background:radial-gradient(60% 60% at 85% 20%,rgba(47,116,224,.12),rgba(47,116,224,0) 70%),linear-gradient(180deg,#0b1729,#0d1c31)}
+.wg-stap{list-style:none;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line-2)}
+.wg-stap li{position:relative;padding:26px 24px 8px 0}
+.wg-stap li::before{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:#0d1c31;border:1.5px solid var(--wg-grow)}
+.wg-duur{font:500 12.5px/1.3 var(--mono);color:var(--wg-grow)}
+.wg-stap h3{margin-top:10px;font-weight:700;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.01em}
+.wg-stappen .wg-meer{margin-top:40px}
+.wg-sdg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:6px 0 12px}
+.wg-sdt{font-weight:650;color:#fff;font-size:15.5px}
+.wg-sd dl{margin:10px 0 0}
+.wg-sd dt{font:500 11.5px/1.3 var(--mono);color:var(--dim);margin-top:10px}
+.wg-sd dd{margin:4px 0 0;font-size:14.5px;line-height:1.55;color:var(--mid)}
+
+.wg-verg{background:linear-gradient(180deg,#0d1c31,#0a1526)}
+.wg-vnoot{color:#fff!important;font-weight:600}
+.wg-verg .wg-meer{margin-top:36px}
+.wg-vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:6px 0 12px}
+.wg-vk{padding:22px 22px 18px;border:1px solid var(--line);border-radius:14px}
+.wg-vk--wij{border-color:rgba(67,181,129,.4);background:rgba(18,52,44,.25)}
+.wg-vk h3{font-size:17px;font-weight:700}
+.wg-vk dl{margin:12px 0 0}
+.wg-vk dt{font:500 11.5px/1.3 var(--mono);color:var(--dim);margin-top:12px}
+.wg-vk dd{margin:3px 0 0;font-size:15px;color:var(--hi)}
+
+.wg-team{background:#0a1526}
+.wg-tg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.wg-mensen{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.wg-mensen li{display:flex;gap:20px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(8,15,28,.5)}
+.wg-foto{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
+.wg-mensen h3{font-size:18px}
+.wg-rol{font:500 12px/1.3 var(--mono);color:var(--wg-grow);margin-top:4px!important}
+.wg-mensen p:last-child{font-size:14.5px;color:var(--mid);margin-top:6px}
+.wg-kop .wg-pijl{display:inline-block;margin-top:4px}
+
+.wg-faqs{background:linear-gradient(180deg,#0a1526,#08111f)}
+.wg-fg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.wg-fg h2{font-size:clamp(21px,calc(2.2vw + 6px),36px)}
+.wg-faq{border-top:1px solid var(--line)}
+.wg-fl .wg-faq:last-child{border-bottom:1px solid var(--line)}
+.wg-faq>summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:56px;padding:14px 0;cursor:pointer;list-style:none;font-weight:600;font-size:16.5px;color:#fff}
+.wg-faq>summary::-webkit-details-marker{display:none}
+.wg-faq>summary::after{content:"+";flex:none;font:400 18px/1 var(--mono);color:var(--wg-grow)}
+.wg-faq[open]>summary::after{content:"\2212"}
+.wg-faq-a{padding:0 0 18px}
+.wg-faq-a p{font-size:15.5px;line-height:1.62;color:var(--mid);max-width:64ch}
+
+.wg-links{background:#08111f;padding-top:72px;padding-bottom:72px}
+.wg-lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px}
+.wg-links h2{font-size:clamp(20px,calc(1.6vw + 8px),28px)}
+.wg-stad p{margin-top:12px!important;color:var(--mid);font-size:15px}
+.wg-steden{list-style:none;margin:18px 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.wg-steden a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;color:var(--hi)!important;text-decoration:none!important;font-size:14.5px}
+.wg-steden a:hover{border-color:rgba(67,181,129,.6)}
+.wg-vgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:18px}
+.wg-vgr h3{font:500 12px/1.3 var(--mono);color:var(--dim)}
+.wg-vgr ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:9px}
+.wg-vgr li{font-size:14.5px;line-height:1.45}
+
+.wg-slot{padding:120px 0 140px;overflow:hidden;background:
+  radial-gradient(55% 60% at 78% 55%,rgba(232,214,184,.08),rgba(232,214,184,0) 70%),
+  radial-gradient(60% 70% at 15% 100%,rgba(31,158,95,.2),rgba(31,158,95,0) 70%),
+  linear-gradient(180deg,#08111f,#0a1a1d)}
+.wg-sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.wg-st p{margin-top:16px!important;color:var(--mid);font-size:17px;max-width:46ch}
+.wg-st .wg-cta{margin-top:28px}
+.wg-samen{perspective:1600px}
+.wg-simg2{display:block;width:100%;height:auto;border-radius:6px;transform:rotateX(26deg) rotateZ(-5deg);box-shadow:0 60px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+
+/* ======================================================================================== breedtes */
+@media (min-width:1600px){
+  .wg-podium{--lead:36px}
+  .wg-ln{font-size:16px}
+}
+@media (min-width:1100px) and (max-height:820px){
+  .wg-podium{--cy0:31svh;--k0:1.08}
+  .wg-lede{font-size:15px}
+  .wg-hero{padding-bottom:32px}
+}
+@media (max-width:1099px){
+  .wg-w,.wg-intro,.wg-sites{padding-left:28px;padding-right:28px}
+  .wg-intro{grid-template-columns:minmax(0,1fr);row-gap:20px}
+  .wg-zij .wg-cta{margin-top:18px}
+  .wg-sites{gap:44px 22px}
+  .wg-site--0,.wg-site--2,.wg-site--4{grid-column:1/7}
+  .wg-site--1,.wg-site--3,.wg-site--5{grid-column:7/13;margin-top:70px}
+  .wg-site--2,.wg-site--4{margin-top:-70px}
+  .wg-site--2{margin-top:0}
+  .wg-zl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-stap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-sdg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-fg,.wg-lg,.wg-tg{grid-template-columns:minmax(0,1fr);gap:32px}
+  .wg-buhne{--pw:min(72vw,62svh);--ph:calc(var(--pw) * .625)}
+  .wg-podium{--cy0:36svh;--k1:.56;--cx1:40vw;--gap:calc(var(--ph) * .27)}
+}
+@media (max-width:1099px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .wg-podium{--cx1:40vw;--k1:.6;--gap:calc(var(--ph) * .24);--cx2:36vw;--k2:.62}
+}
+@media (max-width:899px){
+  .wg-pk{grid-template-columns:minmax(0,1fr)}
+  .wg-vg{grid-template-columns:minmax(0,1fr)}
+  .wg-cijf{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wg-sg{grid-template-columns:minmax(0,1fr)}
+}
+
+/* gsm: de gsm-versie van de startpagina */
+@media (max-width:699px){
+  .wg-w,.wg-intro,.wg-sites{padding-left:20px;padding-right:20px}
+  .wg-sec{padding:84px 0}
+  .wg-h1{margin-top:10px}
+  .wg-lede{font-size:15.5px}
+  .wg-zij{display:flex;flex-direction:column}
+  .wg-zij .wg-cta{order:-1;margin-top:0}
+  .wg-zij .wg-note{order:-1;margin:10px 0 18px!important}
+  .wg-cta{gap:10px}
+  .wg-v--desk{display:none}
+  .wg-v--gsm{display:block}
+  .wg-c{background-image:url(assets/werk/websites/clinic3d-gsm-390.webp);background-image:image-set(url(assets/werk/websites/clinic3d-gsm-390.webp) 1x,url(assets/werk/websites/clinic3d-gsm-780.webp) 2x)}
+  .wg-o{background-image:url(assets/websites-g/clinic3d-ontwerp-gsm-390.webp);background-image:image-set(url(assets/websites-g/clinic3d-ontwerp-gsm-390.webp) 1x,url(assets/websites-g/clinic3d-ontwerp-gsm-780.webp) 2x)}
+  .wg-stack{font-size:calc(var(--pw) * .052)}
+  .wg-kaart{padding:.8em .9em;border-radius:.7em}
+  .wg-kaart--google{left:6%;top:4%;width:88%}
+  .wg-kaart--agenda{left:6%;top:52%;width:88%}
+  .wg-kaart--mails{left:6%;top:30%;width:74%}
+  .wg-plaat{inset:-6%;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.5em;font-size:1em}
+  .wg-buhne{--pw:min(50vw,27svh);--ph:calc(var(--pw) * 2.164)}
+  .wg-podium{
+    --cx0:50vw;--cy0:calc(var(--navh) + var(--ph) * .62);--ax0:30deg;--az0:-3deg;--k0:1.38;
+    --cx1:32vw;--k1:.58;--gap:calc(var(--ph) * .19);--cy1:calc(var(--navh) + 30px + var(--ph) * .2 + var(--gap) * var(--k1) * 6.8);
+    --lead:16px}
+  .wg-ln{font-size:13px;line-height:17px;white-space:normal}
+  .wg-lp{font-size:10px;column-gap:6px}
+  .wg-lab{margin-top:-8px;gap:1px}
+  .wg-lvb{display:none}
+  .wg-lab::before{top:8px}
+  .wg-lab::after{top:5px}
+  .wg-meta{top:auto;bottom:14px;right:16px;font-size:10.5px}
+  .wg-gk{font-size:10.5px}
+  .wg-groepen{--bo1:24px;--bo2:14px;--go:36px}
+  .wg-lab{max-width:150px}
+  .wg-gs{font-size:12.5px;max-width:15ch}
+  .wg-fasen{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 20px 20px}
+  .wg-prijs{padding:72px 0 60px;border-radius:22px 22px 0 0}
+  .wg-pkol{padding:24px 20px 22px}
+  .wg-pl--12{grid-template-columns:minmax(0,1fr)}
+  .wg-zl{grid-template-columns:minmax(0,1fr)}
+  .wg-sites{grid-template-columns:minmax(0,1fr);gap:48px}
+  .wg-site--0,.wg-site--1,.wg-site--2,.wg-site--3,.wg-site--4,.wg-site--5{grid-column:1/-1;margin-top:0}
+  .wg-sf{border-radius:10px}
+  .wg-bbeeld{height:58vh;min-height:300px}
+  .wg-bewijs .wg-w{margin-top:-120px}
+  .wg-stap{grid-template-columns:minmax(0,1fr)}
+  .wg-stap li{padding:20px 0 18px 22px;border-left:1px solid var(--line-2)}
+  .wg-stap{border-top:0}
+  .wg-stap li::before{left:-5px;top:26px}
+  .wg-sdg{grid-template-columns:minmax(0,1fr)}
+  .wg-vgr{grid-template-columns:minmax(0,1fr)}
+  .wg-foto{width:64px;height:64px}
+  .wg-mensen li{padding:14px}
+  .wg-slot{padding:84px 0 96px}
+  .wg-simg2{transform:rotateX(22deg) rotateZ(-4deg)}
+}
+/* gsm zonder beweging: eerst het object, dan de intro (in de HTML blijft de hero eerst) */
+@media (max-width:699px) and (not ((scripting:enabled) and (prefers-reduced-motion:no-preference))){
+  .wg-podium{grid-area:1/1;height:calc(var(--navh) + var(--ph) * .2 + var(--gap) * var(--k1) * 6.8 + 150px);min-height:0}
+  .wg-podium::after{display:none}
+  .wg-hero{grid-area:2/1;min-height:0;padding:8px 0 12px}
+  .wg-service{grid-area:3/1}
+  .wg-meta{top:calc(var(--navh) + 4px);bottom:auto}
+}
+@media (max-width:699px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .wg-podium{--cy1:calc(var(--navh) + 4px + var(--ph) * .2 + var(--gap) * var(--k1) * 6.8);--cx2:30vw;--k2:.6;
+    --cy2:calc(var(--navh) + 30px + var(--ph) * .2 + (var(--gs) * 8 + var(--gg)) * var(--k2) * .85);--tilt:4deg;min-height:520px}
+  .wg-hero{padding-top:calc(var(--navh) + var(--ph) * 1.24 + 14px);justify-content:flex-start}
+  .wg-fb>*{max-width:none}
+  .wg-fb{padding:0 22px;bottom:92px}
+  .wg-fb::before{left:8px;width:auto;right:8px;top:-16px;bottom:-18px}
+  .wg-ft{font-size:15.5px}
+  .wg-fase h2{font-size:22px}
+  .wg-hint,.wg-meta{display:none}
+}
+@media (max-width:699px) and (max-height:700px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+  .wg-fb{bottom:82px;gap:8px}
+  .wg-fase h2{font-size:19px}
+  .wg-ft{font-size:14px;line-height:1.5}
+}
+@media (max-width:379px){
+  .wg-w,.wg-intro,.wg-sites{padding-left:16px;padding-right:16px}
+  .wg-cta .wg-btn,.wg-cta .wg-btn2{padding:0 18px}
+  .wg-podium{--lead:14px}
+  .wg-ln{font-size:12px;line-height:15px}
+  .wg-lp{font-size:9.5px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .wg-btn,.wg-btn2,.wg-sf{transition:none}
+}
+@media (forced-colors:active){
+  .wg-podium::after,.wg-fb::before{display:none}
+  .wg-lab::before,.wg-lab::after,.wg-beugel{background:CanvasText}
+}

@@ -1,0 +1,235 @@
+{
+ "x": {
+  "hero": {
+   "label": "Proefdruk",
+   "kies": "Kies een zaak",
+   "hint": "Kies een zaak: haar letters en kleuren nemen het scherm over.",
+   "fb": "hier nog in Archivo",
+   "bron": "Foto van hun eigen site",
+   "cap": "Proefdruk: de kop van {domein} in {font}, in de kleuren van {naam}.",
+   "archivo": "Archivo, het lettertype van deze pagina",
+   "vorige": "Vorige zaak",
+   "volgende": "Volgende zaak"
+  },
+  "werk": {
+   "label": "Zes proefdrukken",
+   "l_letters": "Letters",
+   "l_kleur": "Kleur",
+   "l_schema": "Voor Google",
+   "l_actie": "Actie",
+   "titels": "titels",
+   "tekst": "tekst",
+   "niet": "niet gemeten",
+   "alt_desk": "Startpagina van {domein} op een computer",
+   "alt_gsm": "Startpagina van {domein} op de gsm",
+   "datum": "Letters, kleur en schema-type gemeten op 27 november 2026."
+  },
+  "rust": {
+   "t": "Zes zaken, zes keer andere letters, andere kleuren en een andere knop.",
+   "t2": "Wat ze gemeen hebben, zie je niet: ze zijn snel op de gsm en goed leesbaar voor Google."
+  },
+  "prijs": {
+   "label": "Prijzen excl. btw",
+   "of": "of"
+  },
+  "stappen": {
+   "detail": "Wat wij doen en wat jij doet, per stap",
+   "wij": "Wij doen",
+   "jij": "Jij doet"
+  },
+  "vergelijk": {
+   "open": "Bekijk het vergelijk, vraag per vraag"
+  },
+  "bewijs": {
+   "label": "Resultaat",
+   "alt": "Dr. Sasha Kenis van Clinic3D, beeld uit een interview in zijn kliniek"
+  },
+  "team": {
+   "label": "Gemaakt door"
+  },
+  "meer": {
+   "h2": "Meer lezen over je nieuwe website",
+   "intro": "Voor wie het fijn vindt om alles te weten. Open wat je interesseert.",
+   "blokken": [
+    {
+     "t": "Waarom je website op je zaak moet lijken",
+     "p": "Wie op je site komt, beslist snel of hij aan het juiste adres is. Een privésauna die eruitziet als een kliniek, of een frituur die eruitziet als een advocatenkantoor, voelt niet juist, ook al klopt de tekst. Daarom beginnen we bij je zaak: hoe ze eruitziet, wie je klanten zijn en wat ze op je site moeten doen. Pas dan kiezen we letters, kleuren en foto's."
+    },
+    {
+     "t": "Hoe we letters en kleuren kiezen",
+     "p": "Per site kiezen we een letter voor de titels en een letter voor de lopende tekst. Bij Amakhosi is dat een sierlijke schreefletter, bij Frituur Madelyn een smalle, vette letter zoals op een gevel. De kleuren komen uit je zaak zelf: je logo, je interieur, je producten. Zo herkent een klant je zaak al voor hij één woord gelezen heeft."
+    },
+    {
+     "t": "Eén duidelijke actie per site",
+     "p": "Elke site heeft één knop waar het om draait. Bij Amakhosi is dat reserveren, bij Clinic3D een afspraak boeken, bij Frituur Madelyn het menu bekijken. Bij 't Kleinhof is het geen knop om te boeken, maar het verhaal van de boerderij. Op de gsm staat die actie hoog op de pagina, zodat niemand hoeft te zoeken."
+    },
+    {
+     "t": "Wat Google van je site leest",
+     "p": "Naast wat je ziet, staat er in de code van elke site een korte beschrijving voor zoekmachines: het schema-type. Daaraan leest Google of je een sauna (DaySpa), een kliniek (MedicalClinic) of een frituur (FastFoodRestaurant) bent. We maten het op 27 november 2026 op de live sites. Ook dat stellen we per zaak in."
+    },
+    {
+     "t": "Over de lettertypes op deze pagina",
+     "p": "De letters van de klanten op deze pagina hebben een open licentie (SIL Open Font License 1.1). Ze staan op onze eigen server en laden pas als je die zaak bekijkt; die van de eerste zaak laden meteen. Onze eigen tekst staat in Archivo, de kleine labels in JetBrains Mono."
+    }
+   ]
+  },
+  "slot": {
+   "groot": "Jouw zaak, in jouw letters."
+  },
+  "sites": [
+   {
+    "id": "amakhosi",
+    "fonts": [
+     "Playfair Display",
+     "Manrope"
+    ],
+    "theme": "#1d0000",
+    "schema": "DaySpa",
+    "kleur": "--h-bg:#1d0000;--h-bg2:#0b0000;--h-ink:#ffffff;--h-acc:#f6c13a;--h-kb:#fbd245;--h-kt:#1d0000",
+    "img": "assets/websites-h/diep-amakhosi",
+    "pos": "50% 45%",
+    "kop": "Koninklijk|genieten,|*helemaal privé.*",
+    "fd": "playfair-400",
+    "fi": "playfair-400i",
+    "ft": "manrope-500",
+    "fam": "playfair",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.04,
+    "ital": true,
+    "knop": "Reserveer uw moment",
+    "desk": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/websites-h/gsm-amakhosi-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "clinic3d",
+    "fonts": [
+     "Cormorant Garamond",
+     "Jost"
+    ],
+    "theme": "#FDFAF5",
+    "schema": "MedicalClinic",
+    "kleur": "--h-bg:#1f180f;--h-bg2:#0f0b06;--h-ink:#f2eadf;--h-acc:#b58c55;--h-kb:#946f3c;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-clinic3d",
+    "pos": "50% 30%",
+    "kop": "Natuurlijke *schoonheid*,|wetenschappelijk|onderbouwd",
+    "fd": "cormorant-500",
+    "fi": "",
+    "ft": "jost-400",
+    "fam": "cormorant",
+    "gw": "500",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Boek je afspraak",
+    "desk": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/websites-h/gsm-clinic3d-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "bambine",
+    "fonts": [
+     "Fraunces",
+     "Mulish"
+    ],
+    "theme": "#42342a",
+    "schema": "HealthAndBeautyBusiness",
+    "kleur": "--h-bg:#2a211b;--h-bg2:#120d0a;--h-ink:#fcf5f1;--h-acc:#c8aa67;--h-kb:#c8aa67;--h-kt:#2a211b",
+    "img": "assets/websites-h/diep-bambine",
+    "pos": "40% 40%",
+    "kop": "Een warm bad|voor de|*allerkleinsten*",
+    "fd": "fraunces-400",
+    "fi": "fraunces-400i",
+    "ft": "mulish-500",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.02,
+    "ital": true,
+    "knop": "Reserveer jullie moment",
+    "desk": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/websites-h/gsm-bambine-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "madelyn",
+    "fonts": [
+     "Barlow Condensed",
+     "Barlow"
+    ],
+    "theme": "#b3261e",
+    "schema": "FastFoodRestaurant",
+    "kleur": "--h-bg:#15100b;--h-bg2:#070504;--h-ink:#ffffff;--h-acc:#d8322a;--h-kb:#b3261e;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-madelyn",
+    "pos": "50% 50%",
+    "kop": "Frituur|Madelyn",
+    "fd": "barlowc-700",
+    "fi": "",
+    "ft": "barlow-400",
+    "fam": "barlowc",
+    "gw": "700",
+    "tw": "400",
+    "lh": 0.94,
+    "ital": false,
+    "knop": "Bekijk het menu",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/websites-h/gsm-madelyn-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "kleinhof",
+    "fonts": [
+     "Fraunces",
+     "Nunito Sans"
+    ],
+    "theme": "#f6f2e9",
+    "schema": "LocalBusiness",
+    "kleur": "--h-bg:#1c1a14;--h-bg2:#0c0b08;--h-ink:#f6f2e9;--h-acc:#8fa48f;--h-kb:#465647;--h-kt:#f6f2e9",
+    "img": "assets/websites-h/diep-kleinhof",
+    "pos": "50% 30%",
+    "kop": "Biologisch|kleinschalig",
+    "fd": "fraunces-400",
+    "fi": "",
+    "ft": "nunito-400",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Lees het verhaal",
+    "desk": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/websites-h/gsm-kleinhof-390.webp",
+    "extra": "en een handschrift",
+    "noot": "Hier is de actie lezen, niet boeken: de site vertelt het verhaal van de boerderij."
+   },
+   {
+    "id": "mett-u",
+    "fonts": [],
+    "theme": "",
+    "schema": "",
+    "kleur": "--h-bg:#0f160e;--h-bg2:#060a06;--h-ink:#ffffff;--h-acc:#26d03c;--h-kb:#6a8f63;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-mett-u",
+    "pos": "50% 40%",
+    "kop": "VZW|*METT-U*",
+    "fd": "",
+    "fi": "",
+    "ft": "",
+    "fam": "",
+    "gw": "800",
+    "tw": "500",
+    "lh": 0.96,
+    "ital": false,
+    "knop": "Lid worden of doneren",
+    "desk": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/websites-h/gsm-mett-u-390.webp",
+    "extra": "",
+    "noot": "Geen gemeten letterpaar: deze naam staat in Archivo, het lettertype van deze pagina."
+   }
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "x": {
+  "podium": {
+   "kop": "Clinic3D, Hasselt",
+   "wat": "Startpagina, 6 november 2026",
+   "label": "De startpagina van Clinic3D in negen lagen: zes voor de gratis website, drie voor Online groeien",
+   "hint": "Scroll en ze valt uit elkaar",
+   "bron": "Bekijk clinic3d.be"
+  },
+  "fasen": [
+   {
+    "k": "De echte startpagina",
+    "t": "Dit is de startpagina die we voor Clinic3D in Hasselt bouwden. We halen ze uit elkaar, zodat je ziet waaruit een website bestaat."
+   },
+   {
+    "k": "Gratis website",
+    "t": "Zes lagen zijn je website, van de hosting tot de knop. Wij ontwerpen en bouwen ze rond jouw zaak, zonder opstartkost. Daarna betaal je €100 per jaar, excl. btw."
+   },
+   {
+    "k": "Online groeien",
+    "t": "Drie lagen maken van een bezoeker een klant: de agenda, je Google-profiel en de e-mails na een afspraak. Ze zitten in Online groeien, en daar zit je website ook in."
+   },
+   {
+    "k": "Twee prijzen",
+    "t": "Schuif de lagen weer samen en je houdt twee keuzes over. Je website alleen, of je website met alles om er klanten mee te halen."
+   }
+  ],
+  "service": {
+   "h2": "Wat je krijgt, laag per laag."
+  },
+  "groep": {
+   "erin": "je website zit erin"
+  },
+  "lagen": [
+   {
+    "id": "beheer",
+    "naam": "Hosting en beheer",
+    "pakket": "gratis",
+    "zin": "Wij zetten je site online op je eigen domeinnaam en passen hem aan als er iets verandert in je zaak."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Ontwerp",
+    "pakket": "gratis",
+    "zin": "De kleuren, vlakken en lettertypes van de kliniek zelf. Geen sjabloon met een ander logo."
+   },
+   {
+    "id": "beelden",
+    "naam": "Beelden",
+    "pakket": "gratis",
+    "zin": "Foto's van de arts en van de praktijk, zodat je ziet bij wie je binnenstapt."
+   },
+   {
+    "id": "tekst",
+    "naam": "Tekst",
+    "pakket": "gratis",
+    "zin": "Geschreven voor patiënten en opgebouwd zodat Google hem goed kan lezen."
+   },
+   {
+    "id": "merk",
+    "naam": "Logo en menu",
+    "pakket": "gratis",
+    "zin": "Het logo, het menu en het telefoonnummer, bovenaan elke pagina."
+   },
+   {
+    "id": "knop",
+    "naam": "Knop",
+    "pakket": "gratis",
+    "zin": "Eén duidelijke actie. Op de gsm staat ze meteen onder de tekst, waar je duim al is."
+   },
+   {
+    "id": "agenda",
+    "naam": "Agenda",
+    "pakket": "groeien",
+    "zin": "De agenda van ons platform, achter de knop. Patiënten kiezen zelf een moment, zonder te bellen."
+   },
+   {
+    "id": "google",
+    "naam": "Google-profiel",
+    "pakket": "groeien",
+    "zin": "We vullen je Google-profiel volledig in en houden het up-to-date, zodat wie zoekt je vindt."
+   },
+   {
+    "id": "mails",
+    "naam": "E-mails",
+    "pakket": "groeien",
+    "zin": "Een bevestiging, een herinnering en na de afspraak een reviewverzoek, vanzelf en per e-mail."
+   }
+  ],
+  "kaart": {
+   "agenda_titel": "Kies een moment",
+   "dagen": [
+    "ma",
+    "di",
+    "wo",
+    "do",
+    "vr"
+   ],
+   "google_acties": [
+    "Website",
+    "Route",
+    "Bellen",
+    "Afspraak"
+   ],
+   "mails": [
+    "Bevestiging",
+    "Herinnering",
+    "Reviewverzoek"
+   ],
+   "beheer": [
+    "clinic3d.be",
+    "hosting",
+    "aanpassingen"
+   ]
+  },
+  "prijs": {
+   "ook": "ook in de gratis website",
+   "erbij": "alleen in Online groeien",
+   "alle12": "Alle 12 onderdelen van Online groeien",
+   "agenda_vraag": "Benieuwd hoe zo'n agenda werkt? Met dezelfde agenda plan je bij ons een demo.",
+   "agenda_knop": "Open onze agenda"
+  },
+  "meer": {
+   "lagen": "Elke laag uitgelegd",
+   "stappen": "Wat wij doen en wat jij doet, per stap",
+   "vergelijk": "Bekijk de drie naast elkaar"
+  },
+  "werk": {
+   "alt": "Startpagina van"
+  },
+  "bewijs": {
+   "alt": "Dr. Sasha Kenis van Clinic3D in zijn praktijk"
+  },
+  "stappen": {
+   "wij": "Wij",
+   "jij": "Jij"
+  },
+  "slot": {
+   "alt": "De startpagina van Clinic3D, weer in elkaar"
+  }
+ }
+}

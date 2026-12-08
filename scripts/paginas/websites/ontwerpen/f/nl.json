@@ -1,0 +1,53 @@
+{
+ "x": {
+  "gsm": {
+   "titel": "Drie echte sites op een gsm, met de gemeten boekknop",
+   "op": "Op de gsm",
+   "kies": "Kies een zaak",
+   "knop": "Boekknop",
+   "knop2": "Plus een boekknop in de balk bovenaan",
+   "van": "van het eerste scherm",
+   "zone": "Duimzone, een benadering",
+   "maat": "390 × 844 pixels, gemeten op 6/11/2026",
+   "hint": "Tik op de gsm of veeg om van zaak te wisselen.",
+   "alt": "Eerste scherm van de website van {naam} op een gsm",
+   "lees": "{naam}: de boekknop begint op {px} van de bovenkant, {pct} van het eerste scherm.",
+   "waar": {
+    "amakhosi": "De knop staat onder de uitleg over de sauna, met een tweede knop voor de arrangementen eronder.",
+    "clinic3d": "De knop staat meteen onder de korte uitleg, met een knop voor de behandelingen eronder.",
+    "bambine": "De knop staat onder de uitleg, op de foto, met een knop voor de cadeaubonnen eronder."
+   }
+  },
+  "meet": {
+   "h2": "Op duimhoogte: waar staat de boekknop?",
+   "kort": "Je klant boekt op de gsm, vaak met één hand. Daarom meten we op elke site hoe hoog de boekknop in het eerste scherm staat.",
+   "onder": "van de bovenkant van het eerste scherm",
+   "meer": "Hoe we meten en waarom de duim telt",
+   "tekst": "Op de gsm boekt je klant met zijn duim. Daarom kijken we op elke site die we bouwen waar de knop staat waarmee je klant een afspraak maakt. We openen de site zoals een gsm hem toont, 390 bij 844 pixels, en meten elk vak in het eerste scherm: logo, titel, tekst, foto en knop.",
+   "noot": "Gemeten op 6/11/2026 op de live sites, in een gsm-venster van 390 bij 844 pixels. De schermafbeeldingen zijn van dezelfde dag.",
+   "tweede": "Clinic3D heeft ook een boekknop in de balk bovenaan, voor wie de gsm met twee handen vasthoudt.",
+   "zone": "De duimzone op de gsm toont ongeveer waar een duim makkelijk komt. Dat is een benadering, geen meting: elke hand en elke gsm is anders. De plaats van de knop is wel gemeten.",
+   "duim_h3": "Waarom we op de duim letten",
+   "duim": "Wie op de gsm een afspraak maakt, doet dat vaak met één hand, tussen twee dingen door. Dan moet de knop groot genoeg zijn om te raken zonder te mikken, en staan waar je duim komt. Daarom zetten we de belangrijkste knop in het eerste scherm, en bekijken we elke site op de gsm voor hij online gaat, ook op een smal scherm van 320 pixels."
+  },
+  "prijs": {
+   "of": "of",
+   "twaalf": "De 12 onderdelen"
+  },
+  "stappen": {
+   "duur": "Duur",
+   "wij": "Wat wij doen",
+   "jij": "Wat jij doet",
+   "meer": "De vier stappen in detail"
+  },
+  "vergelijk": {
+   "meer": "Bekijk de vergelijking"
+  },
+  "bewijs": {
+   "alt": "Dr. Sasha Kenis van Clinic3D tijdens een interview in zijn kliniek"
+  },
+  "team": {
+   "alt": "Foto van {naam}"
+  }
+ }
+}

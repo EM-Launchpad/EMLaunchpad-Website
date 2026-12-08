@@ -1,6 +1,6 @@
 # Bouwt de ontwerpen van de nieuwe Websites-pagina uit één bron per taal.
 #
-#   python3 scripts/paginas/websites/ontwerpen/bouw.py a b c d            voorvertoningen, NL + EN + FR
+#   python3 scripts/paginas/websites/ontwerpen/bouw.py a b c d e f g h    voorvertoningen, NL + EN + FR
 #   python3 scripts/paginas/websites/ontwerpen/bouw.py a --talen nl       alleen NL
 #   python3 scripts/paginas/websites/ontwerpen/bouw.py a --definitief --uit /tmp/def
 #
@@ -59,7 +59,7 @@ def pad(x, lang, definitief, uit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('ontwerpen', nargs='+', choices=['a', 'b', 'c', 'd'])
+    ap.add_argument('ontwerpen', nargs='+', choices=list('abcdefgh'))
     ap.add_argument('--talen', nargs='+', default=list(TALEN), choices=TALEN)
     ap.add_argument('--definitief', action='store_true')
     ap.add_argument('--uit', default=None)

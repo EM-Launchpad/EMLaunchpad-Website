@@ -1,0 +1,235 @@
+{
+ "x": {
+  "hero": {
+   "label": "Épreuve",
+   "kies": "Choisissez une entreprise",
+   "hint": "Choisissez une entreprise : ses lettres et ses couleurs prennent tout l'écran.",
+   "fb": "encore en Archivo ici",
+   "bron": "Photo de leur propre site",
+   "cap": "Épreuve : le titre de {domein} en {font}, dans les couleurs de {naam}.",
+   "archivo": "Archivo, la police de cette page",
+   "vorige": "Entreprise précédente",
+   "volgende": "Entreprise suivante"
+  },
+  "werk": {
+   "label": "Six épreuves",
+   "l_letters": "Polices",
+   "l_kleur": "Couleur",
+   "l_schema": "Pour Google",
+   "l_actie": "Action",
+   "titels": "titres",
+   "tekst": "texte",
+   "niet": "non mesuré",
+   "alt_desk": "Page d'accueil de {domein} sur un ordinateur",
+   "alt_gsm": "Page d'accueil de {domein} sur un smartphone",
+   "datum": "Polices, couleur et type de schéma mesurés le 27 novembre 2026."
+  },
+  "rust": {
+   "t": "Six entreprises, six fois d'autres lettres, d'autres couleurs et un autre bouton.",
+   "t2": "Ce qu'ils ont en commun ne se voit pas : ils sont rapides sur smartphone et faciles à lire pour Google."
+  },
+  "prijs": {
+   "label": "Prix HTVA",
+   "of": "ou"
+  },
+  "stappen": {
+   "detail": "Ce que nous faisons et ce que vous faites, étape par étape",
+   "wij": "Nous faisons",
+   "jij": "Vous faites"
+  },
+  "vergelijk": {
+   "open": "Voir la comparaison, question par question"
+  },
+  "bewijs": {
+   "label": "Résultat",
+   "alt": "Le Dr Sasha Kenis de Clinic3D, image d'une interview dans sa clinique"
+  },
+  "team": {
+   "label": "Réalisé par"
+  },
+  "meer": {
+   "h2": "En savoir plus sur votre nouveau site",
+   "intro": "Pour ceux qui aiment tout savoir. Ouvrez ce qui vous intéresse.",
+   "blokken": [
+    {
+     "t": "Pourquoi votre site doit ressembler à votre commerce",
+     "p": "Quiconque arrive sur votre site décide vite s'il est à la bonne adresse. Un sauna privé qui ressemble à une clinique, ou une friterie qui ressemble à un cabinet d'avocats, ne sonne pas juste, même si le texte est correct. C'est pourquoi nous partons de votre commerce : à quoi il ressemble, qui sont vos clients et ce qu'ils doivent faire sur votre site. Ensuite seulement, nous choisissons les lettres, les couleurs et les photos."
+    },
+    {
+     "t": "Comment nous choisissons lettres et couleurs",
+     "p": "Pour chaque site, nous choisissons une police pour les titres et une police pour le texte courant. Chez Amakhosi, c'est une élégante police à empattements, chez Frituur Madelyn une lettre étroite et grasse, comme sur une façade. Les couleurs viennent de votre commerce : votre logo, votre intérieur, vos produits. Ainsi, un client reconnaît votre commerce avant d'avoir lu un seul mot."
+    },
+    {
+     "t": "Une action claire par site",
+     "p": "Chaque site a un bouton qui compte. Chez Amakhosi, c'est réserver, chez Clinic3D prendre rendez-vous, chez Frituur Madelyn consulter le menu. Chez 't Kleinhof, ce n'est pas un bouton de réservation, mais l'histoire de la ferme. Sur smartphone, cette action se trouve en haut de la page, pour que personne ne doive chercher."
+    },
+    {
+     "t": "Ce que Google lit de votre site",
+     "p": "En plus de ce que vous voyez, le code de chaque site contient une courte description pour les moteurs de recherche : le type de schéma. C'est ainsi que Google comprend si vous êtes un sauna (DaySpa), une clinique (MedicalClinic) ou une friterie (FastFoodRestaurant). Nous l'avons mesuré le 27 novembre 2026 sur les sites en ligne. Cela aussi, nous le réglons pour chaque commerce."
+    },
+    {
+     "t": "À propos des polices de cette page",
+     "p": "Les polices des clients sur cette page ont une licence ouverte (SIL Open Font License 1.1). Elles sont sur notre propre serveur et ne se chargent que lorsque vous regardez ce commerce ; celles du premier commerce se chargent tout de suite. Notre propre texte est en Archivo, les petites étiquettes en JetBrains Mono."
+    }
+   ]
+  },
+  "slot": {
+   "groot": "Votre commerce, dans vos propres lettres."
+  },
+  "sites": [
+   {
+    "id": "amakhosi",
+    "fonts": [
+     "Playfair Display",
+     "Manrope"
+    ],
+    "theme": "#1d0000",
+    "schema": "DaySpa",
+    "kleur": "--h-bg:#1d0000;--h-bg2:#0b0000;--h-ink:#ffffff;--h-acc:#f6c13a;--h-kb:#fbd245;--h-kt:#1d0000",
+    "img": "assets/websites-h/diep-amakhosi",
+    "pos": "50% 45%",
+    "kop": "Koninklijk|genieten,|*helemaal privé.*",
+    "fd": "playfair-400",
+    "fi": "playfair-400i",
+    "ft": "manrope-500",
+    "fam": "playfair",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.04,
+    "ital": true,
+    "knop": "Reserveer uw moment",
+    "desk": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/websites-h/gsm-amakhosi-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "clinic3d",
+    "fonts": [
+     "Cormorant Garamond",
+     "Jost"
+    ],
+    "theme": "#FDFAF5",
+    "schema": "MedicalClinic",
+    "kleur": "--h-bg:#1f180f;--h-bg2:#0f0b06;--h-ink:#f2eadf;--h-acc:#b58c55;--h-kb:#946f3c;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-clinic3d",
+    "pos": "50% 30%",
+    "kop": "Natuurlijke *schoonheid*,|wetenschappelijk|onderbouwd",
+    "fd": "cormorant-500",
+    "fi": "",
+    "ft": "jost-400",
+    "fam": "cormorant",
+    "gw": "500",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Boek je afspraak",
+    "desk": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/websites-h/gsm-clinic3d-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "bambine",
+    "fonts": [
+     "Fraunces",
+     "Mulish"
+    ],
+    "theme": "#42342a",
+    "schema": "HealthAndBeautyBusiness",
+    "kleur": "--h-bg:#2a211b;--h-bg2:#120d0a;--h-ink:#fcf5f1;--h-acc:#c8aa67;--h-kb:#c8aa67;--h-kt:#2a211b",
+    "img": "assets/websites-h/diep-bambine",
+    "pos": "40% 40%",
+    "kop": "Een warm bad|voor de|*allerkleinsten*",
+    "fd": "fraunces-400",
+    "fi": "fraunces-400i",
+    "ft": "mulish-500",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "500",
+    "lh": 1.02,
+    "ital": true,
+    "knop": "Reserveer jullie moment",
+    "desk": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/websites-h/gsm-bambine-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "madelyn",
+    "fonts": [
+     "Barlow Condensed",
+     "Barlow"
+    ],
+    "theme": "#b3261e",
+    "schema": "FastFoodRestaurant",
+    "kleur": "--h-bg:#15100b;--h-bg2:#070504;--h-ink:#ffffff;--h-acc:#d8322a;--h-kb:#b3261e;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-madelyn",
+    "pos": "50% 50%",
+    "kop": "Frituur|Madelyn",
+    "fd": "barlowc-700",
+    "fi": "",
+    "ft": "barlow-400",
+    "fam": "barlowc",
+    "gw": "700",
+    "tw": "400",
+    "lh": 0.94,
+    "ital": false,
+    "knop": "Bekijk het menu",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/websites-h/gsm-madelyn-390.webp",
+    "extra": "",
+    "noot": ""
+   },
+   {
+    "id": "kleinhof",
+    "fonts": [
+     "Fraunces",
+     "Nunito Sans"
+    ],
+    "theme": "#f6f2e9",
+    "schema": "LocalBusiness",
+    "kleur": "--h-bg:#1c1a14;--h-bg2:#0c0b08;--h-ink:#f6f2e9;--h-acc:#8fa48f;--h-kb:#465647;--h-kt:#f6f2e9",
+    "img": "assets/websites-h/diep-kleinhof",
+    "pos": "50% 30%",
+    "kop": "Biologisch|kleinschalig",
+    "fd": "fraunces-400",
+    "fi": "",
+    "ft": "nunito-400",
+    "fam": "fraunces",
+    "gw": "400",
+    "tw": "400",
+    "lh": 1.02,
+    "ital": false,
+    "knop": "Lees het verhaal",
+    "desk": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/websites-h/gsm-kleinhof-390.webp",
+    "extra": "et une écriture manuscrite",
+    "noot": "Ici, l'action est de lire, pas de réserver : le site raconte l'histoire de la ferme."
+   },
+   {
+    "id": "mett-u",
+    "fonts": [],
+    "theme": "",
+    "schema": "",
+    "kleur": "--h-bg:#0f160e;--h-bg2:#060a06;--h-ink:#ffffff;--h-acc:#26d03c;--h-kb:#6a8f63;--h-kt:#ffffff",
+    "img": "assets/websites-h/diep-mett-u",
+    "pos": "50% 40%",
+    "kop": "VZW|*METT-U*",
+    "fd": "",
+    "fi": "",
+    "ft": "",
+    "fam": "",
+    "gw": "800",
+    "tw": "500",
+    "lh": 0.96,
+    "ital": false,
+    "knop": "Lid worden of doneren",
+    "desk": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/websites-h/gsm-mett-u-390.webp",
+    "extra": "",
+    "noot": "Pas de paire de polices mesurée : ce nom est composé en Archivo, la police de cette page."
+   }
+  ]
+ }
+}

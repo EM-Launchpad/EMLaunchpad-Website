@@ -34,7 +34,7 @@ const opt = (k) => args.includes(k);
 const talenIdx = args.indexOf('--talen');
 const TALEN = talenIdx >= 0 ? args.slice(talenIdx + 1).filter((a) => !a.startsWith('--')) : ['nl', 'en', 'fr'];
 const ONTWERPEN = args.filter((a, i) => !a.startsWith('--') && (talenIdx < 0 || i < talenIdx));
-const LIJST = ONTWERPEN.length ? ONTWERPEN : ['a', 'b', 'c', 'd'];
+const LIJST = ONTWERPEN.length ? ONTWERPEN : ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 const FOTO = !opt('--geen-foto');
 const BREEDTES = [1920, 1440, 768, 390, 320];
 const HOOGTE = { 1920: 1080, 1440: 900, 768: 1024, 390: 844, 320: 640 };
@@ -120,7 +120,7 @@ async function bekijk(x, lang) {
       const d = document.documentElement;
       const h1 = document.querySelector('h1'); const hb = h1 && h1.getBoundingClientRect();
       const onzichtbaar = [...document.querySelectorAll('main p, main h1, main h2, main h3, main li, main summary, main a')].filter((e) => {
-        if (e.closest('[aria-hidden="true"], details:not([open]) > div')) return false;
+        if (e.closest('[aria-hidden="true"]') || e.closest('details:not([open])') && !e.closest('summary')) return false;
         const cs = getComputedStyle(e); return (+cs.opacity < 0.05 || cs.visibility === 'hidden') && e.textContent.trim();
       }).slice(0, 5).map((e) => e.tagName.toLowerCase() + ': ' + e.textContent.trim().slice(0, 40));
       return { over: d.scrollWidth - d.clientWidth, h1: !!(hb && hb.height > 0 && getComputedStyle(h1).opacity > 0.5), faq: document.querySelectorAll('details[data-faq]').length, onzichtbaar };

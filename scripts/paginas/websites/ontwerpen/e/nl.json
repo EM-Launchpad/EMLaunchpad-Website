@@ -1,0 +1,47 @@
+{
+ "x": {
+  "wand": {
+   "hint_muis": "Beweeg over de wand",
+   "hint_sleep": "Sleep om rond te kijken"
+  },
+  "werk": {
+   "knop": "De knop op de site",
+   "alt_desk": "{naam}: de startpagina op de computer",
+   "alt_gsm": "{naam}: de startpagina op de gsm",
+   "meer_titel": "Hoe we een website rond jouw zaak ontwerpen",
+   "meer": [
+    "We beginnen niet bij een sjabloon, maar bij je zaak. In de demo vragen we wat je klant op je site moet kunnen: reserveren, een afspraak boeken, het menu bekijken of bellen. Die ene actie krijgt de beste plek, op de computer en op de gsm.",
+    "Daarna kiezen we kleuren, lettertypes en beelden die bij je zaak passen. Een sauna mag warm en donker zijn, een kliniek rustig en verzorgd, een frituur stevig en rood. Daarom lijkt geen van de zes sites hierboven op een andere.",
+    "Kijk ook naar de knoppen op de bordjes hierboven. Amakhosi vraagt om een moment te reserveren, Clinic3D om een afspraak te boeken en Frituur Madelyn om het menu te bekijken. Elke zaak verwacht iets anders van een bezoeker, dus elke site vraagt iets anders.",
+    "Het eerste scherm op de gsm ontwerpen we even zorgvuldig als dat op de computer: wat je eerst ziet, waar de knop staat en hoe groot de tekst is. Daarom hangt bij elke site hierboven ook de gsm.",
+    "Vijf van de zes bouwden we met de hand. Mett-U bouwden we in de paginabouwer van ons platform. Je website kan in het Nederlands, Frans of Engels.",
+    "Alle beelden op de wand en hierboven zijn schermafbeeldingen van de echte sites, geen ontwerpen die nooit online gingen. Wil je zien hoe ze werken, open ze dan zelf op je gsm."
+   ],
+   "bouw": {
+    "hand": "Met de hand gebouwd",
+    "platform": "Gebouwd in de paginabouwer van ons platform"
+   }
+  },
+  "prijs": {
+   "of": "of"
+  },
+  "stappen": {
+   "open": "Wat wij doen, wat jij doet",
+   "wij": "Wij",
+   "jij": "Jij"
+  },
+  "vergelijk": {
+   "open": "Bekijk de vergelijking, punt per punt"
+  },
+  "bewijs": {
+   "alt": "Dr. Sasha Kenis van Clinic3D in zijn kliniek, tijdens het interview"
+  },
+  "team": {
+   "alt": "Foto van {naam}"
+  },
+  "slot": {
+   "leeg": "Jouw zaak",
+   "leeg_sub": "Hier past jouw website."
+  }
+ }
+}

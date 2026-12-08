@@ -161,6 +161,7 @@ class Ontleed(HTMLParser):
         self.title, self.tekst, self.h1 = '', [], []
         self._stack, self._in, self._buf = [], [], {}
         self._skip = 0
+        self._details = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -189,7 +190,9 @@ class Ontleed(HTMLParser):
         self._stack.append(('t', tag))
         if re.match(r'h[1-6]$', tag):
             self._in.append(('h', tag, []))
-        if tag == 'summary' and self._in_details():
+        if tag == 'details':
+            self._details.append('data-faq' in a)
+        if tag == 'summary' and self._details and self._details[-1]:
             self._in.append(('faq', tag, []))
         if 'data-lede' in a:
             self._in.append(('lede', tag, []))
@@ -208,6 +211,8 @@ class Ontleed(HTMLParser):
         if not self._stack:
             return
         kind, t = self._stack.pop()
+        if kind == 't' and t == 'details' and self._details:
+            self._details.pop()
         if kind == 'skip':
             self._skip -= 1
             return
@@ -390,7 +395,7 @@ def check_html(x, lang, path, definitief, faq_json):
             continue
         if re.search(r'\.html(#|$)', h):
             fout('%s: interne link met .html: %s' % (naam, h))
-        if re.search(r'websites-[a-d]', h, re.I):
+        if re.search(r'websites-[a-h]', h, re.I):
             fout('%s: link naar een voorvertoning: %s' % (naam, h))
     # zichtbare tekst: verboden woorden en woorden tellen
     zicht = html.unescape(' '.join(P.tekst))
@@ -442,7 +447,7 @@ def check_ontwerp(x, definitief, uit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('ontwerpen', nargs='*', default=['a', 'b', 'c', 'd'])
+    ap.add_argument('ontwerpen', nargs='*', default=list('abcdefgh'))
     ap.add_argument('--definitief', metavar='MAP', default=None)
     a = ap.parse_args()
     check_json(os.path.join(O, 'tekst'), 'tekst')
