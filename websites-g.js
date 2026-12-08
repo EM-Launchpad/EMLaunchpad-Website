@@ -1,7 +1,9 @@
-/* Websites, ontwerp G "Uit elkaar" (ronde 3).
-   1. Het object: de website van "Jouw zaak" staat eerst dicht; na het laden zet dit script is-uit (ze valt één keer uit elkaar),
-      dan is-live (traag open en dicht ademen), en het toont de pauzeknop. Stil (is-stil) bij pauze, buiten beeld en in een
-      verborgen tabblad. Alle beweging zelf is CSS (websites-g.css).
+/* Websites, ontwerp G "Uit elkaar" (definitieve uitwerking, 8/12/2026).
+   1. Het object: de website van "Jouw zaak" staat er meteen; de drie lagen van Online groeien vallen erop (is-op), valt na het laden uit elkaar in drie groepen (is-uit)
+      en loopt dan een rustige lus: open, Online groeien uitgelicht, de gratis website uitgelicht, de domeinnaam uitgelicht,
+      open, weer samen (is-dicht), en opnieuw uit elkaar. Elke uitgelichte groep blijft lang genoeg staan om het label te lezen.
+      Stil (is-stil, en de lus wacht) bij pauze, buiten beeld, in een verborgen tabblad en als je een label aanwijst.
+      Alle beweging zelf is CSS (websites-g.css).
    2. Echt werk: de carousel schuift traag en eindeloos naar links (een kopie van de kaarten maakt de lus, aria-hidden en inert).
       Stil bij muis, focus, pauze en buiten beeld; slepen met de muis, vegen met de vinger; een sleep is geen klik.
    Minder beweging of geen JS: het object staat stil uit elkaar en de carousel is een rij om zelf te scrollen. */
@@ -28,17 +30,52 @@
   (function () {
     var pod = document.querySelector('[data-wg]');
     if (!pod) return;
-    var af = false, zicht = true, tab = !document.hidden;
-    function zet() { pod.classList.toggle('is-stil', af || !zicht || !tab); }
+    // de lus: [stand, duur in ms]; '' = open, 'dicht' = weer samen (2,4 s dicht gaan + 2 s stil), de rest = die groep uitgelicht
+    var LUS = [['', 1300], ['groeien', 3900], ['gratis', 3900], ['apart', 2700], ['', 1300], ['dicht', 4400], ['', 3700]];
+    var af = false, zicht = true, tab = !document.hidden, wijs = false, klaar = false, n = 0, t = 0;
+    function stil() { return af || !zicht || !tab || wijs; }
+    function toon(s) {
+      pod.classList.toggle('is-dicht', s === 'dicht');
+      if (s && s !== 'dicht') pod.setAttribute('data-hl', s); else pod.removeAttribute('data-hl');
+    }
+    function stap() {
+      t = 0;
+      if (stil()) return;
+      var s = LUS[n];
+      n = (n + 1) % LUS.length;
+      toon(s[0]);
+      t = setTimeout(stap, s[1]);
+    }
+    function zet() {
+      pod.classList.toggle('is-stil', stil());
+      if (!klaar) return;
+      if (stil()) { clearTimeout(t); t = 0; if (wijs) toon(''); }
+      else if (!t) t = setTimeout(stap, 900);
+    }
     var knop = pod.querySelector('[data-pauze]');
     if (knop) pauzeKnop(knop, function (v) { af = v; zet(); });
-    // pas na het laden (na de LCP) valt ze uit elkaar; daarna ademt ze traag open en dicht
-    var t = 0;
-    function live() { clearTimeout(t); pod.classList.add('is-live'); }
-    function uit() { pod.classList.add('is-uit'); t = setTimeout(live, 2600); }
-    pod.addEventListener('animationend', function (e) { if (e.animationName === 'wg-uit') live(); });
-    if (document.readyState === 'complete') setTimeout(uit, 120);
-    else window.addEventListener('load', function () { setTimeout(uit, 120); });
+    var lab = pod.querySelector('.wg-labels');
+    if (lab) {
+      lab.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { wijs = true; zet(); } });
+      lab.addEventListener('pointerleave', function () { if (wijs) { wijs = false; zet(); } });
+    }
+    // meteen: de drie lagen van Online groeien vallen erin (twee frames, zodat de beginstand eerst getekend is);
+    // kort daarna, en pas na het laden (na de LCP), gaat de site open
+    var gebouwd = false, geladen = document.readyState === 'complete';
+    function uit() {
+      if (!gebouwd || !geladen || klaar) return;
+      pod.classList.add('is-uit');
+      klaar = true;
+      t = setTimeout(stap, 2400);
+      zet();
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        pod.classList.add('is-op');
+        setTimeout(function () { gebouwd = true; uit(); }, 350);
+      });
+    });
+    if (!geladen) window.addEventListener('load', function () { geladen = true; uit(); });
     watch(pod, function (v) { zicht = v; zet(); });
     document.addEventListener('visibilitychange', function () { tab = !document.hidden; zet(); });
   })();

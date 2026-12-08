@@ -95,9 +95,7 @@
    }
   ],
   "service": {
-   "h2": "Ce que vous recevez, couche par couche.",
-   "intro": "Quatre couches sont dans le site web gratuit. Trois s'ajoutent avec Croissance en ligne, qui inclut aussi votre site. Seul votre nom de domaine se paie à part.",
-   "twijfel": "Vous hésitez sur les couches dont vous avez besoin ? Nous les passons en revue ensemble pendant la démo gratuite, couche par couche."
+   "intro": "Quatre couches sont dans le site web gratuit. Trois s'ajoutent avec Croissance en ligne, qui inclut aussi votre site. Seul votre nom de domaine se paie à part."
   },
   "prijs": {
    "ook": "aussi dans le site web gratuit",
@@ -107,6 +105,7 @@
    "agenda_knop": "Ouvrir notre agenda"
   },
   "meer": {
+   "lagen": "Que contient chaque couche ?",
    "stappen": "Ce que nous faisons et ce que vous faites, étape par étape",
    "vergelijk": "Voir les trois côte à côte"
   },

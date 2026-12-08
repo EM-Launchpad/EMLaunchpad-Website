@@ -95,9 +95,7 @@
    }
   ],
   "service": {
-   "h2": "Wat je krijgt, laag per laag.",
-   "intro": "Vier lagen zitten in de gratis website. Drie komen erbij in Online groeien, en daar zit je website ook in. Alleen je domeinnaam betaal je apart.",
-   "twijfel": "Twijfel je welke lagen jij nodig hebt? In de gratis demo overlopen we ze samen, laag per laag."
+   "intro": "Vier lagen zitten in de gratis website. Drie komen erbij in Online groeien, en daar zit je website ook in. Alleen je domeinnaam betaal je apart."
   },
   "prijs": {
    "ook": "ook in de gratis website",
@@ -107,6 +105,7 @@
    "agenda_knop": "Open onze agenda"
   },
   "meer": {
+   "lagen": "Wat zit er in elke laag?",
    "stappen": "Wat wij doen en wat jij doet, per stap",
    "vergelijk": "Bekijk de drie naast elkaar"
   },

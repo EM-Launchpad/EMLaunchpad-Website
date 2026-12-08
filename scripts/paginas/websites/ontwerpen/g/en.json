@@ -95,9 +95,7 @@
    }
   ],
   "service": {
-   "h2": "What you get, layer by layer.",
-   "intro": "Four layers are in the free website. Three more come with Online Growth, and your website is included there too. Only your domain name is paid separately.",
-   "twijfel": "Not sure which layers you need? We go through them together in the free demo, layer by layer."
+   "intro": "Four layers are in the free website. Three more come with Online Growth, and your website is included there too. Only your domain name is paid separately."
   },
   "prijs": {
    "ook": "also in the free website",
@@ -107,6 +105,7 @@
    "agenda_knop": "Open our calendar"
   },
   "meer": {
+   "lagen": "What is in each layer?",
    "stappen": "What we do and what you do, step by step",
    "vergelijk": "See the three side by side"
   },

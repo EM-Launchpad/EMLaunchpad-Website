@@ -1,18 +1,18 @@
-# Ontwerp G: "Uit elkaar" (ronde 3).
+# Ontwerp G: "Uit elkaar" (definitieve uitwerking, 8/12/2026).
 #
-# Ideezin: we halen een website voor jouw zaak voor je ogen uit elkaar, en bij elke laag staat wat erin zit en wat ze kost:
-# vier lagen in de gratis website (€0, daarna €100 per jaar), drie in Online groeien (€200 per maand), de domeinnaam apart.
+# Ideezin: we halen een website voor jouw zaak voor je ogen uit elkaar, en de lagen vallen in drie groepen: vier in de
+# gratis website (€0, daarna €100 per jaar), drie erbovenop in Online groeien (€200 per maand), de domeinnaam apart.
 #
 # Het ene bewegende object: een verzonnen website "Jouw zaak" (zichtbaar Voorbeeld), in de huisstijl van EM Launchpad,
-# volledig in HTML/CSS getekend (geen beelden, geen klantensite), over de volle hoogte van het eerste scherm in CSS 3D.
-# De acht lagen zweven open en dicht (websites-g.css: @property --e en --fz), met een label per laag. Bij het laden valt
-# de pagina één keer uit elkaar; daarna ademt ze traag open en dicht, met een pauzeknop (websites-g.js). Wijs je een label
-# aan, dan licht die laag op en staat alles stil. Minder beweging en zonder JS: de lagen staan stil uit elkaar met labels.
+# volledig in HTML/CSS getekend (geen beelden, geen klantensite), in CSS 3D. Met JS bouwt ze zich op, valt ze uit elkaar in
+# drie groepen, licht ze rustig één groep na de andere uit (met het label erbij) en gaat ze weer dicht (websites-g.js).
+# Pauzeknop; stil buiten beeld en in een verborgen tabblad. Minder beweging en zonder JS: stil uit elkaar, met alle labels.
 #
-# Daaronder de bescheiden carousel "Echt werk" (#werk) met de zes echte sites op laptop en gsm.
+# De lagen komen terug: bij de prijzen (#prijs) staan de gratis website en Online groeien als twee stapels naast elkaar
+# (dezelfde lagen, stil), en de slot-CTA toont de site weer in één stuk. Daartussen de carousel "Echt werk" (#werk).
 import html, re
 
-PREFIX, CSS, JS, V, FILE = 'wg', 'websites-g.css', 'websites-g.js', '20261208k', 'websites-g'
+PREFIX, CSS, JS, V, FILE = 'wg', 'websites-g.css', 'websites-g.js', '20261208m', 'websites-g'
 MONO_PRELOAD = True  # mono staat in de labels, het kruimelpad en de noot van het eerste scherm: vroeg laden, anders wacht de LCP erop
 
 # lagen van onder naar boven (de volgorde in de json)
@@ -55,16 +55,23 @@ def pakket_naam(L, pakket):
     return {'gratis': L['prijs']['gratis']['naam'], 'groeien': L['prijs']['groeien']['naam'], 'apart': L['x']['apart']}[pakket]
 
 
-def pakket_prijs(L, lid, pakket):
-    """De prijs onder elk label, letterlijk uit de gedeelde teksten (prijs.*)."""
+def groep_prijs(L, pakket):
+    """De prijs van een groep, één keer, letterlijk uit de gedeelde teksten (prijs.*)."""
     g, r = L['prijs']['gratis'], L['prijs']['groeien']
-    if pakket == 'apart':
-        return g['noot']
     if pakket == 'groeien':
-        return '%s %s' % (r['prijs'], r['prijs_sub'])
-    if lid == 'hosting':
-        return g['jaar']
-    return '%s %s' % (g['prijs'], g['prijs_sub'])
+        return ['%s %s' % (r['prijs'], r['prijs_sub']), L['x']['podium']['erin']]
+    if pakket == 'gratis':
+        return ['%s %s' % (g['prijs'], g['prijs_sub']), g['jaar']]
+    return [g['noot']]
+
+
+def groepen(L):
+    """{pakket: [laag-ids van onder naar boven]} in de vaste volgorde van LAGEN."""
+    pk = {l['id']: l['pakket'] for l in L['x']['lagen']}
+    out = {}
+    for lid in LAGEN:
+        out.setdefault(pk[lid], []).append(lid)
+    return out
 
 
 # ---------------------------------------------------------------------------------------------
@@ -107,35 +114,47 @@ def laag_inhoud(lid, L):
     return ''
 
 
+def stapel(L, ids, cls='', mid=None):
+    """De lagen als stapel (CSS 3D). In de hero beweegt ze; bij de prijzen en in de slot-CTA staat ze stil."""
+    lagen = {l['id']: l for l in L['x']['lagen']}
+    o = ['<div class="wg-stack%s">' % (' ' + cls if cls else '')]
+    for i, lid in enumerate(ids):
+        o.append('<div class="wg-l wg-l--%s wg-p--%s" style="--i:%d">%s</div>' % (lid, lagen[lid]['pakket'], i, laag_inhoud(lid, L)))
+    o.append('</div>')
+    return ''.join(o)
+
+
 def podium(L, lang, H):
-    X, P, ui = L['x'], L['prijs'], L['ui']
+    X, ui = L['x'], L['ui']
     lagen = {l['id']: l for l in X['lagen']}
     assert tuple(lagen) == LAGEN, 'lagen in de json moeten in de vaste volgorde staan'
+    G = groepen(L)
     o = ['<figure aria-label="%s" class="wg-podium" data-wg="">' % attr(X['podium']['label']),
-         '<div aria-hidden="true" class="wg-scene"><div class="wg-stack">']
-    for i, lid in enumerate(LAGEN):
-        o.append('<div class="wg-l wg-l--%s wg-p--%s" style="--i:%d">%s</div>'
-                 % (lid, lagen[lid]['pakket'], i, laag_inhoud(lid, L)))
-    o.append('</div></div>')
-    # de labels, van boven naar onder (zoals je ze leest)
+         '<div aria-hidden="true" class="wg-scene">%s</div>' % stapel(L, LAGEN)]
+    # de labels, van boven naar onder (zoals je ze leest), per groep met een band: de prijs staat één keer, bij de bovenste laag
     o.append('<ul class="wg-labels">')
     for i in reversed(range(len(LAGEN))):
         lid = LAGEN[i]
-        l = lagen[lid]
-        o.append('<li class="wg-lab wg-lab--%s wg-p--%s" style="--i:%d"><span class="wg-ln">%s</span>'
-                 '<span class="wg-lp">%s<span class="wg-lpn">%s</span></span><span class="wg-lb">%s</span></li>'
-                 % (lid, l['pakket'], i, esc(l['naam']), marker(l['pakket']), esc(pakket_naam(L, l['pakket'])),
-                    esc(pakket_prijs(L, lid, l['pakket']))))
+        pk = lagen[lid]['pakket']
+        lid_g = G[pk]
+        top, bot = lid == lid_g[-1], lid == lid_g[0]
+        if pk == 'apart':
+            # de domeinnaam: een groep van één, naam en prijsregel samen
+            inner = ('<span class="wg-gk wg-gk--in"><span class="wg-gn">%s%s</span>%s</span>'
+                     % (marker(pk), esc(lagen[lid]['naam']), ''.join('<span class="wg-gp">%s</span>' % esc(p) for p in groep_prijs(L, pk))))
+        else:
+            inner = ''
+            if top:
+                inner += ('<span class="wg-gk"><span class="wg-gn">%s%s</span>%s</span>'
+                          % (marker(pk), esc(pakket_naam(L, pk)), ''.join('<span class="wg-gp">%s</span>' % esc(p) for p in groep_prijs(L, pk))))
+            inner += '<span class="wg-ln">%s</span>' % esc(lagen[lid]['naam'])
+            if not bot:
+                inner += '<i aria-hidden="true" class="wg-band"></i>'
+        o.append('<li class="wg-lab wg-lab--%s wg-p--%s%s" style="--i:%d">%s</li>' % (lid, pk, ' wg-top' if top else '', i, inner))
     o.append('</ul>')
-    # legende met de twee prijzen (op de gsm, waar de labels alleen de naam tonen)
-    g, r = P['gratis'], P['groeien']
-    o.append('<div class="wg-leg0"><p>%s<b>%s</b> <span>%s, %s</span></p><p>%s<b>%s</b> <span>%s %s, %s</span></p></div>'
-             % (marker('gratis'), esc(g['naam']), esc(g['prijs']), esc(g['jaar']),
-                marker('groeien'), esc(r['naam']), esc(r['prijs']), esc(r['prijs_sub']), esc(X['podium']['erin'])))
-    o.append('<figcaption class="wg-meta"><span class="wg-vb2">%s</span><span>%s</span></figcaption>'
-             % (esc(ui['example']), esc(X['podium']['naam'])))
-    o.append('<button class="wg-pauze" data-pauze="" data-p="%s" data-s="%s" hidden="" type="button">%s<span>%s</span></button>'
-             % (attr(ui['pause']), attr(ui['play']), PAUZE, esc(ui['pause'])))
+    o.append('<figcaption class="wg-meta"><span class="wg-vb2">%s</span><span>%s</span>'
+             '<button class="wg-pauze" data-pauze="" data-p="%s" data-s="%s" hidden="" type="button">%s<span>%s</span></button></figcaption>'
+             % (esc(ui['example']), esc(X['podium']['naam']), attr(ui['pause']), attr(ui['play']), PAUZE, esc(ui['pause'])))
     o.append('</figure>')
     return '\n'.join(o)
 
@@ -175,8 +194,9 @@ def werk(L, lang, H):
     W, ui, X = L['werk'], L['ui'], L['x']
     C = W['carousel']
     o = ['<section class="wg-car" data-car="" id="werk">', '<div class="wg-w wg-car-kop">',
-         '<div><p class="wg-car-label">%s</p><h2>%s</h2><p class="wg-car-lede">%s</p><p class="wg-car-noot">%s</p></div>'
-         % (esc(C['label']), esc(W['h2']), esc(W['intro']), esc(C['lede'])),
+         # de inleiding blijft kort (hoogstens twee zinnen): alleen werk.carousel.lede
+         '<div><p class="wg-car-label">%s</p><h2>%s</h2><p class="wg-car-lede">%s</p></div>'
+         % (esc(C['label']), esc(W['h2']), esc(C['lede'])),
          '<div class="wg-car-acties"><button class="wg-pauze wg-pauze--car" data-car-pauze="" data-p="%s" data-s="%s" hidden="" type="button">%s<span>%s</span></button>%s</div>'
          % (attr(ui['pause']), attr(ui['play']), PAUZE, esc(ui['pause']), H.a('Portfolio', C['alle'], 'wg-car-alle', raw=False)),
          '</div>',
@@ -198,36 +218,37 @@ def werk(L, lang, H):
 
 
 def service(L, lang, H):
-    X = L['x']
-    lagen = X['lagen']
-    items = ''.join('<li class="wg-p--%s"><h3>%s%s</h3><p class="wg-zp">%s</p><p>%s</p></li>'
-                    % (l['pakket'], marker(l['pakket']), esc(l['naam']), esc(pakket_naam(L, l['pakket'])), esc(l['zin']))
-                    for l in reversed(lagen))
-    return '\n'.join([
-        '<section class="wg-service" id="service">',
-        '<div class="wg-sec wg-lagen"><div class="wg-w">',
-        '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(X['service']['h2']), esc(X['service']['intro'])),
-        '<ul class="wg-zl">%s</ul>' % items,
-        '<p class="wg-twijfel">%s %s</p>' % (esc(X['service']['twijfel']), H.book(L['hero']['cta'], 'wg-btn2 wg-btn2--s')),
-        '</div></div>',
-        prijs(L, lang, H),
-        '</section>'])
+    """#service met daarin #prijs: de twee pakketten als twee stapels van dezelfde lagen."""
+    return '\n'.join(['<section class="wg-service" id="service">', prijs(L, lang, H), '</section>'])
 
 
 def prijs(L, lang, H):
-    P, X = L['prijs'], L['x']
+    P, X, ui = L['prijs'], L['x'], L['ui']
     g, r, u = P['gratis'], P['groeien'], P['uitbreid']
+    G = groepen(L)
     ook = {0, 1, 2}   # ontwerp, website, hosting en beheer: ook in de gratis website
+    alle_ids = list(LAGEN)
+    lagen = X['lagen']
+    uitleg = ''.join('<li class="wg-p--%s"><p class="wg-zn">%s%s<span>%s</span></p><p>%s</p></li>'
+                     % (l['pakket'], marker(l['pakket']), esc(l['naam']), esc(pakket_naam(L, l['pakket'])), esc(l['zin']))
+                     for l in reversed(lagen))
     o = ['<div class="wg-prijs" id="prijs">', '<div class="wg-w">',
          '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(P['h2']), esc(P['intro'])),
          '<div class="wg-pk">',
+         # gratis website: vier lagen op de domeinnaam, de drie van Online groeien leeg
          '<div class="wg-pkol wg-p--gratis">',
+         # de drie lagen van Online groeien staan er als lege omtrek bij: die zitten er niet in
+         '<div aria-hidden="true" class="wg-mini wg-mini--gratis">%s</div>' % stapel(L, alle_ids),
+         '<div class="wg-pt">',
          '<h3>%s%s</h3>' % (marker('gratis'), esc(g['naam'])),
          '<p class="wg-bedrag"><b>%s</b> <span>%s</span></p><p class="wg-jaar">%s</p>' % (esc(g['prijs']), esc(g['prijs_sub']), esc(g['jaar'])),
          '<ul class="wg-pl">%s</ul>' % ''.join('<li>%s</li>' % esc(t) for t in g['regels']),
          '<p class="wg-pn">%s</p>' % esc(g['noot']),
-         '</div>',
+         '</div></div>',
+         # Online groeien: dezelfde stapel, met drie lagen erbovenop
          '<div class="wg-pkol wg-p--groeien">',
+         '<div aria-hidden="true" class="wg-mini wg-mini--groeien">%s</div>' % stapel(L, alle_ids),
+         '<div class="wg-pt">',
          '<h3>%s%s</h3>' % (marker('groeien'), esc(r['naam'])),
          '<p class="wg-bedrag"><b>%s</b> <span>%s</span></p><p class="wg-jaar">%s</p>' % (esc(r['prijs']), esc(r['prijs_sub']), esc(r['jaar'])),
          '<p class="wg-pi">%s</p>' % esc(r['intro']),
@@ -239,8 +260,10 @@ def prijs(L, lang, H):
          '</details>',
          '<p class="wg-pn">%s</p>' % esc(r['noot']),
          '<p class="wg-agenda">%s %s</p>' % (esc(X['prijs']['agenda_vraag']), H.book(X['prijs']['agenda_knop'], 'wg-btn2 wg-btn2--s')),
+         '</div></div>',
          '</div>',
-         '</div>',
+         '<p class="wg-cap"><span class="wg-vb2">%s</span>%s</p>' % (esc(ui['example']), esc(X['service']['intro'])),
+         '<details class="wg-meer wg-meer--lagen"><summary>%s</summary><ul class="wg-zl">%s</ul></details>' % (esc(X['meer']['lagen']), uitleg),
          '<div class="wg-uit"><h3>%s</h3><ul>%s</ul></div>' % (esc(u['titel']), ''.join(
              '<li>%s<span>%s</span></li>' % (H.a(i['href'], i['naam']), esc(i['prijs'])) for i in u['items'])),
          '<p class="wg-plinks">%s</p>' % H.md(P['links']),
@@ -284,7 +307,7 @@ def vergelijk(L, lang, H):
         kol.append('<div class="wg-vk%s"><h3>%s</h3><dl>%s</dl></div>' % (' wg-vk--wij' if i == 2 else '', esc(k), rijen))
     return '\n'.join([
         '<section class="wg-sec wg-verg">', '<div class="wg-w">',
-        '<div class="wg-kop"><h2>%s</h2><p>%s</p><p class="wg-vnoot">%s</p></div>' % (esc(V['h2']), esc(V['intro']), esc(V['noot'])),
+        '<div class="wg-vgrid"><div class="wg-kop"><h2>%s</h2><p>%s</p></div><p class="wg-vnoot">%s</p></div>' % (esc(V['h2']), esc(V['intro']), esc(V['noot'])),
         '<details class="wg-meer"><summary>%s</summary><div class="wg-vg">%s</div></details>' % (esc(X['meer']['vergelijk']), ''.join(kol)),
         '</div>', '</section>'])
 
@@ -324,14 +347,18 @@ def links(L, lang, H):
 
 
 def cta(L, lang, H):
-    C = L['cta']
+    C, X, ui = L['cta'], L['x'], L['ui']
     return '\n'.join([
-        '<section class="wg-sec wg-slot">', '<div class="wg-w">',
+        '<section class="wg-sec wg-slot">', '<div class="wg-w wg-sg">',
         '<div class="wg-st"><h2>%s</h2><p>%s</p>' % (esc(C['h2']), esc(C['tekst'])),
         '<div class="wg-cta">%s%s</div></div>' % (H.book(C['knop'], 'wg-btn', ARR), H.a(C['href2'], C['knop2'], 'wg-btn2')),
+        # de lagen weer in één stuk: de site van jouw zaak (stil)
+        '<div class="wg-dicht"><div aria-hidden="true" class="wg-mini wg-mini--dicht">%s</div>'
+        '<p class="wg-meta2"><span class="wg-vb2">%s</span><span>%s</span></p></div>'
+        % (stapel(L, LAGEN), esc(ui['example']), esc(X['podium']['naam'])),
         '</div>', '</section>'])
 
 
 def body(L, lang, H):
-    return '\n'.join([hero(L, lang, H), werk(L, lang, H), service(L, lang, H), bewijs(L, lang, H), stappen(L, lang, H),
+    return '\n'.join([hero(L, lang, H), werk(L, lang, H), service(L, lang, H), stappen(L, lang, H), bewijs(L, lang, H),
                       vergelijk(L, lang, H), team(L, lang, H), faq(L, lang, H), links(L, lang, H), cta(L, lang, H)])
