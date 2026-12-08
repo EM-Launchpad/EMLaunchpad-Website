@@ -1,22 +1,57 @@
 {
  "x": {
-  "gsm": {
-   "titel": "Three real sites on a phone, with the measured booking button",
-   "op": "On the phone",
-   "kies": "Choose a business",
-   "knop": "Booking button",
-   "knop2": "Plus a booking button in the bar at the top",
-   "van": "of the first screen",
-   "zone": "Thumb zone, an approximation",
-   "maat": "390 × 844 pixels, measured on 6/11/2026",
-   "hint": "Tap the phone or swipe to switch business.",
-   "alt": "First screen of the {naam} website on a phone",
-   "lees": "{naam}: the booking button starts {px} from the top, {pct} of the first screen.",
-   "waar": {
-    "amakhosi": "The button sits below the text about the sauna, with a second button for the packages underneath.",
-    "clinic3d": "The button sits right below the short introduction, with a button for the treatments underneath.",
-    "bambine": "The button sits below the text, on top of the photo, with a button for the gift vouchers underneath."
-   }
+  "demo": {
+   "titel": "How a customer books on your business website",
+   "zaak": "Your business",
+   "beeld": "Your photo",
+   "boven": "Your trade, your town",
+   "kop": "Welcome to your business.",
+   "tekst": "Here you say in two sentences what you do and who it is for.",
+   "knop": "Book an appointment",
+   "knop2": "See what we do",
+   "wat": "What we do",
+   "diensten": [
+    "Your first service",
+    "Your second service"
+   ],
+   "kies": "Choose a time",
+   "dagen": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "dagen_lang": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+   ],
+   "uren": [
+    "09:00",
+    "10:30",
+    "11:30",
+    "13:00",
+    "14:30",
+    "16:00"
+   ],
+   "ok": "Appointment confirmed",
+   "wanneer": "{dag} at {uur}",
+   "mail": "You get a confirmation by email.",
+   "opnieuw": "Start over",
+   "label_k": "Booking button",
+   "label_t": "at thumb height",
+   "stappen": [
+    "Booking button at thumb height",
+    "Your customer picks a time",
+    "Confirmation by email"
+   ],
+   "pakket": "Online bookings are part of Online Growth.",
+   "hint": "Tap the booking button on the phone yourself.",
+   "lees_kies": "The time picker is open.",
+   "lees_ok": "Example: appointment confirmed, {wanneer}."
   },
   "meet": {
    "h2": "At thumb height: where is the booking button?",
@@ -48,6 +83,10 @@
   },
   "team": {
    "alt": "Photo of {naam}"
+  },
+  "werk": {
+   "alt": "Home page of {domein} on a computer and a phone",
+   "rij": "Real work, six cards"
   }
  }
 }

@@ -52,7 +52,12 @@
     "gsm": "assets/werk/amakhosi2-gsm-780.webp",
     "desk": "assets/werk/amakhosi2-desk-1440.webp",
     "wat": "Chaleureux, sombre et royal, comme le sauna lui-même. Sur mobile, le bouton de réservation est juste sous le texte.",
-    "actie": "Reserveer uw moment"
+    "actie": "Reserveer uw moment",
+    "gebouwd": [
+     "Site web",
+     "Réservation et paiement en ligne",
+     "E-mails automatiques"
+    ]
    },
    {
     "id": "clinic3d",
@@ -66,7 +71,12 @@
     "gsm": "assets/werk/clinic3d2-gsm-780.webp",
     "desk": "assets/werk/clinic3d-desk-1440.webp",
     "wat": "Calme et soigné, avec le médecin lui-même à l'image. Les patients prennent rendez-vous en ligne, sans téléphoner.",
-    "actie": "Boek je afspraak"
+    "actie": "Boek je afspraak",
+    "gebouwd": [
+     "Site web",
+     "Agenda en ligne",
+     "E-mails automatiques"
+    ]
    },
    {
     "id": "bambine",
@@ -80,7 +90,12 @@
     "gsm": "assets/werk/bambine-gsm-780.webp",
     "desk": "assets/werk/websites/bambine-desk-1440.webp",
     "wat": "Doux et chaleureux, pour les parents d'un bébé. Le prix, l'âge et la température de l'eau sont visibles dès le premier écran.",
-    "actie": "Reserveer jullie moment"
+    "actie": "Reserveer jullie moment",
+    "gebouwd": [
+     "Site web",
+     "Système de réservation avec options",
+     "Bon cadeau numérique"
+    ]
    },
    {
     "id": "madelyn",
@@ -94,7 +109,12 @@
     "gsm": "assets/werk/madelyn-gsm-780.webp",
     "desk": "assets/werk/websites/kaart-madelyn-960.webp",
     "wat": "Franc et rouge, comme une friterie doit l'être. Le menu et le numéro de téléphone sont en haut, car c'est pour cela qu'on vient.",
-    "actie": "Bekijk het menu"
+    "actie": "Bekijk het menu",
+    "gebouwd": [
+     "Site web",
+     "Carte",
+     "Groupes et excursions"
+    ]
    },
    {
     "id": "kleinhof",
@@ -108,7 +128,11 @@
     "gsm": "assets/werk/kleinhof2-gsm-780.webp",
     "desk": "assets/werk/kleinhof-desk-1440.webp",
     "wat": "Terrien et calme, avec le champ de la ferme comme première image. Un site qui raconte d'où vient la nourriture.",
-    "actie": "Lees het verhaal"
+    "actie": "Lees het verhaal",
+    "gebouwd": [
+     "Site web",
+     "Newsletter"
+    ]
    },
    {
     "id": "mett-u",
@@ -122,10 +146,21 @@
     "gsm": "assets/werk/mettu-gsm-780.webp",
     "desk": "assets/werk/mettu-desk-1440.webp",
     "wat": "Construit dans l'éditeur de pages de notre plateforme. Les cinq autres, nous les avons construits à la main.",
-    "actie": "Lid worden of doneren"
+    "actie": "Lid worden of doneren",
+    "gebouwd": [
+     "Site web",
+     "Suivi automatique",
+     "CRM"
+    ]
    }
   ],
-  "more": "Les six dans le portfolio"
+  "more": "Les six dans le portfolio",
+  "carousel": {
+   "label": "Des sites réels",
+   "lede": "Nous n'avons pas encore d'avis. Mais six commerces que vous pouvez visiter vous-même.",
+   "alle": "Tous les cas dans le portfolio",
+   "case": "Cas"
+  }
  },
  "prijs": {
   "h2": "Création de site web : combien ça coûte ?",

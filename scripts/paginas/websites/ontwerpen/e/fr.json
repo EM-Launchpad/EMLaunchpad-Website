@@ -1,26 +1,54 @@
 {
  "x": {
-  "wand": {
-   "hint_muis": "Survolez le mur",
-   "hint_sleep": "Faites glisser pour regarder autour"
+  "demo": {
+   "naam": "Votre commerce",
+   "nav": [
+    "Offre",
+    "À propos",
+    "Contact"
+   ],
+   "titel": "Ici, votre histoire.",
+   "tekst": "Ce que vous faites, pour qui, et comment vos clients vous trouvent. Dans vos couleurs et vos mots.",
+   "knop": "Prendre rendez-vous",
+   "beeld": "Une photo de votre commerce",
+   "kaarten": [
+    {
+     "t": "Offre",
+     "s": "Ce que vous vendez ou faites"
+    },
+    {
+     "t": "À propos",
+     "s": "Qui se cache derrière votre commerce"
+    },
+    {
+     "t": "Nous trouver",
+     "s": "Adresse, plan et itinéraire"
+    }
+   ],
+   "uitleg": "Exemple d'un site web pour votre commerce. C'est une seule page qui se réorganise pour un ordinateur, une tablette et un mobile.",
+   "formaten": [
+    "Ordinateur",
+    "Tablette",
+    "Mobile"
+   ],
+   "groep": "Voir l'exemple sur",
+   "greep": "Largeur de l'écran",
+   "hint": "Faites glisser la poignée"
   },
   "werk": {
-   "knop": "Le bouton sur le site",
-   "alt_desk": "{naam} : la page d'accueil sur ordinateur",
-   "alt_gsm": "{naam} : la page d'accueil sur mobile",
-   "meer_titel": "Comment nous concevons un site web autour de votre commerce",
+   "alt_desk": "{naam} : la page d'accueil sur un ordinateur",
+   "alt_gsm": "{naam} : la page d'accueil sur un mobile",
+   "meer_titel": "Comment nous concevons un site web autour de votre commerce, pour chaque écran",
    "meer": [
-    "Nous ne partons pas d'un modèle, mais de votre commerce. Pendant la démo, nous vous demandons ce que votre client doit pouvoir faire sur votre site : réserver, prendre rendez-vous, consulter le menu ou appeler. Cette action-là reçoit la meilleure place, sur ordinateur et sur mobile.",
-    "Ensuite, nous choisissons des couleurs, des polices et des images qui conviennent à votre commerce. Un sauna peut être chaleureux et sombre, une clinique calme et soignée, une friterie franche et rouge. C'est pourquoi aucun des six sites ci-dessus ne ressemble à un autre.",
-    "Regardez aussi les boutons sur les cartels ci-dessus. Amakhosi vous invite à réserver un moment, Clinic3D à prendre rendez-vous et Frituur Madelyn à consulter le menu. Chaque commerce attend autre chose d'un visiteur, donc chaque site demande autre chose.",
-    "Nous concevons le premier écran sur mobile avec autant de soin que celui sur ordinateur : ce que vous voyez d'abord, où se trouve le bouton et quelle est la taille du texte. C'est pourquoi chaque site ci-dessus est aussi accroché en version mobile.",
-    "Nous avons construit cinq des six sites à la main. Mett-U, nous l'avons construit dans l'éditeur de pages de notre plateforme. Votre site web peut être en néerlandais, en français ou en anglais.",
-    "Toutes les images du mur et ci-dessus sont des captures d'écran des vrais sites, pas des maquettes qui ne sont jamais allées en ligne. Vous voulez voir comment ils fonctionnent ? Ouvrez-les vous-même sur votre mobile."
-   ],
-   "bouw": {
-    "hand": "Construit à la main",
-    "platform": "Construit dans l'éditeur de pages de notre plateforme"
-   }
+    "Nous ne partons pas d'un modèle, mais de votre commerce. Pendant la démo, nous demandons ce que votre client doit pouvoir faire sur votre site : réserver, prendre rendez-vous, consulter le menu ou appeler. Cette action-là reçoit la meilleure place.",
+    "Ensuite, nous choisissons des couleurs, des polices et des images qui correspondent à votre commerce. Un sauna peut être chaleureux et sombre, une clinique calme et soignée, une friterie franche et rouge. C'est pourquoi aucun des six sites ci-dessus ne ressemble à un autre.",
+    "Vos clients choisissent eux-mêmes comment ils cherchent votre commerce : le soir dans le canapé sur leur mobile, la journée au travail sur un ordinateur, le week-end sur une tablette. C'est pourquoi nous ne concevons pas d'abord pour un seul écran, pour ensuite retoucher les autres.",
+    "Nous concevons chaque site en même temps pour l'ordinateur, la tablette et le mobile. C'est le même site, qui se réorganise : les colonnes passent l'une sous l'autre, le menu devient un bouton et le bouton principal arrive à portée de votre pouce.",
+    "Regardez l'exemple en haut de la page. Sur ordinateur, le texte et la photo sont côte à côte et vous voyez tout le menu. Sur tablette, la photo passe sous le texte. Sur mobile, le menu devient un seul bouton, tout s'empile et le bouton pour prendre rendez-vous descend en bas, là où votre pouce le trouve.",
+    "Le premier écran sur mobile reçoit autant d'attention que celui sur ordinateur : ce que vous voyez d'abord, où se trouve le bouton et la taille du texte. C'est pourquoi chaque site ci-dessus est aussi montré sur mobile.",
+    "Nous avons construit cinq des six à la main. Mett-U a été construit dans l'éditeur de pages de notre plateforme. Votre site web peut être en néerlandais, en français ou en anglais.",
+    "« Votre commerce » dans cet exemple n'existe pas : c'est un exemple, pas un client. Il fonctionne pourtant comme votre propre site : faites glisser la poignée et regardez la même page s'adapter. Les six sites ci-dessus sont réellement en ligne, ouvrez-les vous-même sur votre mobile."
+   ]
   },
   "prijs": {
    "of": "ou"

@@ -1,28 +1,17 @@
 {
  "x": {
   "hero": {
-   "label": "Épreuve",
-   "kies": "Choisissez une entreprise",
-   "hint": "Choisissez une entreprise : ses lettres et ses couleurs prennent tout l'écran.",
-   "fb": "encore en Archivo ici",
-   "bron": "Photo de leur propre site",
-   "cap": "Épreuve : le titre de {domein} en {font}, dans les couleurs de {naam}.",
-   "archivo": "Archivo, la police de cette page",
-   "vorige": "Entreprise précédente",
-   "volgende": "Entreprise suivante"
+   "jouw": "Votre commerce",
+   "sfeer": "Ambiance",
+   "typ": "Tapez le nom de votre commerce",
+   "kies": "Choisissez une ambiance",
+   "prive": "Reste sur votre écran : nous n'envoyons et ne gardons rien."
   },
   "werk": {
-   "label": "Six épreuves",
-   "l_letters": "Polices",
-   "l_kleur": "Couleur",
-   "l_schema": "Pour Google",
-   "l_actie": "Action",
-   "titels": "titres",
-   "tekst": "texte",
-   "niet": "non mesuré",
-   "alt_desk": "Page d'accueil de {domein} sur un ordinateur",
-   "alt_gsm": "Page d'accueil de {domein} sur un smartphone",
-   "datum": "Polices, couleur et type de schéma mesurés le 27 novembre 2026."
+   "letters": "Polices",
+   "niet": "constructeur de pages de notre plateforme",
+   "alt": "Page d'accueil de {domein} sur un ordinateur et sur un smartphone",
+   "baan": "Six sites que nous avons construits"
   },
   "rust": {
    "t": "Six entreprises, six fois d'autres lettres, d'autres couleurs et un autre bouton.",
@@ -69,13 +58,40 @@
     },
     {
      "t": "À propos des polices de cette page",
-     "p": "Les polices des clients sur cette page ont une licence ouverte (SIL Open Font License 1.1). Elles sont sur notre propre serveur et ne se chargent que lorsque vous regardez ce commerce ; celles du premier commerce se chargent tout de suite. Notre propre texte est en Archivo, les petites étiquettes en JetBrains Mono."
+     "p": "Les lettres du premier écran sont un exemple, pas les polices d'un client : Archivo, Young Serif, Shrikhand, Instrument Serif et Unbounded. Elles ont une licence ouverte (SIL Open Font License 1.1), sont sur notre propre serveur et ne se chargent qu'une fois la page affichée. Ce que vous tapez reste dans votre navigateur : nous ne l'envoyons pas et ne le gardons pas. Notre propre texte est en Archivo, les petites étiquettes en JetBrains Mono."
     }
    ]
   },
   "slot": {
-   "groot": "Votre commerce, dans vos propres lettres."
+   "groot": "{naam}, dans vos propres lettres."
   },
+  "sferen": [
+   {
+    "id": "strak",
+    "naam": "Épuré",
+    "font": "Archivo"
+   },
+   {
+    "id": "warm",
+    "naam": "Chaleureux",
+    "font": "Young Serif"
+   },
+   {
+    "id": "speels",
+    "naam": "Ludique",
+    "font": "Shrikhand"
+   },
+   {
+    "id": "klassiek",
+    "naam": "Classique",
+    "font": "Instrument Serif"
+   },
+   {
+    "id": "stoer",
+    "naam": "Audacieux",
+    "font": "Unbounded"
+   }
+  ],
   "sites": [
    {
     "id": "amakhosi",
@@ -83,25 +99,7 @@
      "Playfair Display",
      "Manrope"
     ],
-    "theme": "#1d0000",
-    "schema": "DaySpa",
-    "kleur": "--h-bg:#1d0000;--h-bg2:#0b0000;--h-ink:#ffffff;--h-acc:#f6c13a;--h-kb:#fbd245;--h-kt:#1d0000",
-    "img": "assets/websites-h/diep-amakhosi",
-    "pos": "50% 45%",
-    "kop": "Koninklijk|genieten,|*helemaal privé.*",
-    "fd": "playfair-400",
-    "fi": "playfair-400i",
-    "ft": "manrope-500",
-    "fam": "playfair",
-    "gw": "400",
-    "tw": "500",
-    "lh": 1.04,
-    "ital": true,
-    "knop": "Reserveer uw moment",
-    "desk": "assets/werk/websites/kaart-amakhosi2-960.webp",
-    "gsm": "assets/websites-h/gsm-amakhosi-390.webp",
-    "extra": "",
-    "noot": ""
+    "extra": ""
    },
    {
     "id": "clinic3d",
@@ -109,25 +107,7 @@
      "Cormorant Garamond",
      "Jost"
     ],
-    "theme": "#FDFAF5",
-    "schema": "MedicalClinic",
-    "kleur": "--h-bg:#1f180f;--h-bg2:#0f0b06;--h-ink:#f2eadf;--h-acc:#b58c55;--h-kb:#946f3c;--h-kt:#ffffff",
-    "img": "assets/websites-h/diep-clinic3d",
-    "pos": "50% 30%",
-    "kop": "Natuurlijke *schoonheid*,|wetenschappelijk|onderbouwd",
-    "fd": "cormorant-500",
-    "fi": "",
-    "ft": "jost-400",
-    "fam": "cormorant",
-    "gw": "500",
-    "tw": "400",
-    "lh": 1.02,
-    "ital": false,
-    "knop": "Boek je afspraak",
-    "desk": "assets/werk/websites/kaart-clinic3d2-960.webp",
-    "gsm": "assets/websites-h/gsm-clinic3d-390.webp",
-    "extra": "",
-    "noot": ""
+    "extra": ""
    },
    {
     "id": "bambine",
@@ -135,25 +115,7 @@
      "Fraunces",
      "Mulish"
     ],
-    "theme": "#42342a",
-    "schema": "HealthAndBeautyBusiness",
-    "kleur": "--h-bg:#2a211b;--h-bg2:#120d0a;--h-ink:#fcf5f1;--h-acc:#c8aa67;--h-kb:#c8aa67;--h-kt:#2a211b",
-    "img": "assets/websites-h/diep-bambine",
-    "pos": "40% 40%",
-    "kop": "Een warm bad|voor de|*allerkleinsten*",
-    "fd": "fraunces-400",
-    "fi": "fraunces-400i",
-    "ft": "mulish-500",
-    "fam": "fraunces",
-    "gw": "400",
-    "tw": "500",
-    "lh": 1.02,
-    "ital": true,
-    "knop": "Reserveer jullie moment",
-    "desk": "assets/werk/websites/kaart-bambine-960.webp",
-    "gsm": "assets/websites-h/gsm-bambine-390.webp",
-    "extra": "",
-    "noot": ""
+    "extra": ""
    },
    {
     "id": "madelyn",
@@ -161,25 +123,7 @@
      "Barlow Condensed",
      "Barlow"
     ],
-    "theme": "#b3261e",
-    "schema": "FastFoodRestaurant",
-    "kleur": "--h-bg:#15100b;--h-bg2:#070504;--h-ink:#ffffff;--h-acc:#d8322a;--h-kb:#b3261e;--h-kt:#ffffff",
-    "img": "assets/websites-h/diep-madelyn",
-    "pos": "50% 50%",
-    "kop": "Frituur|Madelyn",
-    "fd": "barlowc-700",
-    "fi": "",
-    "ft": "barlow-400",
-    "fam": "barlowc",
-    "gw": "700",
-    "tw": "400",
-    "lh": 0.94,
-    "ital": false,
-    "knop": "Bekijk het menu",
-    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
-    "gsm": "assets/websites-h/gsm-madelyn-390.webp",
-    "extra": "",
-    "noot": ""
+    "extra": ""
    },
    {
     "id": "kleinhof",
@@ -187,48 +131,12 @@
      "Fraunces",
      "Nunito Sans"
     ],
-    "theme": "#f6f2e9",
-    "schema": "LocalBusiness",
-    "kleur": "--h-bg:#1c1a14;--h-bg2:#0c0b08;--h-ink:#f6f2e9;--h-acc:#8fa48f;--h-kb:#465647;--h-kt:#f6f2e9",
-    "img": "assets/websites-h/diep-kleinhof",
-    "pos": "50% 30%",
-    "kop": "Biologisch|kleinschalig",
-    "fd": "fraunces-400",
-    "fi": "",
-    "ft": "nunito-400",
-    "fam": "fraunces",
-    "gw": "400",
-    "tw": "400",
-    "lh": 1.02,
-    "ital": false,
-    "knop": "Lees het verhaal",
-    "desk": "assets/werk/websites/kaart-kleinhof2-960.webp",
-    "gsm": "assets/websites-h/gsm-kleinhof-390.webp",
-    "extra": "et une écriture manuscrite",
-    "noot": "Ici, l'action est de lire, pas de réserver : le site raconte l'histoire de la ferme."
+    "extra": "et une écriture manuscrite"
    },
    {
     "id": "mett-u",
     "fonts": [],
-    "theme": "",
-    "schema": "",
-    "kleur": "--h-bg:#0f160e;--h-bg2:#060a06;--h-ink:#ffffff;--h-acc:#26d03c;--h-kb:#6a8f63;--h-kt:#ffffff",
-    "img": "assets/websites-h/diep-mett-u",
-    "pos": "50% 40%",
-    "kop": "VZW|*METT-U*",
-    "fd": "",
-    "fi": "",
-    "ft": "",
-    "fam": "",
-    "gw": "800",
-    "tw": "500",
-    "lh": 0.96,
-    "ital": false,
-    "knop": "Lid worden of doneren",
-    "desk": "assets/werk/websites/kaart-mettu-960.webp",
-    "gsm": "assets/websites-h/gsm-mett-u-390.webp",
-    "extra": "",
-    "noot": "Pas de paire de polices mesurée : ce nom est composé en Archivo, la police de cette page."
+    "extra": ""
    }
   ]
  }

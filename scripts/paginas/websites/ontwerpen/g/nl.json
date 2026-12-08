@@ -1,78 +1,85 @@
 {
  "x": {
   "podium": {
-   "kop": "Clinic3D, Hasselt",
-   "wat": "Startpagina, 6 november 2026",
-   "label": "De startpagina van Clinic3D in negen lagen: zes voor de gratis website, drie voor Online groeien",
-   "hint": "Scroll en ze valt uit elkaar",
-   "bron": "Bekijk clinic3d.be"
-  },
-  "fasen": [
-   {
-    "k": "De echte startpagina",
-    "t": "Dit is de startpagina die we voor Clinic3D in Hasselt bouwden. We halen ze uit elkaar, zodat je ziet waaruit een website bestaat."
-   },
-   {
-    "k": "Gratis website",
-    "t": "Zes lagen zijn je website, van de hosting tot de knop. Wij ontwerpen en bouwen ze rond jouw zaak, zonder opstartkost. Daarna betaal je €100 per jaar, excl. btw."
-   },
-   {
-    "k": "Online groeien",
-    "t": "Drie lagen maken van een bezoeker een klant: de agenda, je Google-profiel en de e-mails na een afspraak. Ze zitten in Online groeien, en daar zit je website ook in."
-   },
-   {
-    "k": "Twee prijzen",
-    "t": "Schuif de lagen weer samen en je houdt twee keuzes over. Je website alleen, of je website met alles om er klanten mee te halen."
-   }
-  ],
-  "service": {
-   "h2": "Wat je krijgt, laag per laag."
-  },
-  "groep": {
+   "label": "Voorbeeld: een website voor jouw zaak, uit elkaar gehaald in acht lagen. Bij elke laag staat of ze in de gratis website zit, in Online groeien of apart.",
+   "naam": "Jouw zaak",
    "erin": "je website zit erin"
   },
+  "site": {
+   "naam": "Jouw zaak",
+   "adres": "jouwzaak.be",
+   "home": "Home",
+   "menu": [
+    "Aanbod",
+    "Over ons",
+    "Contact"
+   ],
+   "eyebrow": "Jouw vak, jouw gemeente",
+   "kop": "Jouw zaak, online.",
+   "knop": "Boek een afspraak",
+   "agenda": "Kies een moment",
+   "dagen": [
+    "ma",
+    "di",
+    "wo",
+    "do",
+    "vr"
+   ],
+   "google": "Jouw vak in jouw gemeente",
+   "acties": [
+    "Website",
+    "Route",
+    "Bellen",
+    "Afspraak"
+   ],
+   "mails": [
+    "Bevestiging",
+    "Herinnering",
+    "Reviewverzoek"
+   ],
+   "beheer": [
+    "Hosting",
+    "Beheer",
+    "Aanpassingen"
+   ]
+  },
+  "apart": "Apart",
   "lagen": [
    {
-    "id": "beheer",
+    "id": "domein",
+    "naam": "Domeinnaam",
+    "pakket": "apart",
+    "zin": "Je eigen adres op het internet, zoals jouwzaak.be. Die betaal je apart, bij welk pakket ook."
+   },
+   {
+    "id": "hosting",
     "naam": "Hosting en beheer",
     "pakket": "gratis",
-    "zin": "Wij zetten je site online op je eigen domeinnaam en passen hem aan als er iets verandert in je zaak."
+    "zin": "Wij zetten je site online en houden hem bij. Verandert er iets in je zaak, dan passen we het aan."
    },
    {
     "id": "ontwerp",
     "naam": "Ontwerp",
     "pakket": "gratis",
-    "zin": "De kleuren, vlakken en lettertypes van de kliniek zelf. Geen sjabloon met een ander logo."
+    "zin": "Kleuren, lettertypes en vlakken rond jouw zaak. Geen sjabloon met een ander logo."
    },
    {
-    "id": "beelden",
-    "naam": "Beelden",
+    "id": "fotos",
+    "naam": "Foto's",
     "pakket": "gratis",
-    "zin": "Foto's van de arts en van de praktijk, zodat je ziet bij wie je binnenstapt."
+    "zin": "Je eigen foto's van je zaak, op de juiste maat, zodat ze ook op de gsm snel laden."
    },
    {
-    "id": "tekst",
-    "naam": "Tekst",
+    "id": "teksten",
+    "naam": "Teksten",
     "pakket": "gratis",
-    "zin": "Geschreven voor patiënten en opgebouwd zodat Google hem goed kan lezen."
-   },
-   {
-    "id": "merk",
-    "naam": "Logo en menu",
-    "pakket": "gratis",
-    "zin": "Het logo, het menu en het telefoonnummer, bovenaan elke pagina."
+    "zin": "We schrijven ze rond wat jij vertelt, zodat een klant meteen snapt wat je doet en Google je site goed kan lezen."
    },
    {
     "id": "knop",
-    "naam": "Knop",
-    "pakket": "gratis",
-    "zin": "Eén duidelijke actie. Op de gsm staat ze meteen onder de tekst, waar je duim al is."
-   },
-   {
-    "id": "agenda",
-    "naam": "Agenda",
+    "naam": "Boekknop en agenda",
     "pakket": "groeien",
-    "zin": "De agenda van ons platform, achter de knop. Patiënten kiezen zelf een moment, zonder te bellen."
+    "zin": "Eén duidelijke knop met de agenda van ons platform erachter. Klanten kiezen zelf een moment, zonder te bellen."
    },
    {
     "id": "google",
@@ -87,31 +94,10 @@
     "zin": "Een bevestiging, een herinnering en na de afspraak een reviewverzoek, vanzelf en per e-mail."
    }
   ],
-  "kaart": {
-   "agenda_titel": "Kies een moment",
-   "dagen": [
-    "ma",
-    "di",
-    "wo",
-    "do",
-    "vr"
-   ],
-   "google_acties": [
-    "Website",
-    "Route",
-    "Bellen",
-    "Afspraak"
-   ],
-   "mails": [
-    "Bevestiging",
-    "Herinnering",
-    "Reviewverzoek"
-   ],
-   "beheer": [
-    "clinic3d.be",
-    "hosting",
-    "aanpassingen"
-   ]
+  "service": {
+   "h2": "Wat je krijgt, laag per laag.",
+   "intro": "Vier lagen zitten in de gratis website. Drie komen erbij in Online groeien, en daar zit je website ook in. Alleen je domeinnaam betaal je apart.",
+   "twijfel": "Twijfel je welke lagen jij nodig hebt? In de gratis demo overlopen we ze samen, laag per laag."
   },
   "prijs": {
    "ook": "ook in de gratis website",
@@ -121,7 +107,6 @@
    "agenda_knop": "Open onze agenda"
   },
   "meer": {
-   "lagen": "Elke laag uitgelegd",
    "stappen": "Wat wij doen en wat jij doet, per stap",
    "vergelijk": "Bekijk de drie naast elkaar"
   },
@@ -134,9 +119,6 @@
   "stappen": {
    "wij": "Wij",
    "jij": "Jij"
-  },
-  "slot": {
-   "alt": "De startpagina van Clinic3D, weer in elkaar"
   }
  }
 }

@@ -1,49 +1,47 @@
-# Ontwerp F: "In de hand" (ronde 2, duwt ontwerp B "Op duimhoogte" veel verder).
+# Ontwerp F: "De reuzengsm" (ronde 3).
 #
-# Ideezin: je klant boekt op de gsm, met zijn duim; hier houd je de sites die we bouwden zelf in je hand,
-# met de boekknop op de plaats waar we hem gemeten hebben.
+# Ideezin: één reusachtige gsm met de website van jouw zaak erop, en het moment waar het om draait: je klant
+# tikt met zijn duim op de boekknop, kiest een moment en krijgt de bevestiging.
 #
-# Het ene bewegende object is één reusachtige gsm in CSS 3D in het eerste scherm (op de computer groter dan
-# het venster), zwevend in diepte met een echte schaduw. Hij draait mee met de muis en op een gsm met slepen.
-# Op het scherm staat het eerste scherm van een echte klantensite (390 x 844, 6/11/2026), met de gemeten
-# boekknop omkaderd en de meting in een klein label dat boven het scherm zweeft. De bezoeker tikt of veegt om
-# van zaak te wisselen; de kleur van die zaak kleurt het licht in de scène. Het scherm scrolt nooit vanzelf.
-# Zonder JS en met minder beweging: de gsm staat stil in zijn eindstand, met Amakhosi en de meting erop.
+# Het ene bewegende object is één reusachtige gsm in CSS 3D over de volle hoogte van het eerste scherm, zwevend in
+# diepte met een echte schaduw. Hij draait mee met de muis en op een gsm met slepen. Op het scherm staat geen
+# klantensite maar een fictieve demo, "Jouw zaak", in de huisstijl van EM Launchpad en zichtbaar gemarkeerd als
+# "Voorbeeld". Een duim tikt op de boekknop (op duimhoogte), er schuift een kiezer met momenten open, de duim kiest
+# een moment en bovenaan verschijnt de bevestiging. Dat speelt traag in een lus (pauzeerbaar); de bezoeker kan zelf
+# tikken. Zonder JS en met minder beweging staat de gsm stil in de eindstand: kiezer open, moment gekozen, bevestigd.
+#
+# Onder de hero: de bescheiden carousel "Echt werk" (#werk). De gemeten boekknop van drie echte klantensites staat
+# lager, klein, als bewijs (#duim).
 import html, io, json, os
 
-PREFIX, CSS, JS, V, FILE = 'wf', 'websites-f.css', 'websites-f.js', '20261208f', 'websites-f'
-MONO_PRELOAD = True          # koppen en labels in JetBrains Mono
+PREFIX, CSS, JS, V, FILE = 'wf', 'websites-f.css', 'websites-f.js', '20261208g', 'websites-f'
+MONO_PRELOAD = True          # koppen, labels en de demo in JetBrains Mono
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITES = os.path.join(HERE, '..', '..', 'sites.json')
 
-# De drie gemeten sites op de gsm (geen 't Kleinhof: daar kan je sinds 7/11 niet meer online reserveren).
+# De drie gemeten sites in #duim (geen 't Kleinhof: daar kan je sinds 7/11 niet meer online reserveren).
 GEMETEN = ('amakhosi', 'clinic3d', 'bambine')
-TWEEDE = {'clinic3d': 0}     # tweede boekknop in de balk bovenaan (index in de knoppen van sites.json)
 VERWACHT = {'amakhosi': 64.5, 'clinic3d': 44.18, 'bambine': 56.38}
 GSM_W, GSM_H = 390, 844
-# Licht in de scène, uit de huisstijl van elke zaak (gedempt): amber, room, oudroze.
 LICHT = {'amakhosi': '#c2541c', 'clinic3d': '#c9a675', 'bambine': '#b0807a'}
-# Licht achter de gsm's in #werk, idem.
-KLEUR = {'amakhosi': '#b4561a', 'clinic3d': '#b89464', 'bambine': '#a8807a', 'madelyn': '#b3261e',
-         'kleinhof': '#77864a', 'mett-u': '#4f9d4d'}
 RANDEN = 3                   # lagen die samen de zijkant van de gsm vormen
+
+# De boekknop van de demo, in % van het scherm (390 x 844): zelfde maten als .wf-d-knop in websites-f.css
+# (left 20, top 466, width 350, height 56 in schermeenheden).
+KNOP = {'x': 5.128, 'y': 55.213, 'w': 89.744, 'h': 6.635}
+DAG, UUR = 1, 1              # de eindstand: dinsdag, het tweede moment
+
+KAL = ('<svg aria-hidden="true" class="wf-d-kal" focusable="false" viewBox="0 0 20 20"><rect height="13" rx="2.5" width="15" x="2.5" y="4.5"></rect>'
+       '<path d="M2.5 8.5h15M6.5 2.5v4M13.5 2.5v4"></path></svg>')
+PIJL = ('<svg aria-hidden="true" class="wf-pijl" focusable="false" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>')
+VINK = '<svg aria-hidden="true" class="wf-d-vink" focusable="false" viewBox="0 0 20 20"><path d="M5 10.5l3.2 3.2L15 6.8"></path></svg>'
 
 
 def shot(sid):
-    """Het eerste scherm van 6/11/2026 (assets/werk/websites/), met een tussenmaat van 560 px (assets/websites-f/)."""
+    """Het eerste scherm van 6/11/2026 (assets/werk/websites/), klein in #duim."""
     b = 'assets/werk/websites/%s-gsm-' % sid
-    return b + '780.webp', [(b + '390.webp', '390w'), ('assets/websites-f/%s-scherm-560.webp' % sid, '560w'), (b + '780.webp', '780w')]
-
-
-SIZES = '(max-width: 560px) 232px, (max-width: 980px) 290px, 460px'
-
-
-def preload(L, lang, pre):
-    """Het eerste scherm van Amakhosi op de grote gsm is het LCP-beeld."""
-    src, ss = shot('amakhosi')
-    return ('<link as="image" fetchpriority="high" href="%s%s" imagesizes="%s" imagesrcset="%s" rel="preload" type="image/webp"/>'
-            % (pre, src, SIZES, ', '.join('%s%s %s' % (pre, s, d) for s, d in ss)))
+    return b + '390.webp', [(b + '390.webp', '390w'), (b + '780.webp', '780w')]
 
 
 def esc(s):
@@ -60,11 +58,11 @@ def getal(v, lang, dec=1):
 
 
 def pct(v, lang):
-    return getal(v, lang) + (' %' if lang == 'fr' else '%')
+    return getal(v, lang) + (' %' if lang == 'fr' else '%')
 
 
 def meting(lang):
-    """Leest de gemeten vakken uit sites.json en geeft per site de boekknop (en een eventuele tweede)."""
+    """Leest de gemeten vakken uit sites.json en geeft per site de boekknop."""
     S = json.load(io.open(SITES, encoding='utf-8'))['sites']
     out = []
     for sid in GEMETEN:
@@ -75,10 +73,7 @@ def meting(lang):
         knoppen = [b for b in gsm if b['k'] == 'knop']
         k = next(b for b in knoppen if b['y'] >= bar['y'] + bar['h'])   # eerste knop onder de balk
         assert abs(k['y'] - VERWACHT[sid]) < 0.01, 'sites.json: boekknop van %s staat niet meer op %s' % (sid, VERWACHT[sid])
-        k2 = knoppen[TWEEDE[sid]] if sid in TWEEDE else None
-        if k2:
-            assert k2['y'] < bar['y'] + bar['h'], 'tweede knop van %s ligt niet in de balk' % sid
-        out.append({'id': sid, 'k': k, 'k2': k2, 'pct': pct(k['y'], lang), 'px': '%d px' % round(k['y'] * GSM_H / 100)})
+        out.append({'id': sid, 'k': k, 'pct': pct(k['y'], lang)})
     return out
 
 
@@ -86,31 +81,64 @@ def vak(b, pre='--'):
     return '%sx:%s;%sy:%s;%sw:%s;%sh:%s' % (pre, b['x'], pre, b['y'], pre, b['w'], pre, b['h'])
 
 
-def gsm_kader(inhoud, cls):
-    """Eenvoudige gsm (zonder diepte) voor de kleinere toestellen lager op de pagina."""
-    return '<div class="wf-mini %s"><div class="wf-mini-scherm">%s</div></div>' % (cls, inhoud)
+def demo(L):
+    """De website van "Jouw zaak" op de grote gsm. Zonder JS: de eindstand (kiezer open, moment gekozen, bevestigd).
+    De knoppen zijn spans; websites-f.js maakt er knoppen van (zonder JS doen ze niets en zien ze er niet zo uit)."""
+    D, ex = L['x']['demo'], L['ui']['example']
+    tag = '<span class="wf-d-tag">%s</span>' % esc(ex)
+    wanneer = D['wanneer'].replace('{dag}', D['dagen_lang'][DAG]).replace('{uur}', D['uren'][UUR])
+    o = ['<div class="wf-demo" data-demo="" data-lees-kies="%s" data-lees-ok="%s">' % (attr(D['lees_kies']), attr(D['lees_ok']))]
+    # ---- de site
+    o.append('<div class="wf-d-site">')
+    o.append('<div class="wf-d-kop"><i aria-hidden="true" class="wf-d-merk"></i><span class="wf-d-naam">%s</span>%s'
+             '<i aria-hidden="true" class="wf-d-menu"></i></div>' % (esc(D['zaak']), tag))
+    o.append('<div class="wf-d-beeld"><i aria-hidden="true" class="wf-d-zon"></i><i aria-hidden="true" class="wf-d-heuvel"></i>'
+             '<span class="wf-d-beeld-t">%s</span></div>' % esc(D['beeld']))
+    o.append('<p class="wf-d-boven">%s</p>' % esc(D['boven']))
+    o.append('<p class="wf-d-titel">%s</p>' % esc(D['kop']))
+    o.append('<p class="wf-d-tekst">%s</p>' % esc(D['tekst']))
+    o.append('<span class="wf-d-knop" data-d-knop="">%s<span>%s</span></span>' % (KAL, esc(D['knop'])))
+    o.append('<span class="wf-d-knop2">%s%s</span>' % (esc(D['knop2']), PIJL))
+    o.append('<div class="wf-d-wat"><p class="wf-d-wat-h">%s</p><ul class="wf-d-lijst">%s</ul></div>'
+             % (esc(D['wat']), ''.join('<li>%s%s</li>' % (esc(d), PIJL) for d in D['diensten'])))
+    # duimzone: een benadering, geen meting (rechterduim, draaipunt net onder de rechterbenedenhoek)
+    o.append('<svg aria-hidden="true" class="wf-zone" focusable="false" preserveAspectRatio="none" viewBox="0 0 390 844">'
+             '<circle class="wf-zone-rand" cx="380" cy="905" r="470"></circle></svg>')
+    o.append('</div>')
+    o.append('<i aria-hidden="true" class="wf-d-dim" data-d-dicht=""></i>')
+    # ---- de kiezer
+    o.append('<div class="wf-d-blad">')
+    o.append('<i aria-hidden="true" class="wf-d-greep"></i>')
+    o.append('<div class="wf-d-blad-kop"><p class="wf-d-kies">%s</p>%s</div>' % (esc(D['kies']), tag))
+    o.append('<div class="wf-d-dagen">%s</div>' % ''.join(
+        '<span class="wf-d-dag%s" data-d-dag="%s">%s</span>' % (' is-aan' if i == DAG else '', attr(D['dagen_lang'][i]), esc(d))
+        for i, d in enumerate(D['dagen'])))
+    o.append('<div class="wf-d-uren">%s</div>' % ''.join(
+        '<span class="wf-d-uur%s" data-d-uur="">%s</span>' % (' is-aan' if i == UUR else '', esc(u)) for i, u in enumerate(D['uren'])))
+    o.append('</div>')
+    # ---- de bevestiging
+    o.append('<div class="wf-d-toast">%s<div class="wf-d-toast-t"><p class="wf-d-ok">%s</p>'
+             '<p class="wf-d-wanneer" data-wanneer="%s">%s</p><p class="wf-d-mail">%s</p></div>%s'
+             '<span class="wf-d-opnieuw" data-d-opnieuw="" hidden="">%s</span></div>'
+             % (VINK, esc(D['ok']), attr(D['wanneer']), esc(wanneer), esc(D['mail']), tag, esc(D['opnieuw'])))
+    # ---- de duim (alleen met JS in beweging)
+    o.append('<i aria-hidden="true" class="wf-d-duim"><i class="wf-d-rimpel"></i></i>')
+    o.append('<span aria-live="polite" class="wf-sr" data-d-lees=""></span>')
+    o.append('</div>')
+    return ''.join(o)
 
 
 def body(L, lang, H):
     X = L['x']
-    G, M = X['gsm'], X['meet']
+    D, M = X['demo'], X['meet']
     md = H.md
-    pre = H.pre
     items = {w['id']: w for w in L['werk']['items']}
     meet = meting(lang)
     hero = L['hero']
     o = []
 
-    def lees(m):
-        n = items[m['id']]['naam']
-        return G['lees'].replace('{naam}', n).replace('{px}', m['px']).replace('{pct}', m['pct']) + ' ' + G['waar'][m['id']]
-
-    # ================================================================ 1. het eerste scherm: de gsm in de hand
-    eerst = meet[0]
-    w0 = items[eerst['id']]
-    src, srcset = shot(eerst['id'])
-    o.append('<section aria-labelledby="wf-h1" class="wf-hero" data-hero="" style="--licht:%s">' % LICHT[eerst['id']])
-
+    # ================================================================ 1. het eerste scherm: de reuzengsm met de demo
+    o.append('<section aria-labelledby="wf-h1" class="wf-hero" data-hero="">')
     o.append('<div class="wf-eerste"><div class="wf-links">')
     # ---- de tekst: rustig, linksonder op de computer, onder de gsm op een gsm
     o.append('<div class="wf-tekst">')
@@ -118,84 +146,79 @@ def body(L, lang, H):
              '<span aria-current="page">%s</span></nav>'
              % (attr(L['ui']['crumb_label']), H.a('Diensten', L['crumbs'][1]), esc(L['crumbs'][2])))
     o.append('<h1 class="wf-h1" id="wf-h1">%s</h1>' % esc(hero['h1']))
-    # de prijs meteen in het eerste scherm (uit de gedeelde teksten van de gratis website)
     gw = L['prijs']['gratis']
     o.append('<p class="wf-prijsregel"><b>%s</b> %s, %s</p>' % (esc(gw['prijs']), esc(gw['prijs_sub']), esc(gw['jaar'])))
     o.append('<div class="wf-acties">%s<a class="wf-btn wf-btn-twee" href="#werk">%s</a></div>'
              % (H.book(hero['cta'], 'wf-btn wf-btn-hoofd'), esc(hero['cta2'])))
     o.append('<p class="wf-noot">%s</p>' % esc(hero['cta_note']))
     o.append('</div>')
-
-    # ---- kiezen: zonder JS verborgen (de gsm staat dan stil op Amakhosi)
+    # ---- pauze en uitleg: zonder JS verborgen (de gsm staat dan stil in de eindstand)
     o.append('<div class="wf-bediening" hidden="">')
-    o.append('<p class="wf-op">%s</p>' % esc(G['op']))
-    o.append('<div aria-label="%s" class="wf-kies" role="group">' % attr(G['kies']))
-    for i, m in enumerate(meet):
-        w = items[m['id']]
-        s, ss = shot(m['id'])
-        data = {'id': m['id'], 'src': pre + s, 'srcset': ', '.join('%s%s %s' % (pre, a, d) for a, d in ss),
-                'alt': G['alt'].replace('{naam}', w['naam']), 'naam': w['naam'], 'plaats': w['zaak'] + ', ' + w['gemeente'],
-                'k': [m['k'][c] for c in 'xywh'], 'k2': [m['k2'][c] for c in 'xywh'] if m['k2'] else None,
-                'klein': pre + ss[0][0], 'pct': m['pct'], 'licht': LICHT[m['id']], 'lees': lees(m)}
-        o.append('<button aria-pressed="%s" class="wf-kies-b" data-m="%s" type="button">'
-                 '<span class="wf-kies-naam">%s</span><span class="wf-kies-pct">%s</span></button>'
-                 % ('true' if i == 0 else 'false', attr(json.dumps(data, ensure_ascii=False, separators=(',', ':'))),
-                    esc(w['naam']), esc(m['pct'])))
-    o.append('</div>')
-    o.append('<button aria-pressed="false" class="wf-pauze" data-pauze="%s" data-speel="%s" hidden="" type="button">'
+    o.append('<button aria-pressed="false" class="wf-pauze" data-pauze="%s" data-speel="%s" type="button">'
              '<i aria-hidden="true" class="wf-pauze-i"></i><span class="wf-pauze-t">%s</span></button>'
              % (attr(L['ui']['pause']), attr(L['ui']['play']), esc(L['ui']['pause'])))
-    o.append('<p class="wf-hint">%s</p>' % esc(G['hint']))
+    o.append('<p class="wf-hint">%s</p>' % esc(D['hint']))
     o.append('</div>')
     o.append('</div>')   # .wf-links
-    # ---- de scène: licht, twee gsm's in de diepte, de grote gsm
-    o.append('<figure class="wf-scene" data-gsm="" style="%s">' % vak(eerst['k']))
+    # ---- de scène: licht, de grote gsm met de demo
+    o.append('<figure class="wf-scene" data-gsm="" style="%s">' % vak(KNOP))
     o.append('<div class="wf-buhne">')
     o.append('<i aria-hidden="true" class="wf-licht"></i>')
-    for i in (1, 2):
-        o.append('<div aria-hidden="true" class="wf-ver wf-ver-%d" hidden=""><div class="wf-ver-gsm"><div class="wf-ver-scherm"></div></div></div>' % i)
     o.append('<div class="wf-toestel"><div class="wf-gsm">')
     o.append('<i aria-hidden="true" class="wf-schaduw"></i><i aria-hidden="true" class="wf-rug"></i>')
     o.append(''.join('<i aria-hidden="true" class="wf-rand" style="--i:%d"></i>' % i for i in range(1, RANDEN + 1)))
     o.append('<div class="wf-voor"><div class="wf-scherm">')
-    o.append(H.img(src, GSM_W, GSM_H, alt=G['alt'].replace('{naam}', w0['naam']), cls='wf-shot', eager=True,
-                   srcset=srcset, sizes=SIZES))
-    # duimzone: een benadering, geen meting (rechterduim, draaipunt net onder de rechterbenedenhoek)
-    o.append('<svg aria-hidden="true" class="wf-zone" focusable="false" preserveAspectRatio="none" viewBox="0 0 390 844">'
-             '<defs><pattern height="10" id="wf-arcering" patternTransform="rotate(40)" patternUnits="userSpaceOnUse" width="10">'
-             '<line class="wf-arc-lijn" x1="0" x2="0" y1="0" y2="10"></line></pattern></defs>'
-             '<path class="wf-zone-vlak" d="M-128 900a500 500 0 1 0 1000 0a500 500 0 1 0 -1000 0zM252 900a120 120 0 1 0 240 0a120 120 0 1 0 -240 0z" fill-rule="evenodd"></path>'
-             '<circle class="wf-zone-rand" cx="372" cy="900" r="500"></circle></svg>')
-    k2 = eerst['k2']
-    o.append('<i aria-hidden="true" class="wf-vak"></i>')
-    o.append('<i aria-hidden="true" class="wf-vak wf-vak-2"%s style="%s"></i>'
-             % ('' if k2 else ' hidden=""', vak(k2, '--k') if k2 else '--kx:0;--ky:0;--kw:0;--kh:0'))
+    o.append(demo(L))
     o.append('<i aria-hidden="true" class="wf-glans"></i>')
     o.append('</div></div>')
-    # de meetlijn op de hoogte van de knop, en het label dat boven het scherm zweeft
+    # de lijn op de hoogte van de knop, en het label dat naast de gsm zweeft
     o.append('<i aria-hidden="true" class="wf-lijn"></i><i aria-hidden="true" class="wf-poot"></i>')
-    o.append('<p aria-hidden="true" class="wf-label"><span class="wf-label-k">%s</span><span class="wf-label-pct">%s</span>'
-             '<span class="wf-label-van">%s</span></p>' % (esc(G['knop']), esc(eerst['pct']), esc(G['van'])))
+    o.append('<p aria-hidden="true" class="wf-label"><span class="wf-label-k">%s</span><span class="wf-label-t">%s</span></p>'
+             % (esc(D['label_k']), esc(D['label_t'])))
     o.append('</div></div>')   # .wf-gsm, .wf-toestel
     o.append('</div>')         # .wf-buhne
-    # legende: welke zaak, wat de zone is, wanneer gemeten
-    o.append('<figcaption class="wf-legende"><span class="wf-sr">%s. </span>'
-             '<span class="wf-leg-zaak"><b class="wf-leg-naam">%s</b> <span class="wf-leg-plaats">%s, %s</span></span>'
-             '<span class="wf-leg-r wf-leg-knop">%s</span>'
-             '<span class="wf-leg-r wf-leg-2"%s>%s</span>'
-             '<span class="wf-leg-r wf-leg-zone">%s</span>'
-             '<span class="wf-leg-r wf-leg-maat">%s</span>'
-             '<span aria-live="polite" class="wf-sr wf-lees">%s</span></figcaption>'
-             % (esc(G['titel']), esc(w0['naam']), esc(w0['zaak']), esc(w0['gemeente']),
-                esc(G['knop']), '' if k2 else ' hidden=""', esc(G['knop2']), esc(G['zone']), esc(G['maat']), esc(lees(eerst))))
+    # legende: dat het een voorbeeld is, de drie momenten, en in welk pakket online afspraken zitten
+    o.append('<figcaption class="wf-legende"><p class="wf-leg-kop"><span class="wf-leg-tag">%s</span> <span class="wf-leg-zaak">%s</span></p>'
+             '<p class="wf-leg-titel">%s</p><ul class="wf-leg-stappen">%s</ul><p class="wf-leg-pakket">%s</p></figcaption>'
+             % (esc(L['ui']['example']), esc(D['zaak']), esc(D['titel']),
+                ''.join('<li class="wf-leg-stap"><i aria-hidden="true" class="wf-leg-i wf-leg-i-%d"></i>%s</li>' % (i + 1, esc(s))
+                        for i, s in enumerate(D['stappen'])), esc(D['pakket'])))
     o.append('</figure>')
-
     o.append('</div>')   # .wf-eerste
     # ---- de lede: net onder het eerste scherm, groot en rustig
     o.append('<div class="wf-w wf-lede-band"><p class="wf-lede" data-lede="">%s</p></div>' % md(hero['lede']))
     o.append('</section>')
 
-    # ================================================================ 2. op duimhoogte: drie grote cijfers
+    # ================================================================ 2. echt werk: de bescheiden carousel
+    W = L['werk']
+    C = W['carousel']
+    o.append('<section aria-labelledby="wf-werk-h" class="wf-car" data-car="" id="werk">')
+    o.append('<div class="wf-w wf-car-kop"><div class="wf-car-kop-t"><p class="wf-car-label">%s</p>'
+             '<h2 class="wf-h2" id="wf-werk-h">%s</h2><p class="wf-p wf-car-lede">%s</p><p class="wf-p wf-car-intro">%s</p></div>'
+             % (esc(C['label']), esc(W['h2']), esc(C['lede']), md(W['intro'])))
+    o.append('<div class="wf-car-rechts"><button aria-pressed="false" class="wf-pauze wf-car-pauze" data-pauze="%s" data-speel="%s" hidden="" type="button">'
+             '<i aria-hidden="true" class="wf-pauze-i"></i><span class="wf-pauze-t">%s</span></button>%s</div></div>'
+             % (attr(L['ui']['pause']), attr(L['ui']['play']), esc(L['ui']['pause']),
+                H.a('Portfolio', C['alle'], cls='wf-car-alle')))
+    o.append('<div aria-label="%s" class="wf-car-baan" data-car-baan="" role="region" tabindex="0"><ul class="wf-car-rij" data-car-rij="">'
+             % attr(X['werk']['rij']))
+    for w in W['items']:
+        kaart = w['kaart'].replace('assets/werk/websites/', 'assets/websites-f/').replace('-960.webp', '-480.webp')
+        gsm = 'assets/websites-f/%s-gsm-300.webp' % w['id']
+        o.append('<li class="wf-car-kaart"><div class="wf-car-toestel">'
+                 '<span class="wf-car-laptop">%s</span><span class="wf-car-gsm">%s</span></div>'
+                 % (H.img(kaart, 480, 300, alt=X['werk']['alt'].replace('{domein}', w['domein']), cls='wf-car-img',
+                          srcset=[(kaart, '480w'), (w['kaart'], '960w')], sizes='(max-width: 560px) 54vw, 250px'),
+                    H.img(gsm, 300, 649, alt='', cls='wf-car-img')))
+        o.append('<div class="wf-car-t"><h3 class="wf-car-naam">%s</h3><p class="wf-car-plaats">%s, %s</p>'
+                 '<p class="wf-car-wat">%s</p><p class="wf-car-links">%s%s</p></div></li>'
+                 % (esc(w['naam']), esc(w['zaak']), esc(w['gemeente']), esc(' · '.join(w['gebouwd'])),
+                    H.a(w['portfolio'], esc(C['case']) + PIJL, cls='wf-car-case', raw=True),
+                    H.a(w['href'], w['domein'], cls='wf-car-dom')))
+    o.append('</ul></div>')
+    o.append('</section>')
+
+    # ================================================================ 3. op duimhoogte: de gemeten boekknop, klein
     o.append('<section aria-labelledby="wf-duim-h" class="wf-sec wf-duim" id="duim"><div class="wf-w">')
     o.append('<div class="wf-kop"><h2 class="wf-h2" id="wf-duim-h">%s</h2><p class="wf-p">%s</p></div>' % (esc(M['h2']), md(M['kort'])))
     o.append('<ol class="wf-drie">')
@@ -205,7 +228,7 @@ def body(L, lang, H):
         o.append('<li class="wf-cijfer" style="%s;--licht:%s">' % (vak(m['k']), LICHT[m['id']]))
         o.append('<div aria-hidden="true" class="wf-cijfer-gsm"><div class="wf-cijfer-scherm">%s<i class="wf-cijfer-vak"></i></div>'
                  '<i class="wf-cijfer-lijn"></i></div>'
-                 % H.img(s, GSM_W, GSM_H, alt='', cls='wf-cijfer-img', srcset=ss, sizes='150px'))
+                 % H.img(s, GSM_W, GSM_H, alt='', cls='wf-cijfer-img', srcset=ss, sizes='110px'))
         o.append('<p class="wf-cijfer-t"><span class="wf-cijfer-n">%s</span><span class="wf-cijfer-l">%s</span>'
                  '<span class="wf-cijfer-zaak"><b>%s</b>, %s, %s</span></p>'
                  % (esc(m['pct']), esc(M['onder']), esc(w['naam']), esc(w['zaak']), esc(w['gemeente'])))
@@ -216,23 +239,6 @@ def body(L, lang, H):
              '<h3 class="wf-h3">%s</h3><p class="wf-p">%s</p></div></details>'
              % (esc(M['meer']), md(M['tekst']), esc(M['noot']), esc(M['tweede']), md(M['zone']), esc(M['duim_h3']), md(M['duim'])))
     o.append('</div></section>')
-
-    # ================================================================ 3. werk: zes gsm's, groot
-    W = L['werk']
-    o.append('<section aria-labelledby="wf-werk-h" class="wf-sec wf-werk" id="werk"><div class="wf-w">')
-    o.append('<div class="wf-kop"><h2 class="wf-h2" id="wf-werk-h">%s</h2><p class="wf-p">%s</p></div>' % (esc(W['h2']), md(W['intro'])))
-    o.append('</div><ul class="wf-rij">')
-    for i, w in enumerate(W['items']):
-        b = 'assets/websites-f/%s-gsm-' % w['id']
-        img = H.img(b + '560.webp', 560, 1212, alt=w['naam'] + ', ' + w['domein'], cls='wf-rij-img',
-                    srcset=[(b + '300.webp', '300w'), (b + '560.webp', '560w')],
-                    sizes='(max-width: 560px) 62vw, (max-width: 980px) 40vw, 250px')
-        o.append('<li class="wf-site" style="--kleur:%s">%s<div class="wf-site-t"><h3 class="wf-site-h">%s</h3>'
-                 '<p class="wf-site-plaats">%s, %s</p><p class="wf-site-wat">%s</p><p class="wf-site-links">%s%s</p></div></li>'
-                 % (KLEUR[w['id']], gsm_kader(img, 'wf-site-gsm'), esc(w['naam']), esc(w['zaak']), esc(w['gemeente']), md(w['wat']),
-                    H.a(w['href'], w['domein'], cls='wf-link'),
-                    H.a(w['portfolio'], L['ui']['portfolio_label'], cls='wf-link wf-link-stil')))
-    o.append('</ul><div class="wf-w"><div class="wf-acties">%s</div></div></section>' % H.a('Portfolio', W['more'], cls='wf-btn wf-btn-twee'))
 
     # ================================================================ 4. wat je krijgt en wat het kost
     P = L['prijs']
@@ -276,17 +282,16 @@ def body(L, lang, H):
                  % (esc(s['titel']), esc(s['duur']), esc(SL['wij']), md(s['wij']), esc(SL['jij']), md(s['jij'])))
     o.append('</div></details></div></section>')
 
-    # ================================================================ 6. bewijs: Clinic3D, de cijfers groot in goud
+    # ================================================================ 6. bewijs: Clinic3D, de cijfers in goud, het portret klein
     B = L['bewijs']
     o.append('<section aria-labelledby="wf-bewijs-h" class="wf-sec wf-bewijs" id="bewijs"><div class="wf-w">')
     o.append('<div class="wf-kop"><h2 class="wf-h2" id="wf-bewijs-h">%s</h2><p class="wf-p">%s</p></div>' % (esc(B['h2']), md(B['intro'])))
     o.append('<div class="wf-bewijs-in">')
-    o.append('<figure class="wf-citaat">%s<blockquote class="wf-citaat-q"><p>%s</p></blockquote>'
-             '<figcaption class="wf-citaat-b">%s</figcaption></figure>'
-             % (H.img('assets/video/interview-dr-kenis-poster.webp', 1280, 800, alt=X['bewijs']['alt'], cls='wf-citaat-img',
-                      srcset=[('assets/websites-f/kenis-800.webp', '800w'), ('assets/video/interview-dr-kenis-poster.webp', '1280w')],
-                      sizes='(max-width: 980px) 100vw, 640px'),
-                esc(B['citaat']), esc(B['bron'])))
+    o.append('<figure class="wf-citaat"><blockquote class="wf-citaat-q"><p>%s</p></blockquote>'
+             '<figcaption class="wf-citaat-b">%s<span>%s</span></figcaption></figure>'
+             % (esc(B['citaat']),
+                H.img('assets/websites-f/kenis-240.webp', 240, 240, alt=X['bewijs']['alt'], cls='wf-citaat-img'),
+                esc(B['bron'])))
     o.append('<ul class="wf-goud">%s</ul>' % ''.join(
         '<li><span class="wf-goud-n">%s</span><span class="wf-goud-l">%s</span></li>' % (esc(c['getal']), esc(c['label']))
         for c in B['cijfers']))
@@ -339,16 +344,15 @@ def body(L, lang, H):
                  % (esc(gr_['titel']), ''.join('<li>%s</li>' % H.a(l['href'], l['label']) for l in gr_['links'])))
     o.append('</div></div></section>')
 
-    # ================================================================ 11. slot: drie gsm's, de knop omkaderd
-    C = L['cta']
+    # ================================================================ 11. slot: de bevestiging van de demo, nog eens klein
+    CT = L['cta']
+    wanneer = D['wanneer'].replace('{dag}', D['dagen_lang'][DAG]).replace('{uur}', D['uren'][UUR])
     o.append('<section aria-labelledby="wf-cta-h" class="wf-sec wf-slot" id="contact"><div class="wf-w wf-slot-in">')
     o.append('<div class="wf-slot-t"><h2 class="wf-h2 wf-slot-h" id="wf-cta-h">%s</h2><p class="wf-p">%s</p>'
              '<div class="wf-acties">%s%s</div></div>'
-             % (esc(C['h2']), md(C['tekst']), H.book(C['knop'], 'wf-btn wf-btn-hoofd'), H.a(C['href2'], C['knop2'], cls='wf-btn wf-btn-twee')))
-    o.append('<div aria-hidden="true" class="wf-waaier">')
-    for i, m in enumerate(meet):
-        s, ss = shot(m['id'])
-        o.append(gsm_kader(H.img(s, GSM_W, GSM_H, alt='', cls='wf-waaier-img', srcset=ss, sizes='(max-width: 560px) 34vw, 210px')
-                           + '<i class="wf-waaier-vak" style="%s"></i>' % vak(m['k']), 'wf-waaier-gsm wf-waaier-%d' % (i + 1)))
-    o.append('</div></div></section>')
+             % (esc(CT['h2']), md(CT['tekst']), H.book(CT['knop'], 'wf-btn wf-btn-hoofd'), H.a(CT['href2'], CT['knop2'], cls='wf-btn wf-btn-twee')))
+    o.append('<div aria-hidden="true" class="wf-slot-toast">%s<div class="wf-d-toast-t"><p class="wf-d-ok">%s</p><p class="wf-d-wanneer">%s</p>'
+             '<p class="wf-d-mail">%s</p></div><span class="wf-d-tag">%s</span></div>'
+             % (VINK, esc(D['ok']), esc(wanneer), esc(D['mail']), esc(L['ui']['example'])))
+    o.append('</div></section>')
     return '\n'.join(o)

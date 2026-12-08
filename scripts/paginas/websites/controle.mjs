@@ -100,6 +100,22 @@ async function bekijk(x, lang) {
       const breed = [...document.querySelectorAll('main *')].filter((e) => { const b = e.getBoundingClientRect(); return b.width > 0 && b.right > d.clientWidth + 1; }).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + [...e.classList].join('.'));
       return { over, breed };
     });
+    // ronde 3: geen klantensites, klantnamen, logo's of beelden van klanten in het eerste scherm
+    r.klantBoven = r.klantBoven || {};
+    r.klantBoven[w] = await page.evaluate(() => {
+      const re = /amakhosi|clinic\s?3d|bambine|madelyn|kleinhof|mett-?u|dr\.? (sasha )?kenis/i;
+      const vh = innerHeight, uit = [];
+      for (const e of document.querySelectorAll('main *')) {
+        const b = e.getBoundingClientRect();
+        if (b.bottom <= 0 || b.top >= vh || b.width === 0 || b.height === 0) continue;
+        const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || +cs.opacity < 0.05) continue;
+        const eigen = [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ');
+        const src = e.currentSrc || e.getAttribute('src') || '';
+        const bg = cs.backgroundImage || '';
+        if (re.test(eigen) || re.test(e.getAttribute('alt') || '') || /assets\/(werk|logos-klanten|video\/interview)/.test(src + bg)) uit.push(e.tagName.toLowerCase() + ': ' + (eigen.trim() || e.getAttribute('alt') || src || bg).slice(0, 60));
+      }
+      return uit.slice(0, 5);
+    });
     const foto = FOTO && ((lang === 'nl' && (w === 1440 || w === 390)) || (lang !== 'nl' && w === 1440));
     if (foto) {
       const naam = `${x}-${lang}-${w}`;
@@ -202,6 +218,8 @@ for (const x of LIJST) {
     const hs = Object.entries(r.hscroll).filter(([, v]) => v.over > 0).map(([w, v]) => `${w}px +${v.over} ${v.breed.join(',')}`);
     const nj = Object.entries(r.nojs).filter(([, v]) => v.over > 0 || !v.h1 || v.onzichtbaar.length).map(([w, v]) => `${w}px over=${v.over} h1=${v.h1} onzichtbaar=${v.onzichtbaar.join(' | ')}`);
     const p = r.perf;
+    const kb = Object.entries(r.klantBoven || {}).filter(([, v]) => v.length).map(([w, v]) => `${w}px ${v.join(' | ')}`);
+    if (kb.length) console.log('   klant in eerste scherm:', kb.join('; '));
     console.log(`hscroll ${hs.length ? hs.join('; ') : 'geen'} | fouten ${r.fouten.length} | zonder JS ${nj.length ? nj.join('; ') : 'ok'} (faq ${r.nojs[390].faq}) | reduced loop ${r.reduced.loop.length} video ${r.reduced.video} | LCP ${p.lcp} ms (${p.lcpEl}) CLS ${p.cls}/${p.clsNaScroll} | ${p.verzoeken} verz., ${(p.totaal / 1024).toFixed(1)} kB, eigen JS ${(p.eigenJS / 1024).toFixed(1)} kB, alle JS ${(p.alleJS / 1024).toFixed(1)} kB, eigen CSS ${(p.eigenCSS / 1024).toFixed(1)} kB`);
     for (const f of r.fouten.slice(0, 5)) console.log('   fout:', f);
     if (r.reduced.loop.length) console.log('   loopt nog:', r.reduced.loop.join(', '));

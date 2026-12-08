@@ -1,13 +1,12 @@
-# Ontwerp E: maakt de kleine beelden voor de wand in de hero, uit de schermafbeeldingen in de repo.
+# Ontwerp E: maakt de kleine beelden voor de carousel "Echt werk" en het bewijsblok, uit de beelden in de repo.
 #
 #   python3 scripts/paginas/websites/ontwerpen/e/maak_beelden.py
 #
 # Bron: assets/werk/websites/kaart-*-960.webp (computer, 960 x 600) en assets/werk/*-gsm-780.webp (gsm, 780 x 1688),
 # schermafbeeldingen van de publieke klantensites (6/11/2026). Uit: assets/websites-e/ (webp, met vaste maten).
-#   <id>-desk-480.webp   480 x 300   computer, voor de wand
-#   <id>-desk-720.webp   720 x 450   computer, voor de wand op schermen met hoge dichtheid (de 960-versie is het origineel uit assets/werk/websites/)
-#   <id>-gsm-280.webp    280 x 606   gsm, voor de wand
-#   <id>-gsm-560.webp    560 x 1212  gsm, voor de wand op schermen met hoge dichtheid en voor #werk
+#   <id>-desk-480.webp      480 x 300   computer, de laptop op een kaart van de carousel
+#   <id>-gsm-280.webp       280 x 606   gsm, de gsm op een kaart van de carousel
+#   kenis-poster-480.webp   480 x 300   klein beeld bij het citaat (bron: assets/video/interview-dr-kenis-poster.webp)
 # Reproduceerbaar: zelfde bron geeft dezelfde bytes (Pillow, vaste kwaliteit, geen metadata).
 import os
 from PIL import Image
@@ -33,14 +32,14 @@ def main():
     for sid, f in DESK.items():
         im = Image.open(os.path.join(R, 'assets', 'werk', 'websites', f + '.webp')).convert('RGB')
         bewaar(im.resize((480, 300), Image.LANCZOS), sid + '-desk-480', 74)
-        bewaar(im.resize((720, 450), Image.LANCZOS), sid + '-desk-720', 70)
     for sid, f in GSM.items():
         im = Image.open(os.path.join(R, 'assets', 'werk', f + '.webp')).convert('RGB')
         # het eerste scherm (390 x 844) zonder de onderste rand: verhouding 280 x 606
         h = round(780 * 606 / 280)
         im = im.crop((0, 0, 780, min(h, im.height)))
         bewaar(im.resize((280, 606), Image.LANCZOS), sid + '-gsm-280', 72)
-        bewaar(im.resize((560, 1212), Image.LANCZOS), sid + '-gsm-560', 70)
+    im = Image.open(os.path.join(R, 'assets', 'video', 'interview-dr-kenis-poster.webp')).convert('RGB')
+    bewaar(im.resize((480, 300), Image.LANCZOS), 'kenis-poster-480', 74)
 
 
 if __name__ == '__main__':

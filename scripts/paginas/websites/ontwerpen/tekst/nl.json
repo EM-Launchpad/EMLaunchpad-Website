@@ -52,7 +52,12 @@
     "gsm": "assets/werk/amakhosi2-gsm-780.webp",
     "desk": "assets/werk/amakhosi2-desk-1440.webp",
     "wat": "Warm, donker en koninklijk, zoals de sauna zelf. De knop om te reserveren staat op de gsm meteen onder de tekst.",
-    "actie": "Reserveer uw moment"
+    "actie": "Reserveer uw moment",
+    "gebouwd": [
+     "Website",
+     "Online reserveren en betalen",
+     "Automatische mails"
+    ]
    },
    {
     "id": "clinic3d",
@@ -66,7 +71,12 @@
     "gsm": "assets/werk/clinic3d2-gsm-780.webp",
     "desk": "assets/werk/clinic3d-desk-1440.webp",
     "wat": "Rustig en verzorgd, met de arts zelf in beeld. Patiënten boeken hun afspraak online, zonder te bellen.",
-    "actie": "Boek je afspraak"
+    "actie": "Boek je afspraak",
+    "gebouwd": [
+     "Website",
+     "Online agenda",
+     "Automatische mails"
+    ]
    },
    {
     "id": "bambine",
@@ -80,7 +90,12 @@
     "gsm": "assets/werk/bambine-gsm-780.webp",
     "desk": "assets/werk/websites/bambine-desk-1440.webp",
     "wat": "Zacht en warm, voor ouders met een baby. Prijs, leeftijd en watertemperatuur staan meteen in het eerste scherm.",
-    "actie": "Reserveer jullie moment"
+    "actie": "Reserveer jullie moment",
+    "gebouwd": [
+     "Website",
+     "Boekingssysteem met add-ons",
+     "Digitale cadeaubon"
+    ]
    },
    {
     "id": "madelyn",
@@ -94,7 +109,12 @@
     "gsm": "assets/werk/madelyn-gsm-780.webp",
     "desk": "assets/werk/websites/kaart-madelyn-960.webp",
     "wat": "Stevig en rood, zoals een frituur hoort te zijn. Het menu en het telefoonnummer staan bovenaan, want daar komen mensen voor.",
-    "actie": "Bekijk het menu"
+    "actie": "Bekijk het menu",
+    "gebouwd": [
+     "Website",
+     "Menukaart",
+     "Groepen en dagtoerisme"
+    ]
    },
    {
     "id": "kleinhof",
@@ -108,7 +128,11 @@
     "gsm": "assets/werk/kleinhof2-gsm-780.webp",
     "desk": "assets/werk/kleinhof-desk-1440.webp",
     "wat": "Aards en rustig, met het veld van de boerderij zelf als eerste beeld. Een site die vertelt waar het eten vandaan komt.",
-    "actie": "Lees het verhaal"
+    "actie": "Lees het verhaal",
+    "gebouwd": [
+     "Website",
+     "Nieuwsbrief"
+    ]
    },
    {
     "id": "mett-u",
@@ -122,10 +146,21 @@
     "gsm": "assets/werk/mettu-gsm-780.webp",
     "desk": "assets/werk/mettu-desk-1440.webp",
     "wat": "Gebouwd in de paginabouwer van ons platform. De andere vijf bouwden we met de hand.",
-    "actie": "Lid worden of doneren"
+    "actie": "Lid worden of doneren",
+    "gebouwd": [
+     "Website",
+     "Automatische opvolging",
+     "CRM"
+    ]
    }
   ],
-  "more": "Alle zes in het portfolio"
+  "more": "Alle zes in het portfolio",
+  "carousel": {
+   "label": "Echt werk",
+   "lede": "Reviews hebben we nog niet. Wel zes zaken waar je zelf kunt binnenkijken.",
+   "alle": "Alle cases op Portfolio",
+   "case": "Case"
+  }
  },
  "prijs": {
   "h2": "Wat kost een website laten maken?",

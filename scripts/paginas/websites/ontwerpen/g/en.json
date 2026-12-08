@@ -1,94 +1,23 @@
 {
  "x": {
   "podium": {
-   "kop": "Clinic3D, Hasselt",
-   "wat": "Homepage, 6 November 2026",
-   "label": "The homepage of Clinic3D in nine layers: six for the free website, three for Online Growth",
-   "hint": "Scroll and it comes apart",
-   "bron": "Visit clinic3d.be"
-  },
-  "fasen": [
-   {
-    "k": "The real homepage",
-    "t": "This is the homepage we built for Clinic3D in Hasselt. We take it apart, so you can see what a website is made of."
-   },
-   {
-    "k": "Free website",
-    "t": "Six layers are your website, from the hosting to the button. We design and build them around your business, with no setup fee. After that you pay €100 a year, excl. VAT."
-   },
-   {
-    "k": "Online Growth",
-    "t": "Three layers turn a visitor into a customer: the calendar, your Google profile and the emails after an appointment. They come with Online Growth, and your website is included there too."
-   },
-   {
-    "k": "Two prices",
-    "t": "Slide the layers back together and you are left with two choices. Your website on its own, or your website with everything to win customers with it."
-   }
-  ],
-  "service": {
-   "h2": "What you get, layer by layer."
-  },
-  "groep": {
+   "label": "Example: a website for your business, taken apart in eight layers. Each layer shows whether it is in the free website, in Online Growth or paid separately.",
+   "naam": "Your business",
    "erin": "your website is included"
   },
-  "lagen": [
-   {
-    "id": "beheer",
-    "naam": "Hosting and management",
-    "pakket": "gratis",
-    "zin": "We put your site online on your own domain name and update it when something changes in your business."
-   },
-   {
-    "id": "ontwerp",
-    "naam": "Design",
-    "pakket": "gratis",
-    "zin": "The clinic's own colours, shapes and typefaces. Not a template with a different logo."
-   },
-   {
-    "id": "beelden",
-    "naam": "Images",
-    "pakket": "gratis",
-    "zin": "Photos of the doctor and the practice, so you see who you are about to visit."
-   },
-   {
-    "id": "tekst",
-    "naam": "Copy",
-    "pakket": "gratis",
-    "zin": "Written for patients and structured so that Google can read it well."
-   },
-   {
-    "id": "merk",
-    "naam": "Logo and menu",
-    "pakket": "gratis",
-    "zin": "The logo, the menu and the phone number, at the top of every page."
-   },
-   {
-    "id": "knop",
-    "naam": "Button",
-    "pakket": "gratis",
-    "zin": "One clear action. On a phone it sits right below the text, where your thumb already is."
-   },
-   {
-    "id": "agenda",
-    "naam": "Calendar",
-    "pakket": "groeien",
-    "zin": "The calendar of our platform, behind the button. Patients choose a time themselves, without calling."
-   },
-   {
-    "id": "google",
-    "naam": "Google profile",
-    "pakket": "groeien",
-    "zin": "We fill in your Google profile completely and keep it up to date, so people searching for you find you."
-   },
-   {
-    "id": "mails",
-    "naam": "Emails",
-    "pakket": "groeien",
-    "zin": "A confirmation, a reminder and, after the appointment, a review request, sent automatically by email."
-   }
-  ],
-  "kaart": {
-   "agenda_titel": "Choose a time",
+  "site": {
+   "naam": "Your business",
+   "adres": "yourbusiness.be",
+   "home": "Home",
+   "menu": [
+    "Services",
+    "About",
+    "Contact"
+   ],
+   "eyebrow": "Your trade, your town",
+   "kop": "Your business, online.",
+   "knop": "Book an appointment",
+   "agenda": "Pick a time",
    "dagen": [
     "Mon",
     "Tue",
@@ -96,7 +25,8 @@
     "Thu",
     "Fri"
    ],
-   "google_acties": [
+   "google": "Your trade in your town",
+   "acties": [
     "Website",
     "Directions",
     "Call",
@@ -108,10 +38,66 @@
     "Review request"
    ],
    "beheer": [
-    "clinic3d.be",
-    "hosting",
-    "updates"
+    "Hosting",
+    "Management",
+    "Changes"
    ]
+  },
+  "apart": "Separately",
+  "lagen": [
+   {
+    "id": "domein",
+    "naam": "Domain name",
+    "pakket": "apart",
+    "zin": "Your own address on the internet, such as yourbusiness.be. You pay for it separately, whichever package you choose."
+   },
+   {
+    "id": "hosting",
+    "naam": "Hosting and management",
+    "pakket": "gratis",
+    "zin": "We put your site online and look after it. If something changes in your business, we update it."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Design",
+    "pakket": "gratis",
+    "zin": "Colours, typefaces and shapes built around your business. Not a template with a different logo."
+   },
+   {
+    "id": "fotos",
+    "naam": "Photos",
+    "pakket": "gratis",
+    "zin": "Your own photos of your business, at the right size, so they load quickly on a phone too."
+   },
+   {
+    "id": "teksten",
+    "naam": "Copy",
+    "pakket": "gratis",
+    "zin": "We write it around what you tell us, so a customer understands straight away what you do and Google can read your site well."
+   },
+   {
+    "id": "knop",
+    "naam": "Booking button and calendar",
+    "pakket": "groeien",
+    "zin": "One clear button with the calendar of our platform behind it. Customers pick a time themselves, without calling."
+   },
+   {
+    "id": "google",
+    "naam": "Google profile",
+    "pakket": "groeien",
+    "zin": "We fill in your Google profile completely and keep it up to date, so people who search can find you."
+   },
+   {
+    "id": "mails",
+    "naam": "Emails",
+    "pakket": "groeien",
+    "zin": "A confirmation, a reminder and, after the appointment, a review request, sent automatically by email."
+   }
+  ],
+  "service": {
+   "h2": "What you get, layer by layer.",
+   "intro": "Four layers are in the free website. Three more come with Online Growth, and your website is included there too. Only your domain name is paid separately.",
+   "twijfel": "Not sure which layers you need? We go through them together in the free demo, layer by layer."
   },
   "prijs": {
    "ook": "also in the free website",
@@ -121,12 +107,11 @@
    "agenda_knop": "Open our calendar"
   },
   "meer": {
-   "lagen": "Each layer explained",
    "stappen": "What we do and what you do, step by step",
    "vergelijk": "See the three side by side"
   },
   "werk": {
-   "alt": "Homepage of"
+   "alt": "Home page of"
   },
   "bewijs": {
    "alt": "Dr Sasha Kenis of Clinic3D in his practice"
@@ -134,9 +119,6 @@
   "stappen": {
    "wij": "Us",
    "jij": "You"
-  },
-  "slot": {
-   "alt": "The homepage of Clinic3D, back in one piece"
   }
  }
 }

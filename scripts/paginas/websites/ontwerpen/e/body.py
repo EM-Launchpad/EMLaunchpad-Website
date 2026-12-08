@@ -1,57 +1,32 @@
-# Ontwerp E: "De wand".
+# Ontwerp E: "Op elk scherm".
 #
-# Ideezin: zes zaken, zes websites en geen twee die op elkaar lijken: je staat er middenin.
-# Bewijst: echt werk, geen sjabloon.
+# Ideezin: wij maken jouw website, en je ziet hem hier voor je ogen werken op een computer, een tablet en een gsm.
+# Bewijst: één site die zich echt herschikt (geen drie losse ontwerpen), met de boekknop die op de gsm onder je duim komt.
 #
-# Het ene bewegende object is de wand in de hero: twaalf schermafbeeldingen van de zes echte klantensites
-# (computer en gsm, 6/11/2026) die in 3D op verschillende afstanden hangen en het volle eerste scherm vullen.
-# De wand kantelt en verschuift mee met de muis (parallax), op de gsm sleep je hem opzij; op een Android-gsm
-# kantelt hij ook mee met het toestel (alleen als dat zonder toestemmingsvraag kan). Niets draait vanzelf.
-# Bij het scrollen schuift de wand uit elkaar en kom je in #werk, waar elke site groot hangt met een bordje.
-# Zonder JS en met minder beweging: dezelfde wand, stil, in de eindstand. De zes beelden die op de gsm niet
-# meteen in beeld zijn, laadt websites-e.js pas na `load` (zonder JS via <noscript>).
-import html, os
+# Het ene bewegende object is het toestel in de hero: een levend voorbeeld van de website van "Jouw zaak" (een fictieve
+# zaak, zichtbaar gemarkeerd met ui.example), in de huisstijl van EM Launchpad. Het is echte HTML met een echte
+# responsive lay-out (container queries op de breedte van de site). Je sleept aan de greep (of kiest Computer, Tablet,
+# Gsm) en de site herschikt zich live; het toestel kantelt licht mee. Zonder interactie wisselt het traag tussen de drie
+# formaten, met een pauzeknop; buiten beeld en in een verborgen tabblad staat het stil.
+# Zonder JS: het toestel staat stil als computer (de bediening is verborgen). Minder beweging: geen autoplay en geen
+# kanteling; slepen en de drie knoppen werken wel.
+# CLS: het toestel verandert alleen van breedte en hoogte vanuit een vaste linkerbovenhoek; alles wat daarbinnen van plaats
+# verandert, glijdt via een transform (websites-e.js), zodat geen element meer dan 2,4 px per beeld verspringt.
+#
+# Daaronder #werk: de bescheiden carousel "Echt werk" met de zes echte sites (klein, beelden pas na `load`).
+import html
 
-PREFIX, CSS, JS, V, FILE = 'we', 'websites-e.css', 'websites-e.js', '20261208e', 'websites-e'
-MONO_PRELOAD = True          # koppen en bordjes in JetBrains Mono
+PREFIX, CSS, JS, V, FILE = 'we', 'websites-e.css', 'websites-e.js', '20261208k', 'websites-e'
+MONO_PRELOAD = True          # H1, labels en het voorbeeld in JetBrains Mono
 
-# De wand. Eenheden: 1 = 1/1500 van de breedte van het scherm (of 1/950 van de hoogte, wat groter is; zie CSS).
-# sx, sy = waar het midden van het beeld op het scherm komt (ten opzichte van het midden van de wand, in rust);
-# z = diepte (positief = dichterbij); w = breedte; a = eigen draaiing (graden); k = hoe snel het beeld naar je
-# toe komt bij het scrollen; vroeg = laadt meteen (de andere laadt de JS na `load`).
-# De echte x en y volgen uit sx, sy en z met het perspectief P (zelfde waarde als in websites-e.css).
-P = 1150
-TEGELS = [
-    # id,        soort, computer: sx, sy, z, w, a               gsm: sx, sy, z, w, a                k,   vroeg
-    ('amakhosi', 'd', (-290, -128,   40, 500,   6),  (   0,  -60,   40, 470,   0),  .9, True),
-    ('kleinhof', 'g', (  50, -105,  210, 168,  -8),  ( 180,   25,  230, 150, -12), 1.3, True),
-    ('madelyn',  'd', ( 340, -255, -170, 420,  -8),  ( 350, -240, -200, 380, -20),  .7, False),
-    ('clinic3d', 'd', ( 430,  190,   20, 440, -12),  (-560,  130,   60, 420,  30), 1.0, False),
-    ('bambine',  'g', ( 705,  -45,  230, 176, -26),  ( 560,   90,   90, 160, -30), 1.2, False),
-    ('kleinhof', 'd', (-720, -250,  150, 400,  30),  ( 800, -140,    0, 400, -34),  .9, False),
-    ('bambine',  'd', (  60,  195, -380, 380,  -2),  (-350, -230, -220, 380,  20),  .5, False),
-    ('madelyn',  'g', ( 700,  330,  110, 160, -24),  (-790,  -60,    0, 160,  34),  .9, False),
-    ('mett-u',   'd', ( -40, -440, -580, 420,   0),  (   0, -360, -620, 380,   0),  .4, False),
-    ('clinic3d', 'g', (-980,   70,   60, 170,  30),  (-210,    5,  140, 150,  14),  .8, True),
-    ('amakhosi', 'g', (1000, -250,   30, 170, -30),  (  10,  330, -320, 150,   0),  .7, False),
-    ('mett-u',   'g', (-1240, -160, -60, 170,  34),  (1020,   60,  -60, 160, -36),  .6, False),
-]
-KLEUR = {'amakhosi': ('#452619', '#3e1e0f'), 'clinic3d': ('#ddd5c9', '#e5dacb'), 'bambine': ('#756861', '#76655b'),
-         'madelyn': ('#68644f', '#6c6156'), 'kleinhof': ('#c0be9b', '#c4c1a0'), 'mett-u': ('#88a585', '#70966b')}
-# lichtvlek van het scherm op de muur achter elke site in #werk (gedempte kleur uit de site zelf)
-LICHT = {'amakhosi': '199,92,38', 'clinic3d': '214,196,168', 'bambine': '196,160,120', 'madelyn': '200,60,48',
-         'kleinhof': '150,190,80', 'mett-u': '110,170,110'}
-# gebouwd in de paginabouwer van ons platform (de andere met de hand)
-PLATFORM = ('mett-u',)
-SIZES_D = '(max-width: 560px) 300px, 32vw'
-SIZES_G = '(max-width: 560px) 120px, 12vw'
+# beelden voor de carousel: kleine afgeleiden in assets/websites-e/ (maak_beelden.py)
+DESK = 'assets/websites-e/%s-desk-480.webp'
+GSM = 'assets/websites-e/%s-gsm-280.webp'
 
 
 def preload(L, lang, pre):
-    """Het grootste beeld in het eerste scherm: de computer van Amakhosi, in de maat die de browser kiest."""
-    return ('<link as="image" fetchpriority="high" href="%sassets/websites-e/amakhosi-desk-480.webp" imagesizes="%s" '
-            'imagesrcset="%sassets/websites-e/amakhosi-desk-480.webp 480w, %sassets/websites-e/amakhosi-desk-720.webp 720w, '
-            '%sassets/werk/websites/kaart-amakhosi2-960.webp 960w" rel="preload" type="image/webp"/>' % (pre, SIZES_D, pre, pre, pre))
+    """Geen LCP-beeld: het grootste element in het eerste scherm is tekst (de lede of het voorbeeld)."""
+    return ''
 
 
 def esc(s):
@@ -62,123 +37,113 @@ def attr(s):
     return html.escape(str(s), quote=True)
 
 
-def n(v):
-    return ('%.2f' % v).rstrip('0').rstrip('.')
+def laat(H, src, w, h, alt, cls):
+    """Beeld in de carousel: websites-e.js zet src pas na `load` en als de carousel in de buurt komt (budget);
+    zonder JS toont <noscript> het gewone beeld."""
+    return ('<img alt="" class="%s" data-alt="%s" data-src="%s%s" decoding="async" height="%d" width="%d"/>'
+            '<noscript><img alt="%s" class="%s" decoding="async" height="%d" loading="lazy" src="%s%s" width="%d"/></noscript>'
+            % (cls, attr(alt), H.pre, src, h, w, attr(alt), cls, h, H.pre, src, w))
 
 
-def desk_src(sid):
-    kaart = {'amakhosi': 'amakhosi2', 'clinic3d': 'clinic3d2', 'kleinhof': 'kleinhof2', 'mett-u': 'mettu'}.get(sid, sid)
-    return 'assets/websites-e/%s-desk-480.webp' % sid, 'assets/werk/websites/kaart-%s-960.webp' % kaart
+PIJL = ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+        'stroke-width="1.6" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>')
 
 
-def plaats(v, pre):
-    """CSS-variabelen voor één stand (computer of gsm): echte x en y uit de plaats op het scherm en de diepte."""
-    sx, sy, z, w, a = v
-    x, y = round(sx * (P - z) / P), round(sy * (P - z) / P)
-    f = max(0.0, min(0.6, -z / 650.0))            # mist: verder weg is donkerder
-    b = 1 if abs(a) <= 15 and z > -300 else 0     # bordje alleen bij beelden die naar je toe staan
-    return ('--%sx:%s;--%sy:%s;--%sz:%s;--%sw:%s;--%sa:%s;--%sf:%s;--%sb:%s'
-            % (pre, x, pre, y, pre, z, pre, w, pre, a, pre, n(f), pre, b))
+def hero(L, H):
+    X, hr, ui = L['x'], L['hero'], L['ui']
+    D = X['demo']
+    o = ['<section aria-labelledby="we-h1" class="we-hero" data-hero="">', '<div class="we-hero-in">']
+    # tekst links (eerst in de HTML)
+    o.append('<div class="we-tekst">')
+    o.append('<nav aria-label="%s" class="we-kruimel">%s<span aria-hidden="true" class="we-schuin">/</span>'
+             '<span aria-current="page">%s</span></nav>'
+             % (attr(ui['crumb_label']), H.a('Diensten', L['crumbs'][1]), esc(L['crumbs'][2])))
+    o.append('<h1 class="we-h1" id="we-h1">%s</h1>' % esc(hr['h1']))
+    o.append('<p class="we-lede" data-lede="">%s</p>' % H.md(hr['lede']))
+    o.append('<div class="we-acties">%s<a class="we-btn we-btn-twee" href="#werk">%s</a></div>'
+             % (H.book(hr['cta'], 'we-btn we-btn-hoofd'), esc(hr['cta2'])))
+    o.append('<p class="we-noot">%s</p>' % esc(hr['cta_note']))
+    o.append('</div>')
+
+    # het toestel
+    o.append('<div class="we-podium" data-podium="">')
+    o.append('<p class="we-sr" id="we-demo-uitleg">%s</p>' % esc(D['uitleg']))
+    o.append('<div class="we-ruimte" data-ruimte="">')
+    o.append('<div class="we-draai" data-draai="">')
+    o.append('<p aria-hidden="true" class="we-vb"><span class="we-vb-tag">%s</span><span class="we-vb-naam">%s</span></p>'
+             % (esc(ui['example']), esc(D['naam'])))
+    o.append('<div aria-hidden="true" class="we-schaduw" data-schaduw=""></div>')
+    o.append('<div aria-hidden="true" class="we-toestel" data-toestel="">')
+    o.append('<div class="we-band"><span class="we-adres">%s</span></div>' % esc(D['naam']))
+    o.append('<div class="we-site" data-site="">')
+    # elk blok is een kind van .we-site met alleen tekst (geen eigen kinderen): de JS laat de blokken glijden
+    o.append('<div class="we-s we-s-logo">%s</div>' % esc(D['naam']))
+    o.append('<div class="we-s we-s-nav">%s</div>' % '\u2003\u2003'.join(esc(n) for n in D['nav']))
+    o.append('<div class="we-s we-s-burger"></div>')
+    o.append('<div class="we-s we-s-titel">%s</div>' % esc(D['titel']))
+    o.append('<div class="we-s we-s-tekst">%s</div>' % esc(D['tekst']))
+    o.append('<div class="we-s we-s-beeld"></div>')
+    o.append('<div class="we-s we-s-foto">%s</div>' % esc(D['beeld']))
+    for i, k in enumerate(D['kaarten']):
+        o.append('<div class="we-s we-s-k we-s-k%d">%s\n%s</div>' % (i + 1, esc(k['t']), esc(k['s'])))
+    o.append('<div class="we-s we-s-knop">%s</div>' % esc(D['knop']))
+    o.append('</div></div>')       # site, toestel
+    o.append('<div aria-describedby="we-demo-uitleg" aria-label="%s" aria-orientation="horizontal" aria-valuemax="100" '
+             'aria-valuemin="0" aria-valuenow="100" aria-valuetext="%s" class="we-greep" data-greep="" hidden="" role="slider" '
+             'tabindex="0"><i></i></div>' % (attr(D['greep']), attr(D['formaten'][0])))
+    o.append('</div></div>')       # draai, ruimte
+    # bediening: zonder JS doet ze niets, dus verborgen tot websites-e.js ze toont
+    o.append('<div class="we-bediening" data-bediening="" hidden="">')
+    o.append('<div aria-label="%s" class="we-formaten" role="group">%s</div>'
+             % (attr(D['groep']), ''.join('<button aria-pressed="%s" class="we-formaat" data-p="%d" type="button">%s</button>'
+                                          % ('true' if i == 0 else 'false', i, esc(f)) for i, f in enumerate(D['formaten']))))
+    o.append('<button aria-pressed="false" class="we-pauze" data-pauze="%s" data-speel="%s" type="button"><i aria-hidden="true"></i>'
+             '<span>%s</span></button>' % (attr(ui['pause']), attr(ui['play']), esc(ui['pause'])))
+    o.append('<span aria-hidden="true" class="we-hint">%s</span>' % esc(D['hint']))
+    o.append('</div>')
+    o.append('</div>')             # podium
+    o.append('</div></section>')
+    return o
 
 
-def tegel(H, t, items, i):
-    sid, soort, cv, gv, k, vroeg = t
-    item = items[sid]
-    c = KLEUR[sid][0 if soort == 'd' else 1]
-    st = '%s;%s;--k:%s;--c:%s' % (plaats(cv, ''), plaats(gv, 'm'), n(k), c)
-    if soort == 'd':
-        a480, a960 = desk_src(sid)
-        srcset = [(a480, '480w'), (a480.replace('-480', '-720'), '720w'), (a960, '960w')]
-        src, ww, hh, sizes = a480, 480, 300, SIZES_D
-    else:
-        b = 'assets/websites-e/%s-gsm-' % sid
-        srcset = [(b + '280.webp', '280w'), (b + '560.webp', '560w')]
-        src, ww, hh, sizes = b + '280.webp', 280, 606, SIZES_G
-    ss = ', '.join('%s%s %s' % (H.pre, s_, d) for s_, d in srcset)
-    if vroeg:
-        img = ('<img alt="" class="we-t-img" decoding="async"%s height="%d" sizes="%s" src="%s%s" srcset="%s" width="%d"/>'
-               % (' fetchpriority="high"' if i == 0 else '', hh, sizes, H.pre, src, ss, ww))
-    else:
-        # zonder src: websites-e.js zet het beeld na `load`; zonder JS toont <noscript> het meteen
-        img = ('<img alt="" class="we-t-img" data-sizes="%s" data-src="%s%s" data-srcset="%s" decoding="async" height="%d" width="%d"/>'
-               '<noscript><img alt="" class="we-t-img" decoding="async" height="%d" sizes="%s" src="%s%s" srcset="%s" width="%d"/></noscript>'
-               % (sizes, H.pre, src, ss, hh, ww, hh, sizes, H.pre, src, ss, ww))
-    if soort == 'd':
-        bar = '<span class="we-t-bar">%s</span>' % esc(item['domein'])
-        bord = ('<span class="we-t-bord"><b>%s</b><span>%s, %s</span></span>'
-                % (esc(item['naam']), esc(item['zaak']), esc(item['gemeente'])))
-        return ('<div class="we-t we-t-d" data-id="%s" style="%s"><div class="we-t-vlak">%s<span class="we-t-beeld">%s</span></div>%s</div>'
-                % (sid, st, bar, img, bord))
-    return ('<div class="we-t we-t-g" data-id="%s" style="%s"><div class="we-t-vlak"><span class="we-t-beeld">%s</span></div></div>'
-            % (sid, st, img))
+def werk(L, H):
+    W, C, X = L['werk'], L['werk']['carousel'], L['x']['werk']
+    o = ['<section aria-labelledby="we-werk-h" class="we-werk" data-car="" id="werk">']
+    o.append('<div class="we-w we-car-kop"><div class="we-car-tekst">')
+    o.append('<p class="we-label">%s</p><h2 class="we-h2" id="we-werk-h">%s</h2><p class="we-p">%s</p><p class="we-car-lede">%s</p>'
+             % (esc(C['label']), esc(W['h2']), H.md(W['intro']), esc(C['lede'])))
+    o.append('</div><div class="we-car-acties">')
+    o.append('<button aria-pressed="false" class="we-car-pauze we-pauze" data-pauze="%s" data-speel="%s" hidden="" type="button"><i aria-hidden="true"></i>'
+             '<span>%s</span></button>' % (attr(L['ui']['pause']), attr(L['ui']['play']), esc(L['ui']['pause'])))
+    o.append(H.a('Portfolio', C['alle'], cls='we-car-alle'))
+    o.append('</div></div>')
+    o.append('<div class="we-car-baan" data-baan=""><ul class="we-car-rij" data-rij="">')
+    for w in W['items']:
+        sid = w['id']
+        o.append('<li class="we-kaart">')
+        o.append('<p class="we-k-meta">%s <span aria-hidden="true">/</span> %s</p>' % (esc(w['zaak']), esc(w['gemeente'])))
+        o.append('<h3 class="we-k-naam">%s</h3>' % esc(w['naam']))
+        o.append('<div class="we-k-toestel"><span class="we-k-laptop">%s</span><span class="we-k-gsm">%s</span></div>'
+                 % (laat(H, DESK % sid, 480, 300, X['alt_desk'].replace('{naam}', w['naam']), 'we-k-img'),
+                    laat(H, GSM % sid, 280, 606, X['alt_gsm'].replace('{naam}', w['naam']), 'we-k-img')))
+        o.append('<p class="we-k-wat">%s</p>' % ' · '.join(esc(g) for g in w['gebouwd']))
+        o.append('<p class="we-k-links">%s%s</p>'
+                 % (H.a(w['href'], w['domein'], cls='we-k-site'),
+                    H.a(w['portfolio'], esc(C['case']) + ' ' + PIJL, cls='we-k-case', raw=True)))
+        o.append('</li>')
+    o.append('</ul></div>')
+    o.append('<div class="we-w we-werk-na">')
+    o.append('<details class="we-uitklap"><summary>%s</summary><div class="we-uitklap-in">%s</div></details>'
+             % (esc(X['meer_titel']), ''.join('<p class="we-p">%s</p>' % H.md(p) for p in X['meer'])))
+    o.append('</div></section>')
+    return o
 
 
 def body(L, lang, H):
     X = L['x']
     md = H.md
-    items = {w['id']: w for w in L['werk']['items']}
-    o = []
-
-    # ---------------------------------------------------------------- hero: de wand
-    hero = L['hero']
-    o.append('<section aria-labelledby="we-h1" class="we-hero" data-hero="">')
-    o.append('<div aria-hidden="true" class="we-zaal" data-wand="">')
-    o.append('<div class="we-vloer"></div>')
-    o.append('<div class="we-wand">')
-    for i, t in enumerate(TEGELS):
-        o.append(tegel(H, t, items, i))
-    o.append('</div></div>')
-    o.append('<div aria-hidden="true" class="we-laag"></div>')
-    o.append('<div class="we-w we-hero-in">')
-    o.append('<div class="we-tekst">')
-    o.append('<nav aria-label="%s" class="we-kruimel">%s<span aria-hidden="true" class="we-schuin">/</span>'
-             '<span aria-current="page">%s</span></nav>'
-             % (attr(L['ui']['crumb_label']), H.a('Diensten', L['crumbs'][1]), esc(L['crumbs'][2])))
-    o.append('<h1 class="we-h1" id="we-h1">%s</h1>' % esc(hero['h1']))
-    o.append('<p class="we-lede" data-lede="">%s</p>' % md(hero['lede']))
-    o.append('<div class="we-acties">%s<a class="we-btn we-btn-twee" href="#werk">%s</a></div>'
-             % (H.book(hero['cta'], 'we-btn we-btn-hoofd'), esc(hero['cta2'])))
-    o.append('<p class="we-noot">%s</p>' % esc(hero['cta_note']))
-    o.append('</div>')
-    o.append('<p aria-hidden="true" class="we-hint" hidden=""><span class="we-hint-muis">%s</span><span class="we-hint-sleep">%s</span></p>'
-             % (esc(X['wand']['hint_muis']), esc(X['wand']['hint_sleep'])))
-    o.append('</div></section>')
-
-    # ---------------------------------------------------------------- werk: de zes sites, elk groot met een bordje
-    W, XW = L['werk'], X['werk']
-    o.append('<section aria-labelledby="we-werk-h" class="we-werk" id="werk">')
-    o.append('<div class="we-w we-kop"><h2 class="we-h2 we-h2-groot" id="we-werk-h">%s</h2><p class="we-p we-p-groot">%s</p></div>'
-             % (esc(W['h2']), md(W['intro'])))
-    o.append('<ul class="we-zalen">')
-    for j, w in enumerate(W['items']):
-        sid = w['id']
-        _, a960 = desk_src(sid)
-        g = 'assets/websites-e/%s-gsm-' % sid
-        kant = ' we-zaal-r' if j % 2 else ''
-        o.append('<li class="we-zaal-i%s" id="werk-%s" style="--l:%s">' % (kant, sid, LICHT[sid]))
-        o.append('<div class="we-plaat">')
-        o.append('<div class="we-p-desk"><span aria-hidden="true" class="we-t-bar">%s</span>%s</div>'
-                 % (esc(w['domein']), H.img(a960, 960, 600, alt=XW['alt_desk'].replace('{naam}', w['naam']), cls='we-p-img',
-                                            sizes='(max-width: 760px) 92vw, 62vw')))
-        o.append('<div class="we-p-gsm">%s</div>'
-                 % H.img(g + '560.webp', 560, 1212, alt=XW['alt_gsm'].replace('{naam}', w['naam']), cls='we-p-img',
-                         srcset=[(g + '280.webp', '280w'), (g + '560.webp', '560w')], sizes='(max-width: 760px) 34vw, 15vw'))
-        o.append('</div>')
-        o.append('<div class="we-bordje"><h3 class="we-bordje-h">%s</h3><p class="we-bordje-plaats">%s, %s</p>'
-                 '<p class="we-bordje-wat">%s</p>'
-                 '<p class="we-bordje-knop"><span class="we-bordje-l">%s</span><span class="we-knopje" lang="nl">%s</span></p>'
-                 '<p class="we-bordje-bouw">%s</p><p class="we-bordje-links">%s%s</p></div>'
-                 % (esc(w['naam']), esc(w['zaak']), esc(w['gemeente']), md(w['wat']), esc(XW['knop']), esc(w['actie']),
-                    esc(XW['bouw']['platform' if sid in PLATFORM else 'hand']),
-                    H.a(w['href'], w['domein'], cls='we-link'),
-                    H.a(w['portfolio'], L['ui']['portfolio_label'], cls='we-link we-link-stil')))
-        o.append('</li>')
-    o.append('</ul>')
-    o.append('<div class="we-w we-werk-na">')
-    o.append('<details class="we-uitklap"><summary>%s</summary><div class="we-uitklap-in">%s</div></details>'
-             % (esc(XW['meer_titel']), ''.join('<p class="we-p">%s</p>' % md(p) for p in XW['meer'])))
-    o.append('<div class="we-acties">%s</div>' % H.a('Portfolio', W['more'], cls='we-btn we-btn-twee'))
-    o.append('</div></section>')
+    hr = L['hero']
+    o = hero(L, H) + werk(L, H)
 
     # ---------------------------------------------------------------- service en prijs
     P = L['prijs']
@@ -204,17 +169,17 @@ def body(L, lang, H):
              % (esc(U['titel']), ''.join('<li>%s<span class="we-uit-p">%s</span></li>'
                                          % (H.a(u['href'], u['naam']), esc(u['prijs'])) for u in U['items'])))
     o.append('<p class="we-p we-klein-p">%s</p>' % md(P['links']))
-    o.append('<div class="we-acties">%s</div>' % H.book(hero['cta'], 'we-btn we-btn-hoofd'))
+    o.append('<div class="we-acties">%s</div>' % H.book(hr['cta'], 'we-btn we-btn-hoofd'))
     o.append('</div></section>')
 
-    # ---------------------------------------------------------------- bewijs: Clinic3D
+    # ---------------------------------------------------------------- bewijs: Clinic3D (het beeld klein, de cijfers groot)
     B = L['bewijs']
     o.append('<section aria-labelledby="we-bewijs-h" class="we-sec we-bewijs-sec" id="bewijs"><div class="we-w">')
     o.append('<h2 class="we-h2" id="we-bewijs-h">%s</h2><p class="we-p">%s</p>' % (esc(B['h2']), md(B['intro'])))
     o.append('<figure class="we-citaat"><div class="we-citaat-beeld">%s</div><div class="we-citaat-tekst">'
              '<blockquote class="we-citaat-q"><p>%s</p></blockquote><figcaption class="we-citaat-b">%s</figcaption></div></figure>'
-             % (H.img('assets/video/interview-dr-kenis-poster.webp', 1280, 800, alt=X['bewijs']['alt'], cls='we-citaat-img',
-                      sizes='(max-width: 760px) 92vw, 60vw'),
+             % (H.img('assets/websites-e/kenis-poster-480.webp', 480, 300, alt=X['bewijs']['alt'], cls='we-citaat-img',
+                      sizes='(max-width: 760px) 200px, 240px'),
                 esc(B['citaat']), esc(B['bron'])))
     o.append('<ul class="we-cijfers">%s</ul>'
              % ''.join('<li><span class="we-cijfer">%s</span><span class="we-cijfer-l">%s</span></li>'
@@ -287,15 +252,10 @@ def body(L, lang, H):
                  % (esc(gr_['titel']), ''.join('<li>%s</li>' % H.a(l['href'], l['label']) for l in gr_['links'])))
     o.append('</div></div></section>')
 
-    # ---------------------------------------------------------------- slot: de zes op een rij, en een plek voor jouw zaak
+    # ---------------------------------------------------------------- slot: een lege gsm voor jouw zaak
     C = L['cta']
     o.append('<section aria-labelledby="we-cta-h" class="we-slot" id="contact">')
-    o.append('<div aria-hidden="true" class="we-rij">')
-    for w in W['items']:
-        g = 'assets/websites-e/%s-gsm-280.webp' % w['id']
-        o.append('<span class="we-rij-g">%s</span>' % H.img(g, 280, 606, cls='we-rij-img'))
-    o.append('<span class="we-rij-g we-rij-leeg"><b>%s</b><span>%s</span></span>' % (esc(X['slot']['leeg']), esc(X['slot']['leeg_sub'])))
-    o.append('</div>')
+    o.append('<div aria-hidden="true" class="we-leeg"><b>%s</b><span>%s</span></div>' % (esc(X['slot']['leeg']), esc(X['slot']['leeg_sub'])))
     o.append('<div class="we-w we-slot-in"><h2 class="we-h2 we-h2-groot" id="we-cta-h">%s</h2><p class="we-p we-p-groot">%s</p>'
              % (esc(C['h2']), md(C['tekst'])))
     o.append('<div class="we-acties">%s%s</div>'

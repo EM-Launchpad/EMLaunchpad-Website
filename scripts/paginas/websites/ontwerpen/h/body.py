@@ -1,27 +1,32 @@
-# Ontwerp H, "Proefdruk" (ronde 2). Duwt ontwerp A ("Het colofon") veel verder.
+# Ontwerp H, "Jouw naam, groot" (ronde 3). Vroeger "Proefdruk" (de kop van een klant in haar eigen letters);
+# sinds ronde 3 staat er in het eerste scherm niets meer van een klant.
 #
-# Ideezin: elke site die we bouwden spreekt met de letters en de kleuren van die ene zaak, en als je ze kiest,
-# nemen ze je hele scherm over.
-# Bewijst: geen sjabloon, je site lijkt op je zaak.
+# Ideezin: het eerste scherm zet de naam van jouw zaak reusachtig neer, in vijf sferen met eigen letters en kleuren,
+# en je typt je eigen naam erin.
+# Bewijst: een website die op jouw zaak lijkt, begint bij jouw naam; de letters en kleuren kies je niet uit een sjabloon.
 #
-# Het ene bewegende object is het eerste scherm zelf: de echte kop van een klantensite in haar eigen lettertype,
-# zo groot dat ze het scherm vult, in lagen (de eigen foto van de zaak diep en wazig erachter, een grote "Aa" in
-# omtrek, dan de regels van de kop). De lagen bewegen met de muis en bij het scrollen elk op hun eigen diepte.
-# De bezoeker kiest zelf de zaak (de namen onderaan: tik, hover of slepen op de gsm), en het hele scherm gaat over
-# naar de letters en kleuren van die zaak. Nooit vanzelf.
-#   Zonder JS: een stilstaande proefdruk van Amakhosi in Archivo met de echte foto; de namen zijn ankers naar de
-#   zes proefvellen in #werk.
-#   Minder beweging: geen parallax en geen overgangen, de zaak wisselt meteen.
-# Lettertypes: de OFL-bestanden van ontwerp A (assets/websites-a/fonts/, niet gewijzigd), via FontFace; die van
-# de eerste zaak (Playfair Display) worden meteen geladen (preload), de rest pas als je een zaak kiest of als een
-# proefvel in beeld komt. Beelden: h/beelden.py (uitsneden van de schermafbeeldingen in assets/werk/).
+# Het ene bewegende object is het eerste scherm zelf: "Jouw zaak" over de volle breedte, zo groot als het vlak
+# toelaat (container-eenheden, de breedte in em wordt bij de bouw gemeten in Archivo 800). Zonder interactie wisselt
+# de naam traag van sfeer (strak, warm, speels, klassiek, stoer: elk een eigen OFL-lettertype en een eigen donker
+# kleurveld), met een pauzeknop. De bezoeker typt zijn eigen naam in een gewoon tekstveld met label (geen formulier,
+# niets wordt verstuurd of bewaard; getoond met textContent) of kiest zelf een sfeer. Alles is zichtbaar "Voorbeeld".
+#   Zonder JS: "Jouw zaak" in Archivo (sfeer strak); het tekstveld, de sferen en de pauzeknop zijn verborgen.
+#   Minder beweging: geen automatische wissel en geen veegbeweging; typen en kiezen werken wel (meteen).
+# Lettertypes: Archivo en JetBrains Mono van de site; Young Serif, Shrikhand, Instrument Serif (italic) en
+# Unbounded 800 als subset onder assets/websites-h/fonts/ (OFL, zie OFL.txt), pas geladen na de load.
+# Daaronder de carousel "Echt werk" (#werk): kaarten met de echte site op laptop en gsm (h/beelden.py).
 import html
-import json
-import re
+import os
 
-PREFIX, CSS, JS, V, FILE = 'wh', 'websites-h.css', 'websites-h.js', '20261208h', 'websites-h'
-MONO_PRELOAD = True   # labels, kruimelpad en de namen staan in JetBrains Mono
-FONTS = '/assets/websites-a/fonts/'
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+
+PREFIX, CSS, JS, V, FILE = 'wh', 'websites-h.css', 'websites-h.js', '20261208k', 'websites-h'
+MONO_PRELOAD = True   # labels, kruimelpad en sferen staan in JetBrains Mono
+HERE = os.path.dirname(os.path.abspath(__file__))
+R = os.path.abspath(os.path.join(HERE, '..', '..', '..', '..', '..'))
+LS = -0.045           # letter-spacing van de sfeer strak (moet gelijk zijn aan .wh-s-strak in websites-h.css)
+_BREEDTE = {}
 
 
 def _e(s):
@@ -32,121 +37,68 @@ def _attr(s):
     return html.escape(str(s), quote=True)
 
 
+def _em(tekst):
+    """Breedte van tekst in em, in Archivo 800 met de letter-spacing van de sfeer strak (zonder kerning: iets te
+    breed, dus veilig). Zo staat "Jouw zaak" zonder JS al op de juiste maat, en hoeft JS de eerste stand niet te
+    herschalen (geen verschuiving)."""
+    if 'f' not in _BREEDTE:
+        f = instancer.instantiateVariableFont(TTFont(os.path.join(R, 'assets', 'fonts', 'archivo-latin.woff2')), {'wght': 800})
+        _BREEDTE['f'] = (f.getBestCmap(), f['hmtx'].metrics, f['head'].unitsPerEm)
+    cm, hm, upm = _BREEDTE['f']
+    return sum(hm[cm[ord(c)]][0] for c in tekst) / upm + LS * len(tekst)
+
+
 def preload(L, lang, pre):
-    s = L['x']['sites'][0]
-    o = ['<link as="font" crossorigin="" href="%s%s.woff2" rel="preload" type="font/woff2"/>' % (FONTS, s['fd'])]
-    if s['fi']:
-        o.append('<link as="font" crossorigin="" href="%s%s.woff2" rel="preload" type="font/woff2"/>' % (FONTS, s['fi']))
-    o.append('<link as="image" fetchpriority="high" href="%s%s-600.webp" imagesizes="(max-width: 760px) 100vw, 56vw" '
-             'imagesrcset="%s%s-360.webp 360w, %s%s-600.webp 600w" rel="preload" type="image/webp"/>'
-             % (pre, s['img'], pre, s['img'], pre, s['img']))
-    return '\n'.join(o)
+    return ''
 
 
-def _site_items(L):
-    items = L['werk']['items']
-    sites = L['x']['sites']
-    assert [s['id'] for s in sites] == [i['id'] for i in items], 'x.sites volgt werk.items'
-    return list(zip(items, sites))
+def _pijl():
+    return ('<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" '
+            'stroke-width="1.6" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>')
 
 
-def _woorden(kop):
-    """'Koninklijk|genieten,|*helemaal privé.*' -> regels met (woord, accent)."""
-    regels, acc = [], False
-    for r in kop.split('|'):
-        ws = []
-        for w in r.split(' '):
-            a = acc or w.startswith('*')
-            if w.startswith('*'):
-                acc = True
-            if '*' in w[1:]:
-                acc = False
-            ws.append((w.strip('*'), a))
-        regels.append(ws)
-    return regels
-
-
-def _kop_html(kop, cls):
-    out = []
-    for ws in _woorden(kop):
-        t = ' '.join('<em>%s</em>' % _e(w) if a else _e(w) for w, a in ws)
-        t = t.replace('</em> <em>', ' ')
-        out.append('<span class="%s-r"><span>%s</span></span>' % (cls, t))
-    return ''.join(out)
-
-
-def _fontnamen(s, X):
-    return ' + '.join(s['fonts']) if s['fonts'] else X['hero']['archivo']
-
-
-def _wie(it):
-    return '%s · %s, %s' % (it['naam'], it['zaak'], it['gemeente'])
-
-
-def _cap(X, it, s):
-    return X['hero']['cap'].format(domein=it['domein'], font=_fontnamen(s, X), naam=it['naam'])
-
-
-def _data(L, H):
-    """De gegevens die websites-h.js nodig heeft om van zaak te wisselen (taalvrij, plus het onderschrift)."""
-    X = L['x']
-    out = []
-    for it, s in _site_items(L):
-        out.append({'id': s['id'], 'naam': it['naam'], 'wie': _wie(it), 'domein': it['domein'], 'href': it['href'], 'kop': s['kop'],
-                    'fd': s['fd'], 'fi': s['fi'], 'ft': s['ft'], 'fam': s['fam'], 'gw': s['gw'], 'tw': s['tw'],
-                    'lh': s['lh'], 'ital': s['ital'], 'kleur': s['kleur'],
-                    'img': H.pre + s['img'], 'pos': s['pos'], 'fonts': _fontnamen(s, X), 'theme': s['theme'],
-                    'schema': s['schema'] or X['werk']['niet'], 'cap': _cap(X, it, s)})
-    return json.dumps({'fonts': FONTS, 'fb': X['hero']['fb'], 'sites': out}, ensure_ascii=False,
-                      separators=(',', ':')).replace('</', '<\\/')
-
-
-def _ext_arrow():
+def _uit():
     return '<span aria-hidden="true" class="wh-arr">↗</span>'
 
 
-def _staal(kleur):
-    return '<span aria-hidden="true" class="wh-staal" style="background:%s"></span>' % _attr(kleur)
+def _pauzeknop(ui, cls):
+    # zonder JS verborgen; met JS en zonder "minder beweging" toont de CSS hem al bij de eerste weergave (geen verschuiving)
+    return ('<button aria-pressed="false" class="wh-pz %s" data-pauze="%s" data-speel="%s" hidden="" type="button">'
+            '<span aria-hidden="true" class="wh-pz-i"></span><span class="wh-pz-t">%s</span></button>'
+            % (cls, _attr(ui['pause']), _attr(ui['play']), _e(ui['pause'])))
 
 
 # ---------------------------------------------------------------------------------------------------- hero
 def hero(L, H):
     h, X, ui = L['hero'], L['x'], L['ui']
     XH = X['hero']
-    it, s = _site_items(L)[0]
-    namen = []
-    for i, (iw, sw) in enumerate(_site_items(L)):
-        namen.append('<li><a class="wh-k" data-id="%s" href="#p-%s"%s><span>%s</span></a></li>'
-                     % (sw['id'], sw['id'], ' aria-current="true"' if i == 0 else '', _e(iw['naam'])))
-    meta = ('<p class="wh-meta"><span class="wh-meta-l">%s</span>'
-            '<span class="wh-meta-n">%s</span>'
-            '<span class="wh-meta-d">%s</span>'
-            '<span aria-hidden="true" class="wh-meta-br"></span>'
-            '<span class="wh-meta-f"><span class="wh-meta-fn">%s</span> <span class="wh-meta-fb">(%s)</span></span>'
-            '<span class="wh-meta-c">%s<code class="wh-meta-t">%s</code></span>'
-            '<span class="wh-meta-s"><code>%s</code></span></p>'
-            % (_e(XH['label']), _e(_wie(it)), H.a(it['href'], _e(it['domein']) + ' ' + _ext_arrow(), cls='wh-meta-a', raw=True),
-               _e(_fontnamen(s, X)), _e(XH['fb']), _staal(s['theme'] or '#000'), _e(s['theme'] or X['werk']['niet']),
-               _e(s['schema'] or X['werk']['niet'])))
+    s0 = X['sferen'][0]
+    jouw = XH['jouw']
+    woorden = jouw.split(' ')
+    maat = '--w1:%.3f;--w2:%.3f' % (_em(jouw), max(_em(w) for w in woorden))
+    chips = ''.join('<button aria-pressed="%s" class="wh-chip" data-sfeer="%s" data-font="%s" type="button">%s</button>'
+                    % ('true' if i == 0 else 'false', s['id'], _attr(s['font']), _e(s['naam']))
+                    for i, s in enumerate(X['sferen']))
     return '\n'.join([
-        '<section aria-labelledby="wh-h1" class="wh-hero" data-id="%s" style="%s">' % (s['id'], _attr(s['kleur'])),
-        # JS-stand zetten vóór de proef geparsed wordt (geen verschuiving), zoals in ontwerp A
+        '<section aria-labelledby="wh-h1" class="wh-hero">',
+        # JS-stand zetten voor de hero geparsed wordt: tekstveld en pauzeknop staan er dan vanaf de eerste weergave
         '<script>document.documentElement.classList.add("wh-js")</script>',
-        '<div aria-hidden="true" class="wh-diep"><img alt="" class="wh-foto" decoding="async" fetchpriority="high" height="750" '
-        'sizes="(max-width: 760px) 100vw, 56vw" src="%s%s-600.webp" srcset="%s%s-360.webp 360w, %s%s-600.webp 600w" '
-        'style="object-position:%s" width="600"/></div>'
-        % (H.pre, s['img'], H.pre, s['img'], H.pre, s['img'], _attr(s['pos'])),
-        '<div aria-hidden="true" class="wh-aa"><span class="wh-a0">Aa</span></div>',
+        '<div aria-hidden="true" class="wh-bgs"><div class="wh-bg wh-s-%s"></div></div>' % s0['id'],
         '<div class="wh-hin">',
         '<div class="wh-top wh-wrap">',
         '<nav aria-label="%s" class="wh-crumb">%s<span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>'
         % (_attr(ui['crumb_label']), H.a('Diensten', L['crumbs'][1]), _e(L['crumbs'][2])),
-        meta,
+        '<div class="wh-stand">',
+        # naam en lettertype van de sfeer in één span met een vaste minimumbreedte: wisselen verschuift niets
+        '<p class="wh-vb"><span class="wh-vb-t">%s</span><span class="wh-sf"><span class="wh-sf-l">%s</span> '
+        '<span class="wh-sf-n" data-sf="">%s · %s</span></span></p>'
+        % (_e(ui['example']), _e(XH['sfeer']), _e(s0['naam']), _e(s0['font'])),
+        _pauzeknop(ui, 'wh-pz-hero'),
         '</div>',
-        '<figure class="wh-stage">',
-        '<div aria-hidden="true" class="wh-kop wh-k0" lang="nl">%s</div>' % _kop_html(s['kop'], 'wh-kop'),
-        '<figcaption class="wh-sr" id="wh-cap">%s</figcaption>' % _e(_cap(X, it, s)),
-        '</figure>',
+        '</div>',
+        '<div aria-hidden="true" class="wh-stage" data-jouw="%s" style="%s">' % (_attr(jouw), maat),
+        '<p class="wh-naam wh-s-%s">%s</p>' % (s0['id'], _e(jouw)),
+        '</div>',
         '<div class="wh-onder wh-wrap">',
         '<div class="wh-tekst">',
         '<h1 class="wh-h1" id="wh-h1">%s</h1>' % _e(h['h1']),
@@ -156,81 +108,67 @@ def hero(L, H):
         '<p class="wh-note">%s</p>' % _e(h['cta_note']),
         '</div>',
         '</div>',
-        '<div class="wh-kies">',
-        '<p class="wh-hint">%s</p>' % _e(XH['hint']),
-        '<nav aria-label="%s" class="wh-knav"><ol class="wh-ks">%s</ol></nav>' % (_attr(XH['kies']), ''.join(namen)),
+        '<div class="wh-paneel" hidden="">',
+        '<label class="wh-lab" for="wh-typ">%s</label>' % _e(XH['typ']),
+        '<input autocapitalize="words" autocomplete="off" class="wh-in" enterkeyhint="done" id="wh-typ" maxlength="32" '
+        'placeholder="%s" spellcheck="false" type="text"/>' % _attr(jouw),
+        '<div aria-label="%s" class="wh-chips" role="group">%s</div>' % (_attr(XH['kies']), chips),
+        '<p class="wh-priv">%s</p>' % _e(XH['prive']),
         '</div>',
         '</div>',
         '</div>',
-        '<script id="wh-data" type="application/json">%s</script>' % _data(L, H),
         '</section>'])
 
 
-# ---------------------------------------------------------------------------------------------------- werk
+# ---------------------------------------------------------------------------------------------------- werk: carousel
 def werk(L, H):
     W, X, ui = L['werk'], L['x'], L['ui']
-    XW = X['werk']
-    o = ['<section aria-labelledby="wh-werk-h" class="wh-werk" id="werk">',
-         '<div class="wh-wrap wh-sh">',
-         '<p class="wh-label"><span>%s</span></p>' % _e(XW['label']),
-         '<h2 id="wh-werk-h">%s</h2>' % _e(W['h2']),
-         '<p class="wh-intro">%s</p>' % H.md(W['intro']),
-         '</div>',
-         '<div class="wh-vellen">']
-    for i, (it, s) in enumerate(_site_items(L)):
-        heeft = bool(s['fonts'])
-        if heeft:
-            letters = ('%s <span class="wh-rol">%s</span> + %s <span class="wh-rol">%s</span>'
-                       % (_e(s['fonts'][0]), _e(XW['titels']), _e(s['fonts'][1]), _e(XW['tekst'])))
-            if s['extra']:
-                letters += ' ' + _e(s['extra'])
-        else:
-            letters = _e(XW['niet'])
-        kleur = ('%s<code>%s</code>' % (_staal(s['theme']), _e(s['theme']))) if s['theme'] else _e(XW['niet'])
-        schema = ('<code>%s</code>' % _e(s['schema'])) if s['schema'] else _e(XW['niet'])
-        o += ['<article aria-labelledby="wh-n-%s" class="wh-vel%s%s" data-id="%s" id="p-%s" style="%s">'
-              % (s['id'], ' wh-vel--r' if i % 2 else '', ' wh-fb' if heeft else '', s['id'], s['id'], _attr(s['kleur'])),
-              '<div class="wh-vel-in wh-wrap">',
-              '<div class="wh-vel-h">',
-              '<p class="wh-vel-m"><span>%s</span><span>%s</span></p>' % (_e(it['domein']), _e(it['gemeente'])),
-              '<h3 class="wh-vel-n" id="wh-n-%s">%s</h3>' % (s['id'], _e(it['naam'])),
-              '</div>',
-              '<div class="wh-vel-t">',
-              '<p class="wh-vel-z">%s, %s</p>' % (_e(it['zaak']), _e(it['gemeente'])),
-              '<p class="wh-vel-w">%s</p>' % _e(it['wat'])]
-        if s['noot']:
-            o.append('<p class="wh-vel-noot">%s</p>' % _e(s['noot']))
-        o += ['<dl class="wh-col">',
-              '<div><dt>%s</dt><dd>%s</dd></div>' % (_e(XW['l_letters']), letters),
-              '<div><dt>%s</dt><dd>%s</dd></div>' % (_e(XW['l_kleur']), kleur),
-              '<div><dt>%s</dt><dd>%s</dd></div>' % (_e(XW['l_schema']), schema),
-              '<div><dt>%s</dt><dd><span class="wh-pil" lang="nl">%s</span></dd></div>' % (_e(XW['l_actie']), _e(it['actie'])),
-              '</dl>',
-              '<p class="wh-vel-l">%s%s</p>' % (
-                  H.a(it['href'], _e(it['domein']) + ' ' + _ext_arrow(), cls='wh-ext', raw=True),
-                  H.a(it['portfolio'], ui['portfolio_label'], cls='wh-pf')),
-              '</div>',
-              '<div class="wh-vel-b">',
-              '<figure class="wh-desk">%s</figure>' % H.img(s['desk'], 960, 600, alt=XW['alt_desk'].format(domein=it['domein']),
-                                                           cls='wh-desk-i', sizes='(max-width: 760px) 92vw, 640px'),
-              '<figure class="wh-gsm">%s</figure>' % H.img(s['gsm'], 390, 844, alt=XW['alt_gsm'].format(domein=it['domein']),
-                                                          cls='wh-gsm-i'),
-              '</div>',
-              '</div>',
-              '</article>']
-    o += ['</div>',
-          '<div class="wh-wrap wh-werk-foot"><p>%s</p><p>%s</p></div>' % (_e(XW['datum']), H.a('Portfolio', W['more'], cls='wh-more')),
-          '</section>']
-    return '\n'.join(o)
+    C, XW = W['carousel'], X['werk']
+    sites = {s['id']: s for s in X['sites']}
+    kaarten = []
+    for it in W['items']:
+        s = sites[it['id']]
+        letters = ' + '.join(s['fonts']) + ((' ' + s['extra']) if s['extra'] else '') if s['fonts'] else XW['niet']
+        kaarten.append(''.join([
+            '<li class="wh-kaart">',
+            '<p class="wh-kaart-m">%s<span aria-hidden="true"> / </span>%s</p>' % (_e(it['zaak']), _e(it['gemeente'])),
+            '<h3 class="wh-kaart-n">%s</h3>' % _e(it['naam']),
+            '<p class="wh-kaart-l"><span>%s</span> %s</p>' % (_e(XW['letters']), _e(letters)),
+            '<div class="wh-kaart-b">%s</div>' % H.img('assets/websites-h/werk-%s.webp' % it['id'], 640, 400,
+                                                       alt=XW['alt'].format(domein=it['domein']), cls='wh-kaart-i',
+                                                       sizes='(max-width: 560px) 78vw, 400px'),
+            '<p class="wh-kaart-g">%s</p>' % _e(' · '.join(it['gebouwd'])),
+            '<p class="wh-kaart-a">%s%s</p>' % (
+                H.a(it['portfolio'], '<span>%s</span>%s' % (_e(C['case']), _pijl()), cls='wh-case', raw=True),
+                H.a(it['href'], _e(it['domein']) + ' ' + _uit(), cls='wh-dom', raw=True)),
+            '</li>']))
+    return '\n'.join([
+        '<section aria-labelledby="wh-werk-h" class="wh-werk" data-car="" id="werk">',
+        '<div class="wh-wrap wh-car-kop">',
+        '<div class="wh-car-t">',
+        '<p class="wh-label"><span>%s</span></p>' % _e(C['label']),
+        '<h2 id="wh-werk-h">%s</h2>' % _e(W['h2']),
+        '<p class="wh-car-lede">%s</p>' % H.md(W['intro']),
+        '<p class="wh-car-noot">%s</p>' % _e(C['lede']),
+        '</div>',
+        '<div class="wh-car-acties">%s%s</div>' % (_pauzeknop(ui, 'wh-pz-car'),
+                                                   H.a('Portfolio', '<span>%s</span>%s' % (_e(C['alle']), _pijl()), cls='wh-alle', raw=True)),
+        '</div>',
+        '<div aria-label="%s" class="wh-baan" data-baan="" role="region" tabindex="0">' % _attr(XW['baan']),
+        '<ul class="wh-rij" data-rij="">',
+        '\n'.join(kaarten),
+        '</ul>',
+        '</div>',
+        '</section>'])
 
 
 def rust(L, H):
-    R = L['x']['rust']
+    R_ = L['x']['rust']
     return '\n'.join([
         '<div class="wh-rust">',
         '<div class="wh-wrap">',
-        '<p class="wh-rust-t">%s</p>' % _e(R['t']),
-        '<p class="wh-rust-t2">%s</p>' % _e(R['t2']),
+        '<p class="wh-rust-t">%s</p>' % _e(R_['t']),
+        '<p class="wh-rust-t2">%s</p>' % _e(R_['t2']),
         '</div>',
         '</div>'])
 
@@ -298,18 +236,21 @@ def stappen(L, H):
 
 
 def bewijs(L, H):
+    """Clinic3D: de cijfers en het citaat, met een klein beeld uit het interview (bewijst, geen blikvanger)."""
     B, X = L['bewijs'], L['x']['bewijs']
     nums = ''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (_e(c['getal']), _e(c['label'])) for c in B['cijfers'])
     return '\n'.join([
-        '<section aria-labelledby="wh-bw-h" class="wh-bewijs" id="bewijs">',
-        '<figure class="wh-bw-f">%s</figure>' % H.img('assets/video/interview-dr-kenis-poster.webp', 1280, 800, alt=X['alt'],
-                                                      cls='wh-bw-i', sizes='100vw'),
+        '<section aria-labelledby="wh-bw-h" class="wh-sec wh-bewijs" id="bewijs">',
         '<div class="wh-wrap wh-bw">',
         '<div class="wh-bw-t">',
         '<p class="wh-label"><span>%s</span></p>' % _e(X['label']),
         '<h2 id="wh-bw-h">%s</h2>' % _e(B['h2']),
+        '<figure class="wh-bw-q">',
         '<blockquote class="wh-q"><p>%s</p></blockquote>' % _e(B['citaat']),
-        '<p class="wh-q-b">%s</p>' % _e(B['bron']),
+        '<figcaption class="wh-q-b">%s%s</figcaption>' % (
+            H.img('assets/websites-h/kenis-192.webp', 192, 120, alt=X['alt'], cls='wh-bw-i'),
+            '<span>%s</span>' % _e(B['bron'])),
+        '</figure>',
         '</div>',
         '<div class="wh-bw-c">',
         '<p class="wh-intro">%s</p>' % _e(B['intro']),
@@ -321,19 +262,19 @@ def bewijs(L, H):
 
 
 def vergelijk(L, H):
-    V, X = L['vergelijk'], L['x']['vergelijk']
-    k = V['kolommen']
+    V_, X = L['vergelijk'], L['x']['vergelijk']
+    k = V_['kolommen']
     rijen = ''.join('<div class="wh-vg-r"><p class="wh-vg-q">%s</p><dl>%s</dl></div>' % (
         _e(r['label']), ''.join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="wh-us"' if j == 2 else '', _e(k[j]), _e(v))
-                                for j, v in enumerate(r['waarden']))) for r in V['rijen'])
+                                for j, v in enumerate(r['waarden']))) for r in V_['rijen'])
     return '\n'.join([
         '<section aria-labelledby="wh-vg-h" class="wh-sec wh-vergelijk" id="vergelijk">',
         '<div class="wh-wrap wh-vg">',
         '<div class="wh-sh">',
-        '<h2 id="wh-vg-h">%s</h2>' % _e(V['h2']),
-        '<p class="wh-intro">%s</p>' % _e(V['intro']),
+        '<h2 id="wh-vg-h">%s</h2>' % _e(V_['h2']),
+        '<p class="wh-intro">%s</p>' % _e(V_['intro']),
         '</div>',
-        '<p class="wh-vnoot">%s</p>' % _e(V['noot']),
+        '<p class="wh-vnoot">%s</p>' % _e(V_['noot']),
         '<details class="wh-dt"><summary>%s</summary><div class="wh-dt-in">%s</div></details>' % (_e(X['open']), rijen),
         '</div>',
         '</section>'])
@@ -386,11 +327,11 @@ def faq(L, H):
 
 
 def achter(L, H):
-    S, V = L['stad'], L['verder']
+    S, V_ = L['stad'], L['verder']
     steden = ''.join('<li>%s</li>' % H.a(s['href'], s['naam']) for s in S['steden'])
     steden += '<li class="wh-regio">%s</li>' % H.a(S['regio']['href'], S['regio']['naam'])
     groepen = ''.join('<div class="wh-groep"><h3>%s</h3><ul>%s</ul></div>'
-                      % (_e(g['titel']), ''.join('<li>%s</li>' % H.a(l['href'], l['label']) for l in g['links'])) for g in V['groepen'])
+                      % (_e(g['titel']), ''.join('<li>%s</li>' % H.a(l['href'], l['label']) for l in g['links'])) for g in V_['groepen'])
     return '\n'.join([
         '<div class="wh-achter">',
         '<div class="wh-wrap wh-achter-g">',
@@ -400,7 +341,7 @@ def achter(L, H):
         '<ul class="wh-steden">%s</ul>' % steden,
         '</section>',
         '<section aria-labelledby="wh-vd-h" class="wh-verder" id="verder">',
-        '<h2 id="wh-vd-h">%s</h2>' % _e(V['h2']),
+        '<h2 id="wh-vd-h">%s</h2>' % _e(V_['h2']),
         '<div class="wh-groepen">%s</div>' % groepen,
         '</section>',
         '</div>',
@@ -408,11 +349,14 @@ def achter(L, H):
 
 
 def slot(L, H):
-    C, X = L['cta'], L['x']['slot']
+    """De slotzin herhaalt de naam uit het eerste scherm (JS zet er de getypte naam in, met textContent)."""
+    C, X = L['cta'], L['x']
+    voor, _, na = X['slot']['groot'].partition('{naam}')
     return '\n'.join([
         '<section aria-labelledby="wh-cta-h" class="wh-cta" id="demo">',
         '<div class="wh-wrap wh-cta-g">',
-        '<p class="wh-cta-groot">%s</p>' % _e(X['groot']),
+        '<p class="wh-cta-groot">%s<span class="wh-cta-naam" data-slotnaam="">%s</span>%s</p>'
+        % (_e(voor), _e(X['hero']['jouw']), _e(na)),
         '<div class="wh-cta-t">',
         '<h2 id="wh-cta-h">%s</h2>' % _e(C['h2']),
         '<p>%s</p>' % _e(C['tekst']),
@@ -423,5 +367,6 @@ def slot(L, H):
 
 
 def body(L, lang, H):
+    assert [s['id'] for s in L['x']['sites']] == [i['id'] for i in L['werk']['items']], 'x.sites volgt werk.items'
     return '\n'.join([hero(L, H), werk(L, H), rust(L, H), prijs(L, H), stappen(L, H), bewijs(L, H), vergelijk(L, H),
                       team(L, H), meer(L, H), faq(L, H), achter(L, H), slot(L, H)])

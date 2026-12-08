@@ -1,25 +1,27 @@
-/* Websites, ontwerp H: "Proefdruk". De letters en kleuren van één zaak nemen het hele eerste scherm over.
+/* Websites, ontwerp H: "Jouw naam, groot" (ronde 3). In het eerste scherm staat de naam van jouw zaak over de volle
+   breedte, in vijf sferen (eigen letters en een eigen donker kleurveld). Niets van een klant in het eerste scherm.
    Huisstijl uit home-redesign.css (body[data-skin="v2"][data-tone="blauw"]): --line, --line-2, --hi, --mid, --dim.
-   Kleuren van de zaak: --h-bg, --h-bg2, --h-ink, --h-acc, --h-kb, --h-kt (inline per zaak, overgang via @property).
-   Lettertypes van klanten (OFL, assets/websites-a/fonts/) laadt websites-h.js met FontFace. */
-
-@property --h-bg{syntax:'<color>';inherits:true;initial-value:#0b1526}
-@property --h-bg2{syntax:'<color>';inherits:true;initial-value:#070d18}
-@property --h-ink{syntax:'<color>';inherits:true;initial-value:#ffffff}
-@property --h-acc{syntax:'<color>';inherits:true;initial-value:#43b581}
+   Lettertypes van de sferen: OFL, subset, assets/websites-h/fonts/ (zie OFL.txt). Ze worden pas gebruikt door de
+   lagen die websites-h.js na de load maakt; zonder JS laadt geen ervan. */
+@font-face{font-family:"wh-young";font-style:normal;font-weight:400;font-display:swap;src:url(assets/websites-h/fonts/young-serif-400.woff2) format("woff2")}
+@font-face{font-family:"wh-shrik";font-style:normal;font-weight:400;font-display:swap;src:url(assets/websites-h/fonts/shrikhand-400.woff2) format("woff2")}
+@font-face{font-family:"wh-instr";font-style:italic;font-weight:400;font-display:swap;src:url(assets/websites-h/fonts/instrument-serif-400i.woff2) format("woff2")}
+@font-face{font-family:"wh-unb";font-style:normal;font-weight:800;font-display:swap;src:url(assets/websites-h/fonts/unbounded-800.woff2) format("woff2")}
 
 body[data-skin="v2"][data-tone="blauw"]{animation:none}
 #main{display:block;outline:0}
 .wh-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .wh-wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 32px}
-#main a:focus-visible,#main summary:focus-visible{outline:2px solid #9dbcf0;outline-offset:3px;border-radius:4px}
+#main a:focus-visible,#main summary:focus-visible,#main button:focus-visible,#main input:focus-visible,.wh-baan:focus-visible{outline:2px solid #9dbcf0;outline-offset:3px;border-radius:4px}
 #main h2{margin:0;color:#fff;font-weight:800;font-size:clamp(25px,3.1vw,44px);line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 #main h3{color:#fff}
 html[lang="fr"] #main h2{font-size:clamp(23px,2.8vw,40px)}
+html[lang="fr"] #main .wh-bewijs h2{font-size:clamp(20px,2.5vw,34px)}
 .wh-label{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .wh-label::before{content:"";width:28px;height:2px;background:linear-gradient(90deg,#2f74e0,#1f9e5f)}
 .wh-sh{max-width:760px;margin:0 0 44px}
 .wh-intro{margin:16px 0 0;max-width:60ch;color:var(--mid);font-size:17px;line-height:1.6}
+.wh-intro a{color:#43b581}
 .wh-more{color:#43b581;font-weight:600;text-decoration:underline;text-decoration-color:rgba(67,181,129,.45);text-underline-offset:4px}
 .wh-more:hover{color:#5fc896}
 .wh-arr{font-family:var(--font)}
@@ -31,128 +33,140 @@ html[lang="fr"] #main h2{font-size:clamp(23px,2.8vw,40px)}
 .wh-btn:hover{background:#26ad6a}
 .wh-btn2{border:1px solid rgba(255,255,255,.26);color:#fff;background:rgba(0,0,0,.16)}
 .wh-btn2:hover{border-color:rgba(67,181,129,.7)}
+/* pauzeknop (hero en carousel): zonder JS verborgen, met JS meteen zichtbaar (geen verschuiving), nooit bij minder beweging */
+.wh-pz{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px 0 10px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(0,0,0,.25);
+  color:#dfe7f1;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+.wh-pz:hover{border-color:rgba(255,255,255,.5)}
+.wh-pz-i{position:relative;width:10px;height:10px}
+.wh-pz-i::before,.wh-pz-i::after{content:"";position:absolute;top:0;width:3px;height:10px;background:currentColor;border-radius:1px}
+.wh-pz-i::before{left:1px}
+.wh-pz-i::after{right:1px}
+.wh-pz[aria-pressed="true"] .wh-pz-i::before{left:1px;width:0;height:0;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent currentColor;background:none}
+.wh-pz[aria-pressed="true"] .wh-pz-i::after{display:none}
+.wh-pz[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .wh-js .wh-pz[hidden]{display:inline-flex}
+}
 
-/* ================================================================ hero: de proefdruk */
-.wh-hero{--wl:max(32px,calc((100vw - 1180px) / 2 + 32px));--wr:max(24px,3vw);
-  position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
-  margin-top:-86px;padding-top:86px;min-height:100vh;min-height:100svh;color:var(--h-ink);
-  background:radial-gradient(110% 90% at 78% 28%,var(--h-bg) 0%,var(--h-bg2) 78%);
-  transition:--h-bg .9s ease,--h-bg2 .9s ease,--h-ink .6s ease,--h-acc .6s ease;touch-action:pan-y;border-bottom:1px solid rgba(255,255,255,.08)}
-/* diepste laag: de eigen foto van de zaak, wazig en donker, rechts */
-.wh-diep{position:absolute;z-index:0;top:0;right:0;width:60%;height:100%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 46%),linear-gradient(0deg,transparent 0,#000 42%,#000 72%,rgba(0,0,0,.45) 100%);
-  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 46%),linear-gradient(0deg,transparent 0,#000 42%,#000 72%,rgba(0,0,0,.45) 100%);mask-composite:intersect;will-change:transform}
-.wh-foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:.88;transform:scale(1.08)}
-.wh-foto.wh-f-in{opacity:0;transform:scale(1.16);transition:opacity 1s ease,transform 1.6s cubic-bezier(.16,.84,.24,1)}
-.wh-foto.wh-f-in.is-on{opacity:.88;transform:scale(1.08)}
-/* tweede laag: een grote Aa in omtrek, in de accentkleur van de zaak */
-.wh-aa{position:absolute;z-index:1;right:-1vw;top:6%;width:80vw;height:80vh;pointer-events:none;line-height:.8;white-space:nowrap;will-change:transform}
-.wh-aa span{position:absolute;right:0;top:0;display:block;font-family:var(--font);font-weight:800;font-size:min(82vh,60vw);letter-spacing:-.04em;color:transparent;
-  -webkit-text-stroke:1px color-mix(in srgb,var(--h-acc) 42%,transparent);transition:opacity .6s ease}
-.wh-aa span.wh-a-uit{opacity:0}
-.wh-aa span.wh-a-in{opacity:0}
-.wh-hin{position:relative;z-index:2;flex:1;display:grid;grid-template-rows:auto minmax(280px,1fr) auto}
-.wh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 28px;padding-top:20px}
-.wh-crumb{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:color-mix(in srgb,var(--h-ink) 62%,transparent);white-space:nowrap}
-.wh-crumb a{color:color-mix(in srgb,var(--h-ink) 82%,transparent);text-decoration:none}
+/* ================================================================ hero: jouw naam, groot */
+/* de vijf sferen: kleurveld (achtergrond) en letters (de naam). Geen klantkleuren, geen klantlettertypes. */
+.wh-s-strak{--s-bg:#06101e;--s-v1:rgba(47,116,224,.36);--s-v2:rgba(31,158,95,.14);--s-ink:#ffffff;--lh:.9;
+  font-family:var(--font);font-weight:800;font-style:normal;letter-spacing:-.045em}
+.wh-s-warm{--s-bg:#120a06;--s-v1:rgba(196,96,52,.34);--s-v2:rgba(140,70,34,.2);--s-ink:#f3c19c;--lh:1;
+  font-family:"wh-young",Georgia,serif;font-weight:400;font-style:normal;letter-spacing:-.025em}
+.wh-s-speels{--s-bg:#03110b;--s-v1:rgba(31,158,95,.32);--s-v2:rgba(232,130,100,.12);--s-ink:#f6a287;--lh:1.06;
+  font-family:"wh-shrik",Georgia,serif;font-weight:400;font-style:normal;letter-spacing:-.01em}
+.wh-s-klassiek{--s-bg:#050913;--s-v1:rgba(157,188,240,.2);--s-v2:rgba(47,116,224,.14);--s-ink:#e6ecf6;--lh:.94;
+  font-family:"wh-instr",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em}
+.wh-s-stoer{--s-bg:#07080b;--s-v1:rgba(220,230,245,.1);--s-v2:rgba(31,158,95,.12);--s-ink:#f3f6fa;--lh:1;
+  font-family:"wh-unb",var(--font);font-weight:800;font-style:normal;letter-spacing:-.04em}
+
+.wh-hero{--gm:max(20px,3vw);--gr:var(--gm);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;
+  margin-top:-86px;padding-top:86px;min-height:100vh;min-height:100svh;color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.wh-bgs{position:absolute;inset:0;z-index:-1;pointer-events:none;background:#06101e}
+.wh-bg{position:absolute;inset:0;
+  background:radial-gradient(64% 78% at 82% 16%,var(--s-v1),transparent 72%),radial-gradient(56% 64% at 6% 104%,var(--s-v2),transparent 72%),var(--s-bg)}
+.wh-bg.is-in{animation:wh-in 1.2s ease both}
+@keyframes wh-in{from{opacity:0}to{opacity:1}}
+.wh-hin{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(240px,1fr) auto}
+.wh-top{display:flex;justify-content:space-between;align-items:center;gap:10px 28px;padding-top:20px}
+.wh-crumb{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:rgba(243,246,250,.6);white-space:nowrap}
+.wh-crumb a{color:rgba(243,246,250,.85);text-decoration:none}
 .wh-crumb a:hover{color:#fff}
-.wh-meta{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px 18px;margin:0;max-width:640px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:color-mix(in srgb,var(--h-ink) 70%,transparent)}
-.wh-meta>span{display:inline-flex;align-items:center;gap:7px}
-.wh-meta>span[hidden]{display:none}
-.wh-meta-br{flex-basis:100%;height:0}
-.wh-meta-n{color:var(--h-ink)}
-.wh-meta-l{text-transform:uppercase;letter-spacing:.16em;color:var(--h-acc)}
-.wh-meta-l::before{content:"";width:18px;height:1px;background:currentColor}
-.wh-meta-a{color:var(--h-ink);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--h-ink) 30%,transparent)}
-.wh-meta-a:hover{border-bottom-color:var(--h-ink)}
-.wh-meta code,.wh-col code{font-family:var(--mono);font-size:inherit}
-.wh-meta-fb{color:color-mix(in srgb,var(--h-ink) 50%,transparent)}
-.wh-js .wh-meta-fb{display:none}
-.wh-staal{display:inline-block;width:10px;height:10px;border-radius:2px;border:1px solid rgba(255,255,255,.35);vertical-align:-1px}
-/* de kop van de klant: het hele middenvlak */
-.wh-stage{position:relative;margin:18px 0 0;min-height:0}
-.wh-stage,.wh-aa,.wh-diep{-webkit-user-select:none;user-select:none}
-.wh-kop{position:absolute;left:var(--wl);right:var(--wr);bottom:0;margin:0;color:var(--h-ink);
-  font-family:var(--font);font-weight:800;font-size:clamp(46px,min(10.4vw,15.5vh),210px);line-height:.98;letter-spacing:-.04em}
-.wh-kop-r{display:block}
-/* met JS wacht de stilstaande stand (Archivo) op de letters van de klant: zo verspringt er niets */
-.wh-js .wh-k0,.wh-js .wh-a0{visibility:hidden}
-.wh-kop em{font-style:normal;color:var(--h-acc)}
-.wh-fit{letter-spacing:-.01em}
-.wh-fit .wh-kop-r{white-space:nowrap;overflow:hidden;padding:.08em .14em .16em 0;margin:-.08em -.14em -.16em 0;
-  will-change:transform}
-.wh-fit .wh-kop-r>span{display:inline-block}
-.wh-it em{font-style:italic}
-.wh-in .wh-kop-r>span{animation:wh-op 1.05s cubic-bezier(.16,.84,.24,1) both;animation-delay:calc(var(--i) * 85ms + 60ms)}
-.wh-uit{pointer-events:none}
-.wh-uit .wh-kop-r>span{animation:wh-af .4s cubic-bezier(.55,0,.75,.2) both;animation-delay:calc(var(--i) * 35ms)}
-@keyframes wh-op{from{transform:translateY(115%) rotate(1.5deg);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
-@keyframes wh-af{to{transform:translateY(-112%);opacity:0}}
-/* onderaan: H1, lede en knop links, de namen rechts */
-.wh-onder{display:grid;grid-template-columns:minmax(0,600px) auto;justify-content:space-between;align-items:end;gap:28px 48px;padding-top:46px;padding-bottom:38px}
-.wh-onder::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;z-index:-1;pointer-events:none;
-  background:linear-gradient(0deg,color-mix(in srgb,var(--h-bg2) 86%,transparent),transparent)}
-.wh-tekst{display:flex;flex-direction:column}
-.wh-h1{margin:0;max-width:22em;color:#fff;font-weight:800;font-size:clamp(23px,2.25vw,33px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
-html[lang="fr"] .wh-h1{font-size:clamp(22px,2.1vw,31px)}
-.wh-lede{margin:14px 0 0;max-width:60ch;color:color-mix(in srgb,var(--h-ink) 78%,transparent);font-size:15px;line-height:1.6}
-.wh-knop{margin-top:22px}
-.wh-note{margin:12px 0 0;font-family:var(--mono);font-size:11.5px;color:color-mix(in srgb,var(--h-ink) 60%,transparent)}
-.wh-kies{display:flex;flex-direction:column;align-items:flex-end;padding-bottom:6px}
-.wh-hint{display:none;max-width:24ch;margin:0 0 12px;font-family:var(--mono);font-size:11px;line-height:1.5;text-align:right;color:color-mix(in srgb,var(--h-ink) 58%,transparent)}
-.wh-js .wh-hint{display:block}
-.wh-ks{display:flex;flex-direction:column;align-items:flex-end;gap:0;margin:0;padding:0;list-style:none}
-.wh-k{position:relative;display:inline-flex;align-items:center;gap:12px;padding:7px 0;font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:color-mix(in srgb,var(--h-ink) 58%,transparent);transition:color .25s ease}
-.wh-k::before{content:"";width:0;height:2px;background:var(--h-acc);transition:width .4s cubic-bezier(.2,.8,.2,1)}
-.wh-k:hover{color:#fff}
-.wh-k:hover::before{width:10px}
-.wh-k[aria-current]{color:#fff}
-.wh-k[aria-current]::before{width:28px}
+.wh-stand{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;justify-content:flex-end}
+.wh-vb{display:flex;align-items:center;gap:12px;margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:rgba(243,246,250,.72)}
+.wh-vb-t{padding:3px 8px;border:1px solid rgba(255,255,255,.34);border-radius:4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.wh-sf{display:inline-flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+.wh-sf-n{display:inline-block;min-width:28ch;color:#fff}
 
-/* ================================================================ werk: zes proefvellen */
-.wh-werk{padding:clamp(72px,10vw,128px) 0 0}
-.wh-werk>.wh-sh{margin-bottom:56px}
-.wh-vel{position:relative;overflow:hidden;color:var(--h-ink);padding:clamp(56px,8vw,112px) 0;
-  background:radial-gradient(70% 90% at 82% 18%,color-mix(in srgb,var(--h-acc) 16%,var(--h-bg)) 0%,var(--h-bg) 48%,var(--h-bg2) 100%)}
-.wh-vel+.wh-vel{border-top:1px solid rgba(255,255,255,.07)}
-.wh-vel-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"n n" "t b";gap:36px 64px;align-items:center}
-.wh-vel--r .wh-vel-in{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"n n" "b t"}
-.wh-vel-h{grid-area:n;min-width:0}
-.wh-vel-t{grid-area:t;min-width:0}
-.wh-vel-m{display:flex;gap:6px 18px;margin:0;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--h-ink) 62%,transparent)}
-.wh-vel-n{margin:10px 0 0;height:1.08em;overflow:hidden;white-space:nowrap;
-  font-family:var(--vf,var(--font));font-weight:var(--vw,800);font-style:normal;font-size:clamp(40px,11.4vw,140px);line-height:1.08;letter-spacing:var(--vl,-.035em);color:var(--h-ink)!important}
-.wh-vel{--dir:1}
-.wh-vel--r{--dir:-1}
-.wh-vel-b{grid-area:b;position:relative;padding:0 6% 9% 0;margin-right:calc(32px - var(--wl,32px));perspective:1800px}
-.wh-vel--r .wh-vel-b{padding:0 0 9% 6%;margin-right:0;margin-left:calc(32px - var(--wl,32px))}
-.wh-werk{--wl:max(32px,calc((100vw - 1180px) / 2 + 32px))}
-.wh-vel-z{margin:0;font-size:18px;font-weight:600;color:var(--h-ink)}
-.wh-vel-w{margin:12px 0 0;font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--h-ink) 78%,transparent)}
-.wh-vel-noot{margin:12px 0 0;font-size:14px;line-height:1.55;color:color-mix(in srgb,var(--h-ink) 64%,transparent)}
-.wh-col{margin:24px 0 0;border-top:1px solid color-mix(in srgb,var(--h-ink) 16%,transparent)}
-.wh-col>div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid color-mix(in srgb,var(--h-ink) 10%,transparent)}
-.wh-col dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--h-ink) 56%,transparent);padding-top:2px}
-.wh-col dd{margin:0;font-size:14px;line-height:1.5;color:var(--h-ink)}
-.wh-col .wh-staal{margin-right:8px}
-.wh-rol{font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--h-ink) 56%,transparent)}
-.wh-pil{display:inline-block;white-space:nowrap;padding:5px 14px;border-radius:999px;background:var(--h-kb);color:var(--h-kt);font-family:var(--vt,var(--font));font-size:13px;font-weight:600;line-height:20px}
-.wh-vel[data-id="bambine"] .wh-pil{border-radius:2px;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
-.wh-vel[data-id="madelyn"] .wh-pil,.wh-vel[data-id="kleinhof"] .wh-pil{border-radius:4px}
-.wh-vel-l{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;font-size:15px}
-.wh-vel-l a{color:var(--h-ink);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--h-ink) 36%,transparent);text-underline-offset:4px}
-.wh-vel-l a:hover{text-decoration-color:var(--h-ink)}
-.wh-desk,.wh-gsm{margin:0}
-.wh-desk{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 90px -30px rgba(0,0,0,.75),0 18px 36px rgba(0,0,0,.35);transform-origin:50% 60%;
-  transform:translate3d(0,calc(var(--py,0) * 24px),0) rotateY(calc(var(--py,0) * var(--dir) * -15deg)) rotateX(calc(var(--py,0) * 7deg))}
-.wh-desk img{width:100%;height:auto;aspect-ratio:960/600}
-.wh-gsm{position:absolute;right:0;bottom:0;width:27%;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 40px 70px -20px rgba(0,0,0,.8),0 0 0 6px rgba(0,0,0,.55);transform:translate3d(0,calc(var(--py,0) * -56px),0)}
-.wh-vel--r .wh-gsm{right:auto;left:0}
-.wh-gsm img{width:100%;height:auto;aspect-ratio:390/844}
-.wh-werk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:28px;padding-bottom:12px;font-family:var(--mono);font-size:12px;color:var(--dim)}
-.wh-werk-foot p{margin:0}
-.wh-werk-foot .wh-more{font-family:var(--font);font-size:15px}
+/* de naam: zo groot als het vlak toelaat. --w1 (alles op één regel) en --w2 (langste woord) in em, gemeten bij de bouw;
+   de grootste van de twee standen wint, en de tekst breekt vanzelf op dezelfde plaats. JS zet per laag een eigen maat. */
+.wh-stage{position:relative;container-type:size;margin:10px 0 0;-webkit-user-select:none;user-select:none}
+.wh-naam{position:absolute;left:var(--gm);right:var(--gr);bottom:0;margin:0;color:var(--s-ink);line-height:var(--lh);
+  font-size:max(min(calc((100cqw - var(--gm) - var(--gr)) * .96 / var(--w1)),calc(100cqh / var(--lh))),min(calc((100cqw - var(--gm) - var(--gr)) * .96 / var(--w2)),calc(100cqh / (2 * var(--lh)))));
+  overflow-wrap:normal;word-break:keep-all;hyphens:none;font-kerning:normal;font-variant-ligatures:common-ligatures}
+.wh-r{display:block;white-space:nowrap}
+.wh-naam.is-wacht{visibility:hidden}
+.wh-naam.is-in{z-index:2;animation:wh-veeg 1.15s cubic-bezier(.7,0,.25,1) both}
+.wh-naam.is-uit{z-index:1;animation:wh-weg 1.15s cubic-bezier(.7,0,.25,1) both}
+@keyframes wh-veeg{from{clip-path:polygon(-6% 120%,106% 120%,106% 120%,-6% 120%)}to{clip-path:polygon(-6% -30%,106% -30%,106% 120%,-6% 120%)}}
+@keyframes wh-weg{from{clip-path:polygon(-6% -30%,106% -30%,106% 120%,-6% 120%)}to{clip-path:polygon(-6% -30%,106% -30%,106% -30%,-6% -30%)}}
+.wh-maat{position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;font-size:100px;line-height:1;pointer-events:none}
+
+/* onderaan: H1, lede en knoppen links, het tekstveld en de sferen rechts */
+.wh-onder{display:grid;grid-template-columns:minmax(0,640px) minmax(280px,380px);justify-content:space-between;align-items:end;gap:26px 56px;padding-top:30px;padding-bottom:36px}
+.wh-tekst{display:flex;flex-direction:column}
+.wh-h1{margin:0;max-width:22em;color:#fff;font-weight:800;font-size:clamp(23px,2.2vw,32px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
+html[lang="fr"] .wh-h1{font-size:clamp(22px,2.05vw,30px)}
+.wh-lede{margin:12px 0 0;max-width:62ch;color:rgba(243,246,250,.8);font-size:15px;line-height:1.6}
+.wh-knop{margin-top:20px}
+.wh-note{margin:10px 0 0;font-family:var(--mono);font-size:11.5px;color:rgba(243,246,250,.6)}
+.wh-paneel{display:none;flex-direction:column;gap:10px;padding:18px 18px 16px;border:1px solid rgba(255,255,255,.14);border-radius:16px;
+  background:rgba(3,7,14,.5);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.wh-js .wh-paneel{display:flex}
+.wh-lab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,246,250,.78)}
+.wh-in{width:100%;height:50px;padding:0 16px;border:1px solid rgba(255,255,255,.26);border-radius:10px;background:rgba(0,0,0,.35);color:#fff;
+  font-family:var(--font);font-size:18px;font-weight:600;letter-spacing:-.01em;caret-color:#43b581}
+.wh-in::placeholder{color:rgba(243,246,250,.42);font-weight:500}
+.wh-in:hover{border-color:rgba(255,255,255,.42)}
+#main .wh-in:focus-visible{outline-offset:2px;border-color:#9dbcf0}
+.wh-chips{display:flex;flex-wrap:wrap;gap:6px}
+.wh-chip{height:30px;padding:0 11px;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:transparent;color:rgba(243,246,250,.76);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.wh-chip:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.wh-chip[aria-pressed="true"]{background:#f3f6fa;border-color:#f3f6fa;color:#06101e}
+.wh-priv{margin:2px 0 0;font-family:var(--mono);font-size:10.5px;line-height:1.5;color:rgba(243,246,250,.56)}
+
+/* breed scherm: de naam links over de volle hoogte, de tekst en het tekstveld in een kolom rechts */
+@media (min-width:1000px){
+  .wh-hero{--wr:max(32px,calc((100vw - 1180px) / 2 + 32px))}
+  .wh-hin{grid-template-columns:minmax(0,1fr) calc(clamp(320px,27vw,400px) + var(--wr));grid-template-rows:auto minmax(0,1fr);column-gap:clamp(28px,3vw,56px)}
+  .wh-top{grid-column:1/-1}
+  .wh-stage{grid-column:1;grid-row:2;margin:6px 0 34px}
+  .wh-hero{--gr:0px}
+  .wh-onder{grid-column:2;grid-row:2;display:flex;flex-direction:column;justify-content:space-between;gap:28px;
+    max-width:none;margin:0;padding:24px var(--wr) 34px 0}
+  .wh-h1{font-size:clamp(24px,2.1vw,31px)}
+  html[lang="fr"] .wh-h1{font-size:clamp(22px,1.9vw,28px)}
+  .wh-lede{font-size:14.5px;line-height:1.6}
+}
+
+/* ================================================================ werk: de carousel "Echt werk" (een strip, geen tweede hero)
+   Naar het voorbeeld van .ws-car op de live pagina: zonder JS of bij minder beweging een rij om zelf te scrollen. */
+.wh-werk{--wl:max(32px,calc((100vw - 1180px) / 2 + 32px));position:relative;padding:clamp(64px,8vw,112px) 0 clamp(48px,6vw,80px);overflow:hidden;
+  background:linear-gradient(180deg,rgba(3,7,14,.6),rgba(3,7,14,0) 60%)}
+.wh-car-kop{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.wh-car-t{max-width:720px}
+.wh-car-lede{margin:14px 0 0;max-width:60ch;color:var(--mid);font-size:16px;line-height:1.6}
+.wh-car-noot{margin:12px 0 0;font-family:var(--mono);font-size:12px;line-height:1.55;color:var(--hi)}
+.wh-car-acties{display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap}
+.wh-alle{display:inline-flex;align-items:center;gap:8px;padding:8px 0;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);text-decoration:none;white-space:nowrap}
+.wh-alle svg,.wh-case svg{width:14px;height:14px;transition:transform .25s ease}
+.wh-alle:hover{color:#fff}
+.wh-alle:hover svg,.wh-case:hover svg{transform:translateX(3px)}
+.wh-baan{margin-top:clamp(28px,3.4vw,44px);overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:rgba(150,190,235,.3) transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%)}
+.wh-rij{display:flex;gap:18px;width:max-content;margin:0;padding:6px var(--wl) 14px;list-style:none}
+.wh-werk.is-live .wh-baan{overflow:hidden;cursor:grab;touch-action:pan-y}
+.wh-werk.is-live .wh-baan.is-slepen{cursor:grabbing}
+.wh-werk.is-live .wh-rij{will-change:transform}
+.wh-baan.is-slepen a{pointer-events:none}
+.wh-kaart{flex:0 0 auto;display:flex;flex-direction:column;width:clamp(272px,29vw,380px);margin:0;padding:18px 18px 14px;border-radius:16px;
+  background:radial-gradient(90% 70% at 100% 0%,rgba(47,116,224,.16),transparent 62%),linear-gradient(160deg,#0d1626,#070b13);
+  box-shadow:inset 0 0 0 1px rgba(160,195,235,.12);transition:box-shadow .3s ease}
+.wh-kaart:hover,.wh-kaart:focus-within{box-shadow:inset 0 0 0 1px rgba(157,188,240,.34)}
+.wh-kaart-m{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.wh-kaart-n{margin:8px 0 0;font-size:25px;font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.wh-kaart-l{margin:6px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:11px;color:var(--mid)}
+.wh-kaart-l span{color:var(--dim);margin-right:4px}
+.wh-kaart-b{margin:12px -8px 0}
+.wh-kaart-i{width:100%;height:auto;aspect-ratio:640/400;-webkit-user-drag:none;user-select:none}
+.wh-kaart-g{margin:8px 0 0;min-height:3.9em;padding-top:10px;border-top:1px solid rgba(160,195,235,.1);font-family:var(--mono);font-size:10.5px;line-height:1.5;letter-spacing:.04em;color:var(--hi)}
+.wh-kaart-a{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:auto 0 0;padding-top:10px;font-size:13.5px}
+.wh-case{display:inline-flex;align-items:center;gap:6px;color:#43b581;font-weight:600;text-decoration:none}
+.wh-dom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:11.5px;color:var(--mid);text-decoration:none}
+.wh-dom:hover,.wh-case:hover{color:#fff}
+
 
 /* ================================================================ rust: één korte zin, groot */
 .wh-rust{padding:clamp(88px,14vw,180px) 0;background:radial-gradient(60% 80% at 20% 50%,rgba(47,116,224,.13),transparent 70%)}
@@ -212,15 +226,15 @@ html[lang="fr"] .wh-h1{font-size:clamp(22px,2.1vw,31px)}
 .wh-sd dt,.wh-vg-r dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
 .wh-sd dd,.wh-vg-r dd{margin:2px 0 0;color:var(--hi);font-size:15px;line-height:1.55}
 
-/* bewijs: groot beeld van de kliniek */
-.wh-bewijs{position:relative;isolation:isolate;min-height:clamp(560px,88vh,860px);display:flex;align-items:flex-end;padding:clamp(72px,10vw,120px) 0 clamp(56px,7vw,96px);overflow:hidden}
-.wh-bw-f{position:absolute;inset:0;z-index:-1;margin:0}
-.wh-bw-i{width:100%;height:100%;object-fit:cover;object-position:60% 30%;opacity:.5}
-.wh-bw-f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,16,.92) 0%,rgba(5,9,16,.55) 55%,rgba(5,9,16,.2) 100%),linear-gradient(0deg,rgba(5,9,16,.95) 0%,transparent 60%)}
+
+/* bewijs: Clinic3D, met een klein beeld bij het citaat */
+.wh-bewijs{background:radial-gradient(60% 70% at 90% 20%,rgba(230,196,110,.06),transparent 70%)}
 .wh-bw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 72px;align-items:end}
-.wh-q{margin:28px 0 0;padding:0}
+.wh-bw-q{margin:28px 0 0}
+.wh-q{margin:0;padding:0}
 .wh-q p{margin:0;color:#fff;font-weight:600;font-size:clamp(22px,2.6vw,36px);line-height:1.25;letter-spacing:-.02em}
-.wh-q-b{margin:16px 0 0;font-family:var(--mono);font-size:12.5px;color:var(--mid)}
+.wh-q-b{display:flex;align-items:center;gap:14px;margin:20px 0 0;font-family:var(--mono);font-size:12.5px;color:var(--mid)}
+.wh-bw-i{flex:none;width:96px;height:60px;border-radius:8px;object-fit:cover;object-position:60% 30%;border:1px solid var(--line-2)}
 .wh-bw-c .wh-intro{margin:0;font-size:15.5px}
 .wh-nums{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin:24px 0}
 .wh-nums>div{border-top:1px solid rgba(230,196,110,.3);padding-top:12px}
@@ -252,6 +266,8 @@ html[lang="fr"] .wh-h1{font-size:clamp(22px,2.1vw,31px)}
 .wh-meer .wh-dts .wh-dt:first-child{margin-top:0}
 .wh-faqsec{background:rgba(4,9,18,.45)}
 .wh-fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px;align-items:start}
+.wh-fq>.wh-sh{grid-column:1/-1;max-width:none}
+.wh-faqs{grid-column:2}
 .wh-fq .wh-sh{margin:0}
 .wh-faq{border-top:1px solid var(--line)}
 .wh-faqs .wh-faq:last-child{border-bottom:1px solid var(--line)}
@@ -273,64 +289,52 @@ html[lang="fr"] .wh-h1{font-size:clamp(22px,2.1vw,31px)}
 .wh-groep a{color:var(--hi);text-decoration:none}
 .wh-groep a:hover{color:#43b581}
 
-/* slot: een lege proefdruk voor jouw zaak */
+
+/* slot: de naam uit het eerste scherm komt terug */
 .wh-cta{position:relative;overflow:hidden;padding:clamp(88px,13vw,170px) 0;border-top:1px solid var(--line);
   background:radial-gradient(70% 90% at 80% 100%,rgba(31,158,95,.2),transparent 70%),radial-gradient(60% 70% at 10% 0%,rgba(47,116,224,.16),transparent 70%),#07101d}
-.wh-cta-groot{margin:0 0 48px;font-weight:800;font-size:clamp(42px,8.4vw,132px);line-height:.95;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(220,232,245,.42);text-wrap:balance}
+.wh-cta-groot{margin:0 0 48px;font-weight:800;font-size:clamp(40px,8vw,128px);line-height:.95;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(220,232,245,.42);text-wrap:balance;overflow-wrap:anywhere}
+.wh-cta-naam{color:#fff;-webkit-text-stroke:0}
 .wh-cta-t{max-width:640px}
 .wh-cta-t p{margin:16px 0 28px;color:var(--mid);font-size:17px;line-height:1.6}
 
 /* ================================================================ breedtes */
-@media (min-width:761px) and (max-width:1299px){
-  .wh-kies{padding-bottom:78px}
-}
 @media (max-width:1099px){
   .wh-plans{grid-template-columns:1fr}
   .wh-of{justify-content:center}
   .wh-bw,.wh-tm,.wh-meer-g,.wh-fq,.wh-achter-g{grid-template-columns:1fr}
+  .wh-faqs{grid-column:1}
   .wh-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .wh-onder{grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:24px 32px}
 }
 @media (max-width:900px){
-  .wh-vel-in,.wh-vel--r .wh-vel-in{grid-template-columns:1fr;grid-template-areas:"n" "b" "t";gap:28px}
-  .wh-vel-b,.wh-vel--r .wh-vel-b{padding:0 10% 12% 0;margin:0}
-  .wh-vel--r .wh-gsm{left:auto;right:0}
-  .wh-gsm{width:30%}
   .wh-sds{grid-template-columns:1fr}
 }
+@media (min-width:761px) and (max-width:999px){
+  .wh-onder{padding-bottom:92px}
+}
 @media (max-width:760px){
-  .wh-hero{--wl:20px;--wr:20px}
+  .wh-hero{--gm:18px;--gr:18px}
+  .wh-werk{--wl:20px}
   .wh-wrap{padding:0 20px}
-  .wh-diep{width:100%;height:78%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 48%,#000 80%,rgba(0,0,0,.5) 100%);mask-image:linear-gradient(0deg,transparent 0,#000 48%,#000 80%,rgba(0,0,0,.5) 100%)}
-  .wh-hin{grid-template-rows:auto minmax(max(250px,44svh),1fr) auto}
-  .wh-top{flex-direction:column;gap:10px;padding-top:14px}
-  .wh-meta{justify-content:flex-start;align-content:flex-start;gap:4px 14px;height:52px;font-size:10.5px}
-  .wh-meta>.wh-meta-br,.wh-meta>.wh-meta-c{display:none}
-  .wh-kop{font-size:clamp(40px,13.5vw,64px)}
-  .wh-meta>.wh-meta-s{display:none}
-  .wh-js .wh-hint{display:none}
-  .wh-onder{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:18px;padding-bottom:30px}
-  .wh-kies{order:-1;align-items:stretch;padding:0}
-  .wh-hint{text-align:left;max-width:none;margin-bottom:6px}
-  .wh-ks{flex-direction:row;align-items:center;gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:30px}
-  .wh-ks::-webkit-scrollbar{display:none}
-  .wh-k{white-space:nowrap;padding:10px 0;font-size:12px}
-  .wh-k::before{position:absolute;left:0;bottom:2px}
-  .wh-k[aria-current]::before{width:100%}
-  .wh-k:hover::before{width:0}
-  .wh-k[aria-current]:hover::before{width:100%}
-  .wh-knop{order:2}
+  .wh-hin{grid-template-rows:auto minmax(34svh,1fr) auto}
+  .wh-top{flex-direction:column;align-items:flex-start;gap:10px;padding-top:12px}
+  .wh-stand{justify-content:space-between;width:100%;flex-wrap:nowrap}
+  .wh-vb{gap:10px;font-size:11px;min-width:0}
+  .wh-sf,.wh-sf-n{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .wh-pz{margin-left:auto}
+  .wh-pz{height:30px;padding:0 10px 0 9px}
+  .wh-onder{grid-template-columns:minmax(0,1fr);gap:22px;padding-top:20px;padding-bottom:30px}
+  .wh-paneel{order:-1;padding:14px 14px 12px;gap:9px}
+  .wh-in{height:48px}
   .wh-lede{order:3;margin-top:18px}
-  .wh-h1{font-size:clamp(22px,6.4vw,27px)}
-  .wh-col>div{grid-template-columns:96px minmax(0,1fr)}
+  .wh-knop{order:2;margin-top:16px}
+  .wh-h1{font-size:clamp(21px,6vw,26px)}
+  html[lang="fr"] .wh-h1{font-size:clamp(20px,5.6vw,24px)}
   .wh-vg-r{grid-template-columns:1fr}
   .wh-vg-r dl{grid-template-columns:1fr}
   .wh-list--2{grid-template-columns:1fr}
   .wh-plan{padding:28px 22px 24px}
-  .wh-bewijs{display:block;padding-top:0;min-height:0}
-  .wh-bw-f{position:relative;height:58vw;min-height:240px}
-  .wh-bw-f::after{background:linear-gradient(0deg,rgba(5,9,16,1) 0%,transparent 70%)}
-  .wh-bw-i{opacity:.62}
-  .wh-bw{margin-top:-60px;position:relative}
   .wh-nums{grid-template-columns:1fr 1fr}
   .wh-groepen{grid-template-columns:1fr}
 }
@@ -338,23 +342,35 @@ html[lang="fr"] .wh-h1{font-size:clamp(22px,2.1vw,31px)}
   .wh-hero{margin-top:-74px;padding-top:74px}
   .wh-steps{grid-template-columns:1fr}
   .wh-btn,.wh-btn2{padding:0 20px;font-size:15px}
+  .wh-kaart{width:78vw}
+  .wh-car-acties{width:100%;justify-content:space-between}
+  .wh-hero .wh-btns{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){
+  .wh-sf-l{display:none}
+  .wh-pz-hero{width:32px;padding:0;justify-content:center}
+  .wh-pz-hero .wh-pz-t{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .wh-chip{padding:0 10px}
 }
 @media (max-width:359px){
-  .wh-hero{--wl:16px;--wr:16px}
+  .wh-hero{--gm:14px;--gr:14px}
+  .wh-werk{--wl:16px}
   .wh-wrap{padding:0 16px}
   .wh-btn,.wh-btn2{padding:0 16px;font-size:14px}
+  .wh-chip{padding:0 9px}
   .wh-nums{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
-  .wh-hero{transition:none}
-  .wh-in .wh-kop-r>span,.wh-uit .wh-kop-r>span{animation:none}
-  .wh-foto,.wh-foto.wh-f-in,.wh-foto.wh-f-in.is-on,.wh-aa span,.wh-desk,.wh-gsm{transition:none;transform:none}
-  .wh-foto.wh-f-in{opacity:.88}
+  .wh-naam.is-in,.wh-bg.is-in{animation:none}
+  .wh-naam.is-uit{animation:none;visibility:hidden}
+  .wh-baan{scroll-snap-type:x mandatory}
+  .wh-kaart{scroll-snap-align:center;transition:none}
 }
 @media (forced-colors:active){
-  .wh-kop,.wh-kop em{color:CanvasText}
-  .wh-aa{display:none}
-  .wh-k[aria-current]{text-decoration:underline}
-  .wh-btn,.wh-btn2,.wh-pil{border:1px solid ButtonText}
+  .wh-naam{color:CanvasText}
+  .wh-bgs{display:none}
+  .wh-chip[aria-pressed="true"]{outline:2px solid Highlight}
+  .wh-btn,.wh-btn2,.wh-pz,.wh-chip,.wh-in{border:1px solid ButtonText}
+  .wh-kaart{border:1px solid CanvasText}
   .wh-cta-groot{color:CanvasText;-webkit-text-stroke:0}
 }

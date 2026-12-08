@@ -52,7 +52,12 @@
     "gsm": "assets/werk/amakhosi2-gsm-780.webp",
     "desk": "assets/werk/amakhosi2-desk-1440.webp",
     "wat": "Warm, dark and regal, like the sauna itself. On a phone, the booking button sits right below the text.",
-    "actie": "Reserveer uw moment"
+    "actie": "Reserveer uw moment",
+    "gebouwd": [
+     "Website",
+     "Online booking and payment",
+     "Automated emails"
+    ]
    },
    {
     "id": "clinic3d",
@@ -66,7 +71,12 @@
     "gsm": "assets/werk/clinic3d2-gsm-780.webp",
     "desk": "assets/werk/clinic3d-desk-1440.webp",
     "wat": "Calm and refined, with the doctor himself in the picture. Patients book their appointment online, without calling.",
-    "actie": "Boek je afspraak"
+    "actie": "Boek je afspraak",
+    "gebouwd": [
+     "Website",
+     "Online diary",
+     "Automated emails"
+    ]
    },
    {
     "id": "bambine",
@@ -80,7 +90,12 @@
     "gsm": "assets/werk/bambine-gsm-780.webp",
     "desk": "assets/werk/websites/bambine-desk-1440.webp",
     "wat": "Soft and warm, for parents with a baby. Price, age and water temperature are right there on the first screen.",
-    "actie": "Reserveer jullie moment"
+    "actie": "Reserveer jullie moment",
+    "gebouwd": [
+     "Website",
+     "Booking system with add-ons",
+     "Digital gift voucher"
+    ]
    },
    {
     "id": "madelyn",
@@ -94,7 +109,12 @@
     "gsm": "assets/werk/madelyn-gsm-780.webp",
     "desk": "assets/werk/websites/kaart-madelyn-960.webp",
     "wat": "Bold and red, the way a Belgian chip shop should be. The menu and the phone number are at the top, because that is what people come for.",
-    "actie": "Bekijk het menu"
+    "actie": "Bekijk het menu",
+    "gebouwd": [
+     "Website",
+     "Menu",
+     "Groups and day trips"
+    ]
    },
    {
     "id": "kleinhof",
@@ -108,7 +128,11 @@
     "gsm": "assets/werk/kleinhof2-gsm-780.webp",
     "desk": "assets/werk/kleinhof-desk-1440.webp",
     "wat": "Earthy and calm, with the farm's own field as the first image. A site that tells you where the food comes from.",
-    "actie": "Lees het verhaal"
+    "actie": "Lees het verhaal",
+    "gebouwd": [
+     "Website",
+     "Newsletter"
+    ]
    },
    {
     "id": "mett-u",
@@ -122,10 +146,21 @@
     "gsm": "assets/werk/mettu-gsm-780.webp",
     "desk": "assets/werk/mettu-desk-1440.webp",
     "wat": "Built in the page builder of our platform. We built the other five by hand.",
-    "actie": "Lid worden of doneren"
+    "actie": "Lid worden of doneren",
+    "gebouwd": [
+     "Website",
+     "Automated follow-up",
+     "CRM"
+    ]
    }
   ],
-  "more": "All six in the portfolio"
+  "more": "All six in the portfolio",
+  "carousel": {
+   "label": "Real work",
+   "lede": "We don't have reviews yet. We do have six businesses you can look at for yourself.",
+   "alle": "All cases in the portfolio",
+   "case": "Case"
+  }
  },
  "prijs": {
   "h2": "How much does website design cost?",

@@ -1,0 +1,263 @@
+[
+ {
+  "ontwerp": "g",
+  "taal": "nl",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1668,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 14,
+   "extern": 0,
+   "totaal": 211257,
+   "eigenJS": 2800,
+   "alleJS": 40470,
+   "eigenCSS": 9866,
+   "alleCSS": 50819,
+   "fonts": 66714,
+   "beelden": 44324
+  },
+  "klantBoven": {
+   "320": [],
+   "390": [],
+   "768": [],
+   "1440": [],
+   "1920": []
+  }
+ },
+ {
+  "ontwerp": "g",
+  "taal": "en",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1680,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 14,
+   "extern": 0,
+   "totaal": 211277,
+   "eigenJS": 2800,
+   "alleJS": 40470,
+   "eigenCSS": 9866,
+   "alleCSS": 50819,
+   "fonts": 66714,
+   "beelden": 44324
+  },
+  "klantBoven": {
+   "320": [],
+   "390": [],
+   "768": [],
+   "1440": [],
+   "1920": []
+  }
+ },
+ {
+  "ontwerp": "g",
+  "taal": "fr",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": [
+     "ul.wg-car-rij",
+     "li.wg-car-k",
+     "div.wg-car-v"
+    ]
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1756,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 14,
+   "extern": 0,
+   "totaal": 211901,
+   "eigenJS": 2800,
+   "alleJS": 40470,
+   "eigenCSS": 9866,
+   "alleCSS": 50819,
+   "fonts": 66714,
+   "beelden": 44324
+  },
+  "klantBoven": {
+   "320": [],
+   "390": [],
+   "768": [],
+   "1440": [],
+   "1920": []
+  }
+ }
+]

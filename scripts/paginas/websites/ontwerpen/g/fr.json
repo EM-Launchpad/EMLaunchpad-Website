@@ -1,78 +1,85 @@
 {
  "x": {
   "podium": {
-   "kop": "Clinic3D, Hasselt",
-   "wat": "Page d'accueil, 6 novembre 2026",
-   "label": "La page d'accueil de Clinic3D en neuf couches : six pour le site web gratuit, trois pour Croissance en ligne",
-   "hint": "Faites défiler, elle se démonte",
-   "bron": "Voir clinic3d.be"
-  },
-  "fasen": [
-   {
-    "k": "La vraie page d'accueil",
-    "t": "Voici la page d'accueil que nous avons construite pour Clinic3D à Hasselt. Nous la démontons, pour que vous voyiez de quoi un site web est fait."
-   },
-   {
-    "k": "Site web gratuit",
-    "t": "Six couches forment votre site web, de l'hébergement au bouton. Nous les concevons et les construisons autour de votre commerce, sans frais de départ. Ensuite, vous payez 100 € par an HTVA."
-   },
-   {
-    "k": "Croissance en ligne",
-    "t": "Trois couches font d'un visiteur un client : l'agenda, votre profil Google et les e-mails après un rendez-vous. Elles sont dans Croissance en ligne, et votre site web y est inclus aussi."
-   },
-   {
-    "k": "Deux prix",
-    "t": "Rassemblez les couches et il vous reste deux choix. Votre site web seul, ou votre site web avec tout ce qu'il faut pour attirer des clients."
-   }
-  ],
-  "service": {
-   "h2": "Ce que vous recevez, couche par couche."
-  },
-  "groep": {
+   "label": "Exemple : un site web pour votre commerce, décomposé en huit couches. Chaque couche indique si elle est dans le site web gratuit, dans Croissance en ligne ou à part.",
+   "naam": "Votre commerce",
    "erin": "votre site web est inclus"
   },
+  "site": {
+   "naam": "Votre commerce",
+   "adres": "votrecommerce.be",
+   "home": "Accueil",
+   "menu": [
+    "Offre",
+    "À propos",
+    "Contact"
+   ],
+   "eyebrow": "Votre métier, votre commune",
+   "kop": "Votre commerce, en ligne.",
+   "knop": "Prendre rendez-vous",
+   "agenda": "Choisissez un moment",
+   "dagen": [
+    "lun",
+    "mar",
+    "mer",
+    "jeu",
+    "ven"
+   ],
+   "google": "Votre métier dans votre commune",
+   "acties": [
+    "Site web",
+    "Itinéraire",
+    "Appeler",
+    "Réserver"
+   ],
+   "mails": [
+    "Confirmation",
+    "Rappel",
+    "Demande d'avis"
+   ],
+   "beheer": [
+    "Hébergement",
+    "Gestion",
+    "Adaptations"
+   ]
+  },
+  "apart": "À part",
   "lagen": [
    {
-    "id": "beheer",
+    "id": "domein",
+    "naam": "Nom de domaine",
+    "pakket": "apart",
+    "zin": "Votre propre adresse sur internet, comme votrecommerce.be. Votre nom de domaine se paie à part, quel que soit le pack."
+   },
+   {
+    "id": "hosting",
     "naam": "Hébergement et gestion",
     "pakket": "gratis",
-    "zin": "Nous mettons votre site en ligne sur votre propre nom de domaine et l'adaptons quand quelque chose change dans votre commerce."
+    "zin": "Nous mettons votre site en ligne et nous en occupons. Si quelque chose change dans votre commerce, nous l'adaptons."
    },
    {
     "id": "ontwerp",
     "naam": "Design",
     "pakket": "gratis",
-    "zin": "Les couleurs, les formes et les polices de la clinique elle-même. Pas un modèle avec un autre logo."
+    "zin": "Des couleurs, des polices et des formes pensées pour votre commerce. Pas un modèle avec un autre logo."
    },
    {
-    "id": "beelden",
-    "naam": "Images",
+    "id": "fotos",
+    "naam": "Photos",
     "pakket": "gratis",
-    "zin": "Des photos du médecin et du cabinet, pour que vous voyiez chez qui vous entrez."
+    "zin": "Vos propres photos de votre commerce, à la bonne taille, pour qu'elles se chargent vite, même sur mobile."
    },
    {
-    "id": "tekst",
+    "id": "teksten",
     "naam": "Textes",
     "pakket": "gratis",
-    "zin": "Écrits pour les patients et structurés pour que Google puisse bien les lire."
-   },
-   {
-    "id": "merk",
-    "naam": "Logo et menu",
-    "pakket": "gratis",
-    "zin": "Le logo, le menu et le numéro de téléphone, en haut de chaque page."
+    "zin": "Nous les écrivons à partir de ce que vous nous racontez, pour qu'un client comprenne tout de suite ce que vous faites et que Google lise bien votre site."
    },
    {
     "id": "knop",
-    "naam": "Bouton",
-    "pakket": "gratis",
-    "zin": "Une seule action claire. Sur mobile, il se trouve juste sous le texte, là où se trouve déjà votre pouce."
-   },
-   {
-    "id": "agenda",
-    "naam": "Agenda",
+    "naam": "Bouton et agenda",
     "pakket": "groeien",
-    "zin": "L'agenda de notre plateforme, derrière le bouton. Les patients choisissent eux-mêmes un moment, sans téléphoner."
+    "zin": "Un seul bouton clair, avec l'agenda de notre plateforme derrière. Vos clients choisissent eux-mêmes un moment, sans téléphoner."
    },
    {
     "id": "google",
@@ -87,31 +94,10 @@
     "zin": "Une confirmation, un rappel et, après le rendez-vous, une demande d'avis, automatiquement et par e-mail."
    }
   ],
-  "kaart": {
-   "agenda_titel": "Choisir un moment",
-   "dagen": [
-    "lu",
-    "ma",
-    "me",
-    "je",
-    "ve"
-   ],
-   "google_acties": [
-    "Site web",
-    "Itinéraire",
-    "Appeler",
-    "Rendez-vous"
-   ],
-   "mails": [
-    "Confirmation",
-    "Rappel",
-    "Demande d'avis"
-   ],
-   "beheer": [
-    "clinic3d.be",
-    "hébergement",
-    "mises à jour"
-   ]
+  "service": {
+   "h2": "Ce que vous recevez, couche par couche.",
+   "intro": "Quatre couches sont dans le site web gratuit. Trois s'ajoutent avec Croissance en ligne, qui inclut aussi votre site. Seul votre nom de domaine se paie à part.",
+   "twijfel": "Vous hésitez sur les couches dont vous avez besoin ? Nous les passons en revue ensemble pendant la démo gratuite, couche par couche."
   },
   "prijs": {
    "ook": "aussi dans le site web gratuit",
@@ -121,7 +107,6 @@
    "agenda_knop": "Ouvrir notre agenda"
   },
   "meer": {
-   "lagen": "Chaque couche expliquée",
    "stappen": "Ce que nous faisons et ce que vous faites, étape par étape",
    "vergelijk": "Voir les trois côte à côte"
   },
@@ -134,9 +119,6 @@
   "stappen": {
    "wij": "Nous",
    "jij": "Vous"
-  },
-  "slot": {
-   "alt": "La page d'accueil de Clinic3D, de nouveau assemblée"
   }
  }
 }

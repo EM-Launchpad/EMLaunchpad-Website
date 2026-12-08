@@ -1,26 +1,54 @@
 {
  "x": {
-  "wand": {
-   "hint_muis": "Beweeg over de wand",
-   "hint_sleep": "Sleep om rond te kijken"
+  "demo": {
+   "naam": "Jouw zaak",
+   "nav": [
+    "Aanbod",
+    "Over ons",
+    "Contact"
+   ],
+   "titel": "Hier komt jouw verhaal.",
+   "tekst": "Wat je doet, voor wie en hoe klanten je vinden. In je eigen kleuren en woorden.",
+   "knop": "Maak een afspraak",
+   "beeld": "Foto van jouw zaak",
+   "kaarten": [
+    {
+     "t": "Aanbod",
+     "s": "Wat je verkoopt of doet"
+    },
+    {
+     "t": "Over ons",
+     "s": "Wie er achter je zaak staat"
+    },
+    {
+     "t": "Vind ons",
+     "s": "Adres, kaart en route"
+    }
+   ],
+   "uitleg": "Voorbeeld van een website voor jouw zaak. Het is één pagina die zich herschikt voor een computer, een tablet en een gsm.",
+   "formaten": [
+    "Computer",
+    "Tablet",
+    "Gsm"
+   ],
+   "groep": "Bekijk het voorbeeld op",
+   "greep": "Breedte van het scherm",
+   "hint": "Sleep aan de greep"
   },
   "werk": {
-   "knop": "De knop op de site",
-   "alt_desk": "{naam}: de startpagina op de computer",
-   "alt_gsm": "{naam}: de startpagina op de gsm",
-   "meer_titel": "Hoe we een website rond jouw zaak ontwerpen",
+   "alt_desk": "{naam}: de startpagina op een computer",
+   "alt_gsm": "{naam}: de startpagina op een gsm",
+   "meer_titel": "Hoe we een website rond jouw zaak ontwerpen, voor elk scherm",
    "meer": [
-    "We beginnen niet bij een sjabloon, maar bij je zaak. In de demo vragen we wat je klant op je site moet kunnen: reserveren, een afspraak boeken, het menu bekijken of bellen. Die ene actie krijgt de beste plek, op de computer en op de gsm.",
+    "We beginnen niet bij een sjabloon, maar bij je zaak. In de demo vragen we wat je klant op je site moet kunnen: reserveren, een afspraak boeken, het menu bekijken of bellen. Die ene actie krijgt de beste plek.",
     "Daarna kiezen we kleuren, lettertypes en beelden die bij je zaak passen. Een sauna mag warm en donker zijn, een kliniek rustig en verzorgd, een frituur stevig en rood. Daarom lijkt geen van de zes sites hierboven op een andere.",
-    "Kijk ook naar de knoppen op de bordjes hierboven. Amakhosi vraagt om een moment te reserveren, Clinic3D om een afspraak te boeken en Frituur Madelyn om het menu te bekijken. Elke zaak verwacht iets anders van een bezoeker, dus elke site vraagt iets anders.",
-    "Het eerste scherm op de gsm ontwerpen we even zorgvuldig als dat op de computer: wat je eerst ziet, waar de knop staat en hoe groot de tekst is. Daarom hangt bij elke site hierboven ook de gsm.",
+    "Je klanten kiezen zelf hoe ze je zaak opzoeken: 's avonds op de bank met hun gsm, overdag op het werk aan een computer, in het weekend op een tablet. Daarom ontwerpen we niet eerst voor één scherm om het daarna voor de andere wat bij te werken.",
+    "Elke site ontwerpen we tegelijk voor de computer, de tablet en de gsm. Het blijft dezelfde website, die zich herschikt: kolommen schuiven onder elkaar, het menu wordt een knop en de belangrijkste knop komt binnen bereik van je duim.",
+    "Kijk naar het voorbeeld bovenaan. Op de computer staan tekst en foto naast elkaar en zie je het hele menu. Op een tablet schuift de foto onder de tekst. Op de gsm wordt het menu één knop, staat alles onder elkaar en komt de knop om een afspraak te maken onderaan, waar je duim hem vindt.",
+    "Het eerste scherm op de gsm krijgt evenveel aandacht als dat op de computer: wat je eerst ziet, waar de knop staat en hoe groot de tekst is. Daarom zie je bij elke site hierboven ook de gsm.",
     "Vijf van de zes bouwden we met de hand. Mett-U bouwden we in de paginabouwer van ons platform. Je website kan in het Nederlands, Frans of Engels.",
-    "Alle beelden op de wand en hierboven zijn schermafbeeldingen van de echte sites, geen ontwerpen die nooit online gingen. Wil je zien hoe ze werken, open ze dan zelf op je gsm."
-   ],
-   "bouw": {
-    "hand": "Met de hand gebouwd",
-    "platform": "Gebouwd in de paginabouwer van ons platform"
-   }
+    "\"Jouw zaak\" in dat voorbeeld bestaat niet: het is een voorbeeld, geen klant. Het werkt wel zoals je eigen site zal werken: sleep aan de greep en kijk hoe dezelfde pagina zich aanpast. De zes sites hierboven staan echt online, dus open ze gerust zelf op je gsm."
+   ]
   },
   "prijs": {
    "of": "of"

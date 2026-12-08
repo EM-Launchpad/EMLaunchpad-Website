@@ -1,7 +1,4 @@
 {
- "1440": [{"wacht": 600}, {"muis": [74, 28], "duur": 200}, {"wacht": 700}, {"muis": [30, 62], "duur": 200}, {"wacht": 900},
-          {"scroll": 820, "duur": 600}, {"wacht": 900}, {"scroll": 820, "duur": 600}, {"wacht": 900},
-          {"scroll": 820, "duur": 600}, {"wacht": 900}, {"scroll": 700, "duur": 600}, {"wacht": 2500}],
- "390": [{"wacht": 1000}, {"scroll": 760, "duur": 900}, {"wacht": 700}, {"scroll": 760, "duur": 900}, {"wacht": 700},
-         {"scroll": 760, "duur": 900}, {"wacht": 600}, {"scroll": 700, "duur": 900}, {"wacht": 2500}]
+ "1440": [{"wacht": 2700}, {"muis": [84, 57], "duur": 700}, {"wacht": 1300}, {"muis": [84, 42], "duur": 500}, {"wacht": 900}, {"muis": [40, 22], "duur": 700}, {"wacht": 8200}],
+ "390": [{"wacht": 15000}]
 }

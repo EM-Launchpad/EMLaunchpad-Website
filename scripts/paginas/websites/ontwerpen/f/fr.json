@@ -1,22 +1,57 @@
 {
  "x": {
-  "gsm": {
-   "titel": "Trois vrais sites sur un smartphone, avec le bouton de réservation mesuré",
-   "op": "Sur le smartphone",
-   "kies": "Choisissez un commerce",
-   "knop": "Bouton de réservation",
-   "knop2": "Plus un bouton de réservation dans la barre du haut",
-   "van": "du premier écran",
-   "zone": "Zone du pouce, une approximation",
-   "maat": "390 × 844 pixels, mesuré le 6/11/2026",
-   "hint": "Touchez le smartphone ou balayez pour changer de commerce.",
-   "alt": "Premier écran du site web de {naam} sur un smartphone",
-   "lees": "{naam} : le bouton de réservation commence à {px} du haut, soit {pct} du premier écran.",
-   "waar": {
-    "amakhosi": "Le bouton se trouve sous le texte sur le sauna, avec un deuxième bouton pour les formules en dessous.",
-    "clinic3d": "Le bouton se trouve juste sous la courte présentation, avec un bouton pour les traitements en dessous.",
-    "bambine": "Le bouton se trouve sous le texte, sur la photo, avec un bouton pour les bons cadeaux en dessous."
-   }
+  "demo": {
+   "titel": "Comment un client réserve sur le site de votre commerce",
+   "zaak": "Votre commerce",
+   "beeld": "Votre photo",
+   "boven": "Votre métier, votre commune",
+   "kop": "Bienvenue dans votre commerce.",
+   "tekst": "Ici, vous dites en deux phrases ce que vous faites et pour qui.",
+   "knop": "Prendre rendez-vous",
+   "knop2": "Découvrir nos services",
+   "wat": "Ce que nous faisons",
+   "diensten": [
+    "Votre premier service",
+    "Votre deuxième service"
+   ],
+   "kies": "Choisissez un moment",
+   "dagen": [
+    "lun",
+    "mar",
+    "mer",
+    "jeu",
+    "ven"
+   ],
+   "dagen_lang": [
+    "Lundi",
+    "Mardi",
+    "Mercredi",
+    "Jeudi",
+    "Vendredi"
+   ],
+   "uren": [
+    "9h00",
+    "10h30",
+    "11h30",
+    "13h00",
+    "14h30",
+    "16h00"
+   ],
+   "ok": "Rendez-vous confirmé",
+   "wanneer": "{dag} à {uur}",
+   "mail": "Vous recevez une confirmation par e-mail.",
+   "opnieuw": "Recommencer",
+   "label_k": "Bouton de réservation",
+   "label_t": "à hauteur de pouce",
+   "stappen": [
+    "Le bouton de réservation, à hauteur de pouce",
+    "Votre client choisit un moment",
+    "Confirmation par e-mail"
+   ],
+   "pakket": "Les rendez-vous en ligne sont inclus dans Croissance en ligne.",
+   "hint": "Touchez vous-même le bouton de réservation du smartphone.",
+   "lees_kies": "Le choix des moments est ouvert.",
+   "lees_ok": "Exemple : rendez-vous confirmé, {wanneer}."
   },
   "meet": {
    "h2": "À hauteur de pouce : où est le bouton de réservation ?",
@@ -48,6 +83,10 @@
   },
   "team": {
    "alt": "Photo de {naam}"
+  },
+  "werk": {
+   "alt": "Page d'accueil de {domein} sur un ordinateur et un smartphone",
+   "rij": "Du vrai travail, six cartes"
   }
  }
 }

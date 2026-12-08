@@ -1,46 +1,33 @@
-# Ontwerp G: "Uit elkaar, over het volle scherm".
+# Ontwerp G: "Uit elkaar" (ronde 3).
 #
-# Ideezin: we nemen de echte startpagina van Clinic3D uit elkaar, over je hele scherm, en bij elke laag zie je of ze
-# in de gratis website zit of in Online groeien; daarna schuiven de lagen samen tot de twee prijzen.
+# Ideezin: we halen een website voor jouw zaak voor je ogen uit elkaar, en bij elke laag staat wat erin zit en wat ze kost:
+# vier lagen in de gratis website (€0, daarna €100 per jaar), drie in Online groeien (€200 per maand), de domeinnaam apart.
 #
-# Het ene bewegende object: de startpagina van clinic3d.be (schermafbeelding van 6/11/2026, op de gsm de gsm-versie),
-# groot over het volle scherm en in diepte gekanteld (CSS 3D). Bij de eerste muisbeweging komen de lagen los; bij het
-# scrollen valt ze uit elkaar in negen lagen (sticky podium in een hoge buhne, de pagina scrolt gewoon mee), krijgt
-# elke laag haar label, en schuiven de lagen samen in twee groepen: gratis website en Online groeien.
-# Tekst, beelden, logo en menu en knop zijn uitsneden van de echte schermafbeelding met de vakken uit sites.json
-# (lagen.py, overgenomen van ontwerp C); agenda, Google-profiel en e-mails zijn zichtbaar Voorbeeld.
-# Zonder JS en met minder beweging: de lagen staan uit elkaar met hun labels, alles daaronder leesbaar onder elkaar.
-import html, os, re, sys
+# Het ene bewegende object: een verzonnen website "Jouw zaak" (zichtbaar Voorbeeld), in de huisstijl van EM Launchpad,
+# volledig in HTML/CSS getekend (geen beelden, geen klantensite), over de volle hoogte van het eerste scherm in CSS 3D.
+# De acht lagen zweven open en dicht (websites-g.css: @property --e en --fz), met een label per laag. Bij het laden valt
+# de pagina één keer uit elkaar; daarna ademt ze traag open en dicht, met een pauzeknop (websites-g.js). Wijs je een label
+# aan, dan licht die laag op en staat alles stil. Minder beweging en zonder JS: de lagen staan stil uit elkaar met labels.
+#
+# Daaronder de bescheiden carousel "Echt werk" (#werk) met de zes echte sites op laptop en gsm.
+import html, re
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-from lagen import VAKKEN, PAD  # noqa: E402
+PREFIX, CSS, JS, V, FILE = 'wg', 'websites-g.css', 'websites-g.js', '20261208k', 'websites-g'
+MONO_PRELOAD = True  # mono staat in de labels, het kruimelpad en de noot van het eerste scherm: vroeg laden, anders wacht de LCP erop
 
-PREFIX, CSS, JS, V, FILE = 'wg', 'websites-g.css', 'websites-g.js', '20261208g', 'websites-g'
-MONO_PRELOAD = False  # mono staat alleen in kleine labels: geen preload, zodat het beeld in de hero eerder binnen is
-
-LAGEN = ('beheer', 'ontwerp', 'beelden', 'tekst', 'merk', 'knop', 'agenda', 'google', 'mails')
-GSM_MQ = '(max-width: 699px)'
-DESK_MQ = '(min-width: 700px)'
+# lagen van onder naar boven (de volgorde in de json)
+LAGEN = ('domein', 'hosting', 'ontwerp', 'fotos', 'teksten', 'knop', 'google', 'mails')
 ARR = ('<svg aria-hidden="true" fill="none" height="14" viewBox="0 0 16 16" width="14"><path d="M3 8h10M9 4l4 4-4 4" '
        'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/></svg>')
-PIJL_OMLAAG = ('<svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16"><path d="M8 2v11M4 9l4 4 4-4" '
-               'stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"/></svg>')
+PAUZE = ('<svg aria-hidden="true" class="wg-ip" height="12" viewBox="0 0 12 12" width="12"><path d="M3 2v8M9 2v8" '
+         'stroke="currentColor" stroke-linecap="round" stroke-width="2"/></svg>'
+         '<svg aria-hidden="true" class="wg-is" height="12" viewBox="0 0 12 12" width="12"><path d="M3 1.8v8.4L10 6z" '
+         'fill="currentColor"/></svg>')
 
 
 def preload(L, lang, pre):
-    """De twee beelden van het object in de hero: de schermafbeelding en de ontwerplaag, alleen de maat die past."""
-    o = []
-    for href, srcset, mq in (
-            ('assets/werk/websites/clinic3d-gsm-780.webp',
-             'assets/werk/websites/clinic3d-gsm-390.webp 1x, assets/werk/websites/clinic3d-gsm-780.webp 2x', GSM_MQ),
-            ('assets/websites-g/clinic3d-ontwerp-gsm-780.webp',
-             'assets/websites-g/clinic3d-ontwerp-gsm-390.webp 1x, assets/websites-g/clinic3d-ontwerp-gsm-780.webp 2x', GSM_MQ),
-            ('assets/werk/websites/clinic3d-desk-1440.webp', None, DESK_MQ),
-            ('assets/websites-g/clinic3d-ontwerp-desk-1440.webp', None, DESK_MQ)):
-        ss = (' imagesrcset="%s"' % ', '.join(pre + p for p in srcset.split(', '))) if srcset else ''
-        o.append('<link as="image" fetchpriority="high" href="%s%s"%s media="%s" rel="preload"/>' % (pre, href, ss, mq))
-    return '\n'.join(o)
+    """Het eerste scherm heeft geen beelden: niets te preloaden."""
+    return ''
 
 
 def esc(s):
@@ -49,18 +36,6 @@ def esc(s):
 
 def attr(s):
     return html.escape(str(s), quote=True)
-
-
-def num(v):
-    return ('%.2f' % v).rstrip('0').rstrip('.')
-
-
-def crop(v, kind):
-    """Uitsnede van de echte schermafbeelding: een vak in procent, met een kleine marge."""
-    p = PAD[kind]
-    x, y = max(0.0, v['x'] - p), max(0.0, v['y'] - p)
-    w, h = min(100.0 - x, v['w'] + 2 * p), min(100.0 - y, v['h'] + 2 * p)
-    return '<i class="wg-c" style="--x:%s;--y:%s;--w:%s;--h:%s"></i>' % (num(x), num(y), num(w), num(h))
 
 
 def onderlijn(h1, lang):
@@ -76,66 +51,91 @@ def marker(pakket):
     return '<i aria-hidden="true" class="wg-m wg-m--%s"></i>' % pakket
 
 
+def pakket_naam(L, pakket):
+    return {'gratis': L['prijs']['gratis']['naam'], 'groeien': L['prijs']['groeien']['naam'], 'apart': L['x']['apart']}[pakket]
+
+
+def pakket_prijs(L, lid, pakket):
+    """De prijs onder elk label, letterlijk uit de gedeelde teksten (prijs.*)."""
+    g, r = L['prijs']['gratis'], L['prijs']['groeien']
+    if pakket == 'apart':
+        return g['noot']
+    if pakket == 'groeien':
+        return '%s %s' % (r['prijs'], r['prijs_sub'])
+    if lid == 'hosting':
+        return g['jaar']
+    return '%s %s' % (g['prijs'], g['prijs_sub'])
+
+
 # ---------------------------------------------------------------------------------------------
-# het object: de startpagina in negen lagen
+# het object: de website van jouw zaak in acht lagen (alles getekend, geen beelden)
 # ---------------------------------------------------------------------------------------------
 
 def laag_inhoud(lid, L):
-    X, ui = L['x'], L['ui']
-    K = X['kaart']
+    S, ui = L['x']['site'], L['ui']
     vb = '<span class="wg-vb">%s</span>' % esc(ui['example'])
+    if lid == 'domein':
+        return ('<span class="wg-adres"><i class="wg-slot-i"></i>%s</span>' % esc(S['adres']))
+    if lid == 'hosting':
+        kaartjes = ''.join('<span class="wg-pg wg-pg--%d">%s</span>' % (i + 1, esc(m)) for i, m in enumerate(S['menu']))
+        return ('<span class="wg-boom"><span class="wg-pg wg-pg--0">%s</span>%s<i class="wg-tak"></i></span>'
+                '<span class="wg-beheer">%s</span>' % (esc(S['home']), kaartjes, ''.join('<span>%s</span>' % esc(b) for b in S['beheer'])))
     if lid == 'ontwerp':
-        return '<i class="wg-o"></i>'
-    if lid in ('beelden', 'tekst', 'merk', 'knop'):
-        return ''.join('<span class="wg-v wg-v--%s">%s</span>' % (kind, ''.join(crop(v, kind) for v in VAKKEN[kind] if v['laag'] == lid))
-                       for kind in ('desk', 'gsm'))
-    if lid == 'beheer':
-        return '<span class="wg-plaat">%s</span>' % ''.join('<span>%s</span>' % esc(t) for t in K['beheer'])
-    if lid == 'agenda':
+        return ('<i class="wg-o-bar"></i><i class="wg-o-boog"></i><i class="wg-o-raam wg-o-raam--1"></i><i class="wg-o-raam wg-o-raam--2"></i>'
+                '<i class="wg-o-raam wg-o-raam--3"></i><i class="wg-o-raam wg-o-raam--4"></i><i class="wg-o-lijn"></i>'
+                '<span class="wg-o-kleur"><i></i><i></i><i></i><i></i></span><span class="wg-o-aa">Aa</span>')
+    if lid == 'fotos':
+        return ('<i class="wg-f wg-f--1"></i><i class="wg-f wg-f--2"></i><i class="wg-f wg-f--3"></i><i class="wg-f wg-f--4"></i>')
+    if lid == 'teksten':
+        menu = ''.join('<span>%s</span>' % esc(m) for m in S['menu'])
+        return ('<span class="wg-t-logo"><i></i>%s</span><span class="wg-t-menu">%s</span>'
+                '<span class="wg-t-eb">%s</span><span class="wg-t-kop">%s</span>'
+                '<span class="wg-t-reg"><i></i><i></i><i></i></span><span class="wg-t-voet"><i></i><i></i><i></i></span>'
+                % (esc(S['naam']), menu, esc(S['eyebrow']), esc(S['kop'])))
+    if lid == 'knop':
         dagen = ''.join('<span class="wg-dag"><b>%s</b><i></i><i%s></i><i></i></span>'
-                        % (esc(d), ' class="wg-kies"' if i == 2 else '') for i, d in enumerate(K['dagen']))
-        return ('<span class="wg-kaart wg-kaart--agenda">%s<span class="wg-kt">%s</span><span class="wg-dagen">%s</span></span>'
-                % (vb, esc(K['agenda_titel']), dagen))
+                        % (esc(d), ' class="wg-kies"' if i == 2 else '') for i, d in enumerate(S['dagen']))
+        return ('<span class="wg-knop">%s</span><span class="wg-kaart wg-kaart--agenda">%s<span class="wg-kt">%s</span>'
+                '<span class="wg-dagen">%s</span></span>' % (esc(S['knop']), vb, esc(S['agenda']), dagen))
     if lid == 'google':
-        c = L['werk']['items'][1]
-        acties = ''.join('<span>%s</span>' % esc(a) for a in K['google_acties'])
-        return ('<span class="wg-kaart wg-kaart--google">%s<span class="wg-kt">%s</span><span class="wg-ks">%s, %s</span>'
-                '<span class="wg-acties">%s</span></span>' % (vb, esc(c['naam']), esc(c['zaak']), esc(c['gemeente']), acties))
+        acties = ''.join('<span>%s</span>' % esc(a) for a in S['acties'])
+        return ('<span class="wg-kaart wg-kaart--google">%s<span class="wg-kg">G</span><span class="wg-kt">%s</span>'
+                '<span class="wg-ks">%s</span><span class="wg-acties">%s</span></span>' % (vb, esc(S['naam']), esc(S['google']), acties))
     if lid == 'mails':
-        rijen = ''.join('<span class="wg-mail"><i></i>%s</span>' % esc(m) for m in K['mails'])
+        rijen = ''.join('<span class="wg-mail"><i></i>%s</span>' % esc(m) for m in S['mails'])
         return '<span class="wg-kaart wg-kaart--mails">%s%s</span>' % (vb, rijen)
     return ''
 
 
 def podium(L, lang, H):
     X, P, ui = L['x'], L['prijs'], L['ui']
-    S = X['podium']
     lagen = {l['id']: l for l in X['lagen']}
     assert tuple(lagen) == LAGEN, 'lagen in de json moeten in de vaste volgorde staan'
-    naam = {'gratis': P['gratis']['naam'], 'groeien': P['groeien']['naam']}
-    o = ['<figure aria-label="%s" class="wg-podium" role="group">' % attr(S['label']),
+    o = ['<figure aria-label="%s" class="wg-podium" data-wg="">' % attr(X['podium']['label']),
          '<div aria-hidden="true" class="wg-scene"><div class="wg-stack">']
     for i, lid in enumerate(LAGEN):
-        l = lagen[lid]
         o.append('<div class="wg-l wg-l--%s wg-p--%s" style="--i:%d">%s</div>'
-                 % (lid, l['pakket'], i, laag_inhoud(lid, L)))
+                 % (lid, lagen[lid]['pakket'], i, laag_inhoud(lid, L)))
     o.append('</div></div>')
+    # de labels, van boven naar onder (zoals je ze leest)
     o.append('<ul class="wg-labels">')
-    for i, lid in enumerate(LAGEN):
+    for i in reversed(range(len(LAGEN))):
+        lid = LAGEN[i]
         l = lagen[lid]
-        vb = '<span class="wg-lvb">%s</span>' % esc(ui['example']) if l['pakket'] == 'groeien' else ''
-        o.append('<li class="wg-lab wg-p--%s" style="--i:%d"><span class="wg-ln">%s</span>'
-                 '<span class="wg-lp">%s<span>%s</span>%s</span></li>'
-                 % (l['pakket'], i, esc(l['naam']), marker(l['pakket']), esc(naam[l['pakket']]), vb))
+        o.append('<li class="wg-lab wg-lab--%s wg-p--%s" style="--i:%d"><span class="wg-ln">%s</span>'
+                 '<span class="wg-lp">%s<span class="wg-lpn">%s</span></span><span class="wg-lb">%s</span></li>'
+                 % (lid, l['pakket'], i, esc(l['naam']), marker(l['pakket']), esc(pakket_naam(L, l['pakket'])),
+                    esc(pakket_prijs(L, lid, l['pakket']))))
     o.append('</ul>')
-    # de twee groepen met hun prijs (zelfde tekst als in #prijs, dus voor schermlezers verborgen)
+    # legende met de twee prijzen (op de gsm, waar de labels alleen de naam tonen)
     g, r = P['gratis'], P['groeien']
-    o.append('<div aria-hidden="true" class="wg-groepen"><i class="wg-beugel wg-beugel--gratis"></i><i class="wg-beugel wg-beugel--groeien"></i>'
-             '<p class="wg-g wg-g--gratis"><span class="wg-gk">%s%s</span><b>%s</b><span class="wg-gs">%s</span></p>'
-             '<p class="wg-g wg-g--groeien"><span class="wg-gk">%s%s</span><b>%s</b><span class="wg-gs">%s, %s</span></p></div>'
+    o.append('<div class="wg-leg0"><p>%s<b>%s</b> <span>%s, %s</span></p><p>%s<b>%s</b> <span>%s %s, %s</span></p></div>'
              % (marker('gratis'), esc(g['naam']), esc(g['prijs']), esc(g['jaar']),
-                marker('groeien'), esc(r['naam']), esc(r['prijs']), esc(r['prijs_sub']), esc(X['groep']['erin'])))
-    o.append('<figcaption class="wg-meta">%s<span>%s</span></figcaption>' % (esc(S['kop']), esc(S['wat'])))
+                marker('groeien'), esc(r['naam']), esc(r['prijs']), esc(r['prijs_sub']), esc(X['podium']['erin'])))
+    o.append('<figcaption class="wg-meta"><span class="wg-vb2">%s</span><span>%s</span></figcaption>'
+             % (esc(ui['example']), esc(X['podium']['naam'])))
+    o.append('<button class="wg-pauze" data-pauze="" data-p="%s" data-s="%s" hidden="" type="button">%s<span>%s</span></button>'
+             % (attr(ui['pause']), attr(ui['play']), PAUZE, esc(ui['pause'])))
     o.append('</figure>')
     return '\n'.join(o)
 
@@ -145,59 +145,88 @@ def podium(L, lang, H):
 # ---------------------------------------------------------------------------------------------
 
 def hero(L, lang, H):
-    h, ui, S = L['hero'], L['ui'], L['x']['podium']
+    h, ui = L['hero'], L['ui']
     return '\n'.join([
         '<section class="wg-hero">',
         '<div class="wg-intro">',
-        '<div class="wg-kb">',
         '<nav aria-label="%s" class="wg-crumb">%s<span aria-hidden="true">/</span><span aria-current="page">%s</span></nav>'
         % (attr(ui['crumb_label']), H.a('Diensten', L['crumbs'][1]), esc(L['crumbs'][2])),
         '<h1 class="wg-h1">%s</h1>' % onderlijn(h['h1'], lang),
-        '</div>',
-        '<div class="wg-zij">',
         '<p class="wg-lede" data-lede="">%s</p>' % H.md(h['lede']),
         '<div class="wg-cta">%s<a class="wg-btn2" href="#werk">%s</a></div>' % (H.book(h['cta'], 'wg-btn', ARR), esc(h['cta2'])),
         '<p class="wg-note">%s</p>' % esc(h['cta_note']),
         '</div>',
-        '</div>',
-        '<p class="wg-hint" hidden="">%s%s</p>' % (PIJL_OMLAAG, esc(S['hint'])),
+        podium(L, lang, H),
         '</section>'])
 
 
-def fasen(L, lang, H):
-    X = L['x']
-    F = X['fasen']
-    o = ['<div class="wg-fasen">']
-    for i, f in enumerate(F):
-        pak = {1: 'gratis', 2: 'groeien'}.get(i)
-        k = (marker(pak) if pak else '') + esc(f['k'])
-        inner = '<p class="wg-fk">%s</p>' % k
-        if i == 0:
-            inner += '<h2>%s</h2>' % esc(X['service']['h2'])
-        inner += '<p class="wg-ft">%s</p>' % esc(f['t'])
-        if i == 0:
-            inner += '<p class="wg-fl">%s</p>' % H.a(L['werk']['items'][1]['href'], X['podium']['bron'], 'wg-pijl')
-        o.append('<div class="wg-fase" data-f="%d"><div class="wg-fb">%s</div></div>' % (i, inner))
-    o.append('</div>')
+def gsm_klein(src):
+    """De gsm-schermafbeelding in de carousel: een kleine afgeleide (assets/websites-g/, maak_car.py)."""
+    naam = src.rsplit('/', 1)[1].replace('-780.webp', '')
+    return 'assets/websites-g/car-%s-200.webp' % naam
+
+
+def laptop_klein(src):
+    """De laptop in de carousel: 480 px breed (assets/websites-g/, maak_car.py); de 960 van de kaart voor scherpe schermen."""
+    return 'assets/websites-g/car-%s-480.webp' % src.rsplit('/', 1)[1].replace('kaart-', '').replace('-960.webp', '')
+
+
+def werk(L, lang, H):
+    W, ui, X = L['werk'], L['ui'], L['x']
+    C = W['carousel']
+    o = ['<section class="wg-car" data-car="" id="werk">', '<div class="wg-w wg-car-kop">',
+         '<div><p class="wg-car-label">%s</p><h2>%s</h2><p class="wg-car-lede">%s</p><p class="wg-car-noot">%s</p></div>'
+         % (esc(C['label']), esc(W['h2']), esc(W['intro']), esc(C['lede'])),
+         '<div class="wg-car-acties"><button class="wg-pauze wg-pauze--car" data-car-pauze="" data-p="%s" data-s="%s" hidden="" type="button">%s<span>%s</span></button>%s</div>'
+         % (attr(ui['pause']), attr(ui['play']), PAUZE, esc(ui['pause']), H.a('Portfolio', C['alle'], 'wg-car-alle', raw=False)),
+         '</div>',
+         '<div class="wg-car-baan" data-car-baan="">', '<ul class="wg-car-rij" data-car-rij="">']
+    for s in W['items']:
+        o.append(
+            '<li class="wg-car-k">'
+            '<div class="wg-car-v"><span class="wg-car-laptop">%s</span><span class="wg-car-gsm">%s</span></div>'
+            '<div class="wg-car-t"><p class="wg-car-z">%s, %s</p><h3>%s</h3><p class="wg-car-g">%s</p>'
+            '<p class="wg-car-l">%s%s</p></div>'
+            '</li>'
+            % (H.img(laptop_klein(s['kaart']), 480, 300, '%s %s' % (X['werk']['alt'], s['domein']), 'wg-car-img',
+                     srcset=[(laptop_klein(s['kaart']), '480w'), (s['kaart'], '960w')], sizes='(max-width: 699px) 58vw, 250px'),
+               H.img(gsm_klein(s['gsm']), 200, 433, '', 'wg-car-img'),
+               esc(s['zaak']), esc(s['gemeente']), esc(s['naam']), esc(' · '.join(s['gebouwd'])),
+               H.a(s['portfolio'], C['case'], 'wg-car-case'), H.a(s['href'], s['domein'], 'wg-car-dom')))
+    o += ['</ul>', '</div>', '</section>']
     return '\n'.join(o)
+
+
+def service(L, lang, H):
+    X = L['x']
+    lagen = X['lagen']
+    items = ''.join('<li class="wg-p--%s"><h3>%s%s</h3><p class="wg-zp">%s</p><p>%s</p></li>'
+                    % (l['pakket'], marker(l['pakket']), esc(l['naam']), esc(pakket_naam(L, l['pakket'])), esc(l['zin']))
+                    for l in reversed(lagen))
+    return '\n'.join([
+        '<section class="wg-service" id="service">',
+        '<div class="wg-sec wg-lagen"><div class="wg-w">',
+        '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(X['service']['h2']), esc(X['service']['intro'])),
+        '<ul class="wg-zl">%s</ul>' % items,
+        '<p class="wg-twijfel">%s %s</p>' % (esc(X['service']['twijfel']), H.book(L['hero']['cta'], 'wg-btn2 wg-btn2--s')),
+        '</div></div>',
+        prijs(L, lang, H),
+        '</section>'])
 
 
 def prijs(L, lang, H):
     P, X = L['prijs'], L['x']
     g, r, u = P['gratis'], P['groeien'], P['uitbreid']
     ook = {0, 1, 2}   # ontwerp, website, hosting en beheer: ook in de gratis website
-    lagen = X['lagen']
     o = ['<div class="wg-prijs" id="prijs">', '<div class="wg-w">',
          '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(P['h2']), esc(P['intro'])),
          '<div class="wg-pk">',
-         # gratis website
          '<div class="wg-pkol wg-p--gratis">',
          '<h3>%s%s</h3>' % (marker('gratis'), esc(g['naam'])),
          '<p class="wg-bedrag"><b>%s</b> <span>%s</span></p><p class="wg-jaar">%s</p>' % (esc(g['prijs']), esc(g['prijs_sub']), esc(g['jaar'])),
          '<ul class="wg-pl">%s</ul>' % ''.join('<li>%s</li>' % esc(t) for t in g['regels']),
          '<p class="wg-pn">%s</p>' % esc(g['noot']),
          '</div>',
-         # online groeien
          '<div class="wg-pkol wg-p--groeien">',
          '<h3>%s%s</h3>' % (marker('groeien'), esc(r['naam'])),
          '<p class="wg-bedrag"><b>%s</b> <span>%s</span></p><p class="wg-jaar">%s</p>' % (esc(r['prijs']), esc(r['prijs_sub']), esc(r['jaar'])),
@@ -215,36 +244,7 @@ def prijs(L, lang, H):
          '<div class="wg-uit"><h3>%s</h3><ul>%s</ul></div>' % (esc(u['titel']), ''.join(
              '<li>%s<span>%s</span></li>' % (H.a(i['href'], i['naam']), esc(i['prijs'])) for i in u['items'])),
          '<p class="wg-plinks">%s</p>' % H.md(P['links']),
-         # de negen lagen in woorden
-         '<details class="wg-meer wg-meer--lagen"><summary>%s</summary><ul class="wg-zl">%s</ul></details>' % (
-             esc(X['meer']['lagen']), ''.join(
-                 '<li class="wg-p--%s"><span class="wg-zn">%s%s</span><span class="wg-zz">%s</span></li>'
-                 % (l['pakket'], marker(l['pakket']), esc(l['naam']), esc(l['zin'])) for l in reversed(lagen))),
          '</div>', '</div>']
-    return '\n'.join(o)
-
-
-def buhne(L, lang, H):
-    """Hero, podium en #service in één hoge buhne: het podium blijft staan terwijl de pagina gewoon scrolt."""
-    return '\n'.join(['<div class="wg-buhne" data-wg="">', hero(L, lang, H), podium(L, lang, H),
-                      '<section class="wg-service" id="service">', fasen(L, lang, H), prijs(L, lang, H), '</section>',
-                      '</div>'])
-
-
-def werk(L, lang, H):
-    W, ui, X = L['werk'], L['ui'], L['x']
-    o = ['<section class="wg-sec wg-werk" id="werk">', '<div class="wg-w">',
-         '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(W['h2']), esc(W['intro'])),
-         '</div>',
-         '<ul class="wg-sites">']
-    for i, s in enumerate(W['items']):
-        o.append('<li class="wg-site wg-site--%d"><div class="wg-sf">%s</div><div class="wg-sb"><h3>%s</h3>'
-                 '<p class="wg-sz">%s, %s</p><p class="wg-sw">%s</p><p class="wg-sl">%s%s</p></div></li>'
-                 % (i, H.img(s['kaart'], 960, 600, '%s %s' % (X['werk']['alt'], s['naam']), 'wg-simg',
-                             sizes='(max-width: 699px) 92vw, (max-width: 1099px) 46vw, 640px'),
-                    esc(s['naam']), esc(s['zaak']), esc(s['gemeente']), esc(s['wat']),
-                    H.a(s['href'], '%s %s' % (ui['visit'], s['domein'])), H.a(s['portfolio'], ui['portfolio_label'])))
-    o += ['</ul>', '<div class="wg-w"><p class="wg-more">%s</p></div>' % H.a('Portfolio', W['more'], 'wg-btn2'), '</section>']
     return '\n'.join(o)
 
 
@@ -252,14 +252,13 @@ def bewijs(L, lang, H):
     B, X = L['bewijs'], L['x']
     cijfers = ''.join('<li><b>%s</b><span>%s</span></li>' % (esc(c['getal']), esc(c['label'])) for c in B['cijfers'])
     return '\n'.join([
-        '<section class="wg-sec wg-bewijs">',
-        '<div class="wg-bbeeld">%s</div>' % H.img('assets/video/interview-dr-kenis-poster.webp', 1280, 800, X['bewijs']['alt'], 'wg-bimg',
-                                                   sizes='100vw'),
-        '<div class="wg-w">',
-        '<div class="wg-kop"><h2>%s</h2><p>%s</p></div>' % (esc(B['h2']), esc(B['intro'])),
-        '<figure class="wg-quote"><blockquote><p>%s</p></blockquote><figcaption>%s</figcaption></figure>' % (esc(B['citaat']), esc(B['bron'])),
+        '<section class="wg-sec wg-bewijs">', '<div class="wg-w wg-bg">',
+        '<div class="wg-kop"><h2>%s</h2><p>%s</p>' % (esc(B['h2']), esc(B['intro'])),
+        '<figure class="wg-quote"><blockquote><p>%s</p></blockquote><figcaption>%s%s</figcaption></figure>'
+        % (esc(B['citaat']), H.img('assets/video/interview-dr-kenis-poster.webp', 1280, 800, X['bewijs']['alt'], 'wg-bimg',
+                                   sizes='96px'), '<span>%s</span>' % esc(B['bron'])),
+        '<p class="wg-blink">%s</p></div>' % H.a(B['href'], B['link'], 'wg-pijl'),
         '<ul class="wg-cijf">%s</ul>' % cijfers,
-        '<p class="wg-blink">%s</p>' % H.a(B['href'], B['link'], 'wg-btn2'),
         '</div>', '</section>'])
 
 
@@ -325,18 +324,14 @@ def links(L, lang, H):
 
 
 def cta(L, lang, H):
-    C, X = L['cta'], L['x']
+    C = L['cta']
     return '\n'.join([
-        '<section class="wg-sec wg-slot">', '<div class="wg-w wg-sg">',
+        '<section class="wg-sec wg-slot">', '<div class="wg-w">',
         '<div class="wg-st"><h2>%s</h2><p>%s</p>' % (esc(C['h2']), esc(C['tekst'])),
         '<div class="wg-cta">%s%s</div></div>' % (H.book(C['knop'], 'wg-btn', ARR), H.a(C['href2'], C['knop2'], 'wg-btn2')),
-        '<div class="wg-samen">%s</div>' % H.img('assets/websites-g/clinic3d-samen-desk-960.webp', 960, 600, X['slot']['alt'], 'wg-simg2',
-                                                 srcset=[('assets/websites-g/clinic3d-samen-desk-960.webp', '960w'),
-                                                         ('assets/websites-g/clinic3d-samen-desk-1440.webp', '1440w')],
-                                                 sizes='(max-width: 699px) 88vw, 560px'),
         '</div>', '</section>'])
 
 
 def body(L, lang, H):
-    return '\n'.join([buhne(L, lang, H), werk(L, lang, H), bewijs(L, lang, H), stappen(L, lang, H), vergelijk(L, lang, H),
-                      team(L, lang, H), faq(L, lang, H), links(L, lang, H), cta(L, lang, H)])
+    return '\n'.join([hero(L, lang, H), werk(L, lang, H), service(L, lang, H), bewijs(L, lang, H), stappen(L, lang, H),
+                      vergelijk(L, lang, H), team(L, lang, H), faq(L, lang, H), links(L, lang, H), cta(L, lang, H)])

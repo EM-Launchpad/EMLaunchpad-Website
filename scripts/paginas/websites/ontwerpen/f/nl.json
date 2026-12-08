@@ -1,22 +1,57 @@
 {
  "x": {
-  "gsm": {
-   "titel": "Drie echte sites op een gsm, met de gemeten boekknop",
-   "op": "Op de gsm",
-   "kies": "Kies een zaak",
-   "knop": "Boekknop",
-   "knop2": "Plus een boekknop in de balk bovenaan",
-   "van": "van het eerste scherm",
-   "zone": "Duimzone, een benadering",
-   "maat": "390 × 844 pixels, gemeten op 6/11/2026",
-   "hint": "Tik op de gsm of veeg om van zaak te wisselen.",
-   "alt": "Eerste scherm van de website van {naam} op een gsm",
-   "lees": "{naam}: de boekknop begint op {px} van de bovenkant, {pct} van het eerste scherm.",
-   "waar": {
-    "amakhosi": "De knop staat onder de uitleg over de sauna, met een tweede knop voor de arrangementen eronder.",
-    "clinic3d": "De knop staat meteen onder de korte uitleg, met een knop voor de behandelingen eronder.",
-    "bambine": "De knop staat onder de uitleg, op de foto, met een knop voor de cadeaubonnen eronder."
-   }
+  "demo": {
+   "titel": "Zo boekt een klant op de website van jouw zaak",
+   "zaak": "Jouw zaak",
+   "beeld": "Jouw foto",
+   "boven": "Jouw vak, jouw gemeente",
+   "kop": "Welkom bij jouw zaak.",
+   "tekst": "Hier vertel je in twee zinnen wat je doet en voor wie.",
+   "knop": "Boek een afspraak",
+   "knop2": "Bekijk wat we doen",
+   "wat": "Wat we doen",
+   "diensten": [
+    "Jouw eerste dienst",
+    "Jouw tweede dienst"
+   ],
+   "kies": "Kies een moment",
+   "dagen": [
+    "ma",
+    "di",
+    "wo",
+    "do",
+    "vr"
+   ],
+   "dagen_lang": [
+    "Maandag",
+    "Dinsdag",
+    "Woensdag",
+    "Donderdag",
+    "Vrijdag"
+   ],
+   "uren": [
+    "09:00",
+    "10:30",
+    "11:30",
+    "13:00",
+    "14:30",
+    "16:00"
+   ],
+   "ok": "Afspraak bevestigd",
+   "wanneer": "{dag} om {uur}",
+   "mail": "Je krijgt een bevestiging per e-mail.",
+   "opnieuw": "Opnieuw",
+   "label_k": "Boekknop",
+   "label_t": "op duimhoogte",
+   "stappen": [
+    "Boekknop op duimhoogte",
+    "Je klant kiest een moment",
+    "Bevestiging per e-mail"
+   ],
+   "pakket": "Online afspraken zitten in Online groeien.",
+   "hint": "Tik zelf op de boekknop in de gsm.",
+   "lees_kies": "De kiezer met de momenten is open.",
+   "lees_ok": "Voorbeeld: afspraak bevestigd, {wanneer}."
   },
   "meet": {
    "h2": "Op duimhoogte: waar staat de boekknop?",
@@ -48,6 +83,10 @@
   },
   "team": {
    "alt": "Foto van {naam}"
+  },
+  "werk": {
+   "alt": "Startpagina van {domein} op een computer en een gsm",
+   "rij": "Echt werk, zes kaarten"
   }
  }
 }
