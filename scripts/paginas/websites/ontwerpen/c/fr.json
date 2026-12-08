@@ -1,0 +1,119 @@
+{
+ "x": {
+  "stage": {
+   "kop": "Clinic3D, Hasselt",
+   "wat": "Page d'accueil, 6 novembre 2026",
+   "bijschrift": "Voici la vraie page d'accueil de Clinic3D, le site que nous avons construit pour le docteur Kenis. Faites-la glisser et vous voyez de quoi un site web est fait, couche par couche, avec sur chaque couche l'indication du site web gratuit ou de Croissance en ligne.",
+   "bron": "Voir clinic3d.be",
+   "schuif": "Démonter la page d'accueil",
+   "samen": "Assemblée",
+   "uit": "Démontée",
+   "kies": "Montrer ce qui est inclus",
+   "agenda_vraag": "Curieux de voir comment fonctionne un tel agenda ? Vous réservez une démo chez nous avec le même agenda.",
+   "agenda_knop": "Ouvrir notre agenda"
+  },
+  "lagen": [
+   {
+    "id": "beheer",
+    "naam": "Hébergement et gestion",
+    "pakket": "gratis",
+    "zin": "Nous mettons votre site en ligne sur votre propre nom de domaine et l'adaptons quand quelque chose change dans votre commerce."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Design",
+    "pakket": "gratis",
+    "zin": "Les couleurs, les formes et les polices de la clinique elle-même. Pas un modèle avec un autre logo."
+   },
+   {
+    "id": "beelden",
+    "naam": "Images",
+    "pakket": "gratis",
+    "zin": "Des photos du médecin et du cabinet, pour que vous voyiez chez qui vous entrez."
+   },
+   {
+    "id": "tekst",
+    "naam": "Textes",
+    "pakket": "gratis",
+    "zin": "Écrits pour les patients et structurés pour que Google puisse bien les lire."
+   },
+   {
+    "id": "merk",
+    "naam": "Logo et menu",
+    "pakket": "gratis",
+    "zin": "Le logo, le menu et le numéro de téléphone, en haut de chaque page."
+   },
+   {
+    "id": "knop",
+    "naam": "Bouton",
+    "pakket": "gratis",
+    "zin": "Une seule action claire. Sur mobile, il se trouve juste sous le texte, là où se trouve déjà votre pouce."
+   },
+   {
+    "id": "agenda",
+    "naam": "Agenda",
+    "pakket": "groeien",
+    "zin": "L'agenda de notre plateforme, derrière le bouton. Les patients choisissent eux-mêmes un moment, sans téléphoner."
+   },
+   {
+    "id": "google",
+    "naam": "Profil Google",
+    "pakket": "groeien",
+    "zin": "Nous remplissons entièrement votre profil Google et le tenons à jour, pour que ceux qui vous cherchent vous trouvent."
+   },
+   {
+    "id": "mails",
+    "naam": "E-mails",
+    "pakket": "groeien",
+    "zin": "Une confirmation, un rappel et, après le rendez-vous, une demande d'avis, automatiquement et par e-mail."
+   }
+  ],
+  "kaart": {
+   "agenda_titel": "Choisir un moment",
+   "dagen": [
+    "lu",
+    "ma",
+    "me",
+    "je",
+    "ve"
+   ],
+   "google_acties": [
+    "Site web",
+    "Itinéraire",
+    "Appeler",
+    "Rendez-vous"
+   ],
+   "mails": [
+    "Confirmation",
+    "Rappel",
+    "Demande d'avis"
+   ],
+   "beheer": [
+    "clinic3d.be",
+    "hébergement",
+    "mises à jour"
+   ]
+  },
+  "service": {
+   "h2": "Ce que vous obtenez, couche par couche.",
+   "intro": "Les mêmes neuf couches que dans le dessin ci-dessus, de haut en bas. Les six du bas sont votre site web : nous le créons gratuitement, puis vous payez 100 € par an. Les trois du haut transforment un visiteur en client. Elles font partie de Croissance en ligne, qui inclut aussi votre site web.",
+   "zij": "Vue de côté",
+   "maat_gratis": "six couches",
+   "maat_groeien": "les neuf couches"
+  },
+  "prijs": {
+   "ook": "aussi dans le site web gratuit",
+   "erbij": "seulement dans Croissance en ligne"
+  },
+  "werk": {
+   "alt": "Page d'accueil de"
+  },
+  "bewijs": {
+   "alt": "Le docteur Sasha Kenis de Clinic3D"
+  },
+  "stappen": {
+   "wij": "Nous",
+   "jij": "Vous"
+  }
+ }
+}

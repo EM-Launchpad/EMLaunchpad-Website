@@ -1,0 +1,38 @@
+{
+ "@type": "ProfessionalService",
+ "@id": "https://emlaunchpad.com/#business",
+ "name": "EM Launchpad",
+ "url": "https://emlaunchpad.com/",
+ "image": "https://emlaunchpad.com/assets/og-image.png",
+ "logo": "https://emlaunchpad.com/assets/logo-em.png",
+ "description": "Belgisch AI-bureau uit Limburg: websites, afsprakensystemen, AI-chatbots, AI-receptionisten en automatisering.",
+ "telephone": "+32476015451",
+ "email": "ebert@emlaunchpad.com",
+ "priceRange": "€€",
+ "vatID": "BE1024.977.818",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "Brugstraat 2A",
+  "addressLocality": "Vechmaal",
+  "postalCode": "3870",
+  "addressRegion": "Limburg",
+  "addressCountry": "BE"
+ },
+ "areaServed": [
+  {
+   "@type": "AdministrativeArea",
+   "name": "Limburg"
+  },
+  {
+   "@type": "Country",
+   "name": "België"
+  }
+ ],
+ "sameAs": [
+  "https://www.linkedin.com/company/em-launchpad/",
+  "https://be.linkedin.com/in/ebert-vanbrabant-077b5326a",
+  "https://www.instagram.com/em_launchpad/",
+  "https://www.youtube.com/@emlaunchpad",
+  "https://www.facebook.com/profile.php?id=61564020189008"
+ ]
+}

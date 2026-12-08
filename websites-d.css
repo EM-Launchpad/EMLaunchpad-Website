@@ -1,0 +1,309 @@
+/* Websites, ontwerp D "Twee lezers" (8/12/2026). Klasse-prefix wd-.
+   Een sobere, documentachtige pagina met een duidelijke kopstructuur en een kantlijn. In de stand "Google"
+   (html[data-wd-stand="google"], gezet door websites-d.js) gaat de decoratie weg en staan de kopniveaus in de kantlijn,
+   de adressen van de links achter de links en de alt-tekst in plaats van de beelden.
+   Broodtekst in JetBrains Mono, koppen in Archivo. Hergebruikt: de zwarte hero-box van de huidige NL-pagina,
+   zonder stippen en zonder video. */
+
+.wd-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#main{--wd-pad:20px;--wd-gut:0px;--wd-blauw:#9dbcf0;--wd-groen:#43b581;display:block;font-family:var(--mono);font-size:14.5px;line-height:1.72;color:var(--mid);padding-bottom:40px}
+#main:focus{outline:none}
+#main p,#main ul,#main ol,#main dl,#main figure,#main blockquote{margin:0}
+#main a:focus-visible,#main button:focus-visible,#main summary:focus-visible,.wd-mini button:focus-visible{outline:2px solid #9dbcf0;outline-offset:3px;border-radius:6px}
+@media (min-width:700px){#main{--wd-pad:32px;font-size:15px;line-height:1.75}}
+@media (min-width:1100px){#main{--wd-gut:120px}}
+
+.wd-in{position:relative;max-width:1180px;margin:0 auto;padding:0 var(--wd-pad) 0 calc(var(--wd-pad) + var(--wd-gut))}
+/* rasters nooit breder dan hun kolom (lange linkadressen in de stand Google) */
+.wd-hero-rij,.wd-werk,.wd-plannen,.wd-lijst,.wd-stap,.wd-stap-wie,.wd-bewijs,.wd-team,.wd-groepen,.wd-groep ul{grid-template-columns:minmax(0,1fr)}
+.wd-site,.wd-mens>div,.wd-steden li,.wd-uitbreid li,.wd-groep li,.wd-site-links,.wd-acties{min-width:0}
+
+/* koppen */
+.wd-h1,.wd-h2,.wd-h3{position:relative;margin:0;font-family:var(--font);color:#fff;text-wrap:balance}
+.wd-h1{font-weight:800;font-size:clamp(21px,6.3vw,30px);line-height:1.1;letter-spacing:-.022em}
+.wd-h2{font-weight:700;font-size:22px;line-height:1.16;letter-spacing:-.022em;max-width:30ch}
+.wd-h3{font-weight:650;font-size:18px;line-height:1.3;letter-spacing:-.012em}
+html[lang="fr"] .wd-h1{font-size:clamp(19px,5.5vw,27px)}
+html[lang="fr"] .wd-h2{font-size:20.5px}
+@media (min-width:700px){
+  .wd-h1,html[lang="fr"] .wd-h1{font-size:44px}
+  .wd-h2,html[lang="fr"] .wd-h2{font-size:32px}
+}
+@media (min-width:1100px){
+  .wd-h1{font-size:60px;line-height:1.04}
+  html[lang="fr"] .wd-h1{font-size:56px}
+  .wd-h2,html[lang="fr"] .wd-h2{font-size:38px;max-width:32ch}
+  .wd-h3{font-size:19px}
+}
+.wd-intro{max-width:64ch;margin-top:16px!important}
+
+/* links en knoppen */
+#main a{color:var(--wd-groen);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:rgba(67,181,129,.45);transition:color .2s ease,text-decoration-color .2s ease}
+#main a:hover{color:#6fd3a4;text-decoration-color:currentColor}
+#main .wd-btn,#main .wd-btn2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:700 15px/1.25 var(--font);text-decoration:none;text-align:center;max-width:100%}
+#main .wd-btn{background:#1f9e5f;color:#06130d;box-shadow:0 10px 24px rgba(23,120,72,.24)}
+#main .wd-btn:hover{background:#23ad69;color:#06130d}
+#main .wd-btn2{color:var(--hi);border:1px solid var(--line-2)}
+#main .wd-btn2:hover{border-color:rgba(150,190,235,.5);color:#fff}
+.wd-pijl{width:16px;height:16px;flex:none}
+.wd-acties{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#main .wd-ext::after{content:"\2197";text-decoration:none;display:inline-block;margin-left:.3em}
+.wd-meer{margin-top:28px!important;font-size:14px}
+.wd-lnk::after{content:"\2192";display:inline-block;margin-left:.5em}
+
+/* secties: een haarlijn bovenaan, zoals een document */
+.wd-sec{padding-bottom:8px}
+.wd-sec>.wd-in{padding-top:56px;padding-bottom:56px}
+.wd-sec>.wd-in::before{content:"";position:absolute;top:0;left:var(--wd-pad);right:var(--wd-pad);height:1px;background:var(--line)}
+@media (min-width:1100px){.wd-sec>.wd-in{padding-top:80px;padding-bottom:72px}}
+
+/* ---------------------------------------------------------------- hero: de zwarte box */
+.wd-hero{padding:6px 10px 0}
+.wd-box{position:relative;max-width:1408px;margin:0 auto;border-radius:18px;background:linear-gradient(180deg,#040a17 0%,#030a12 55%,#03100b 100%);box-shadow:inset 0 0 0 1px rgba(160,195,235,.1);padding:32px 0 40px}
+
+@media (min-width:700px){.wd-hero{padding:8px 16px 0}.wd-box{padding:48px 0 56px;border-radius:22px}}
+.wd-crumb{display:flex;flex-wrap:wrap;gap:10px;font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+#main .wd-crumb a{color:var(--dim);text-decoration:none}
+#main .wd-crumb a:hover{color:#fff}
+.wd-crumb [aria-hidden]{color:#4d5d72;letter-spacing:0}
+.wd-crumb [aria-current]{color:#dbe3ec}
+.wd-hero-rij{display:grid;gap:36px;margin-top:20px}
+.wd-hero-fig{order:2}
+@media (min-width:960px){
+  .wd-hero-rij{grid-template-columns:minmax(0,1fr) minmax(0,430px);grid-template-areas:"links fig" "lezers lezers";gap:40px 56px;margin-top:36px;align-items:start}
+  .wd-hero-links{grid-area:links}
+  .wd-hero-fig{grid-area:fig}
+  .wd-hero-lezers{grid-area:lezers;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:0 56px;align-items:start}
+  .wd-g-hero{grid-column:1/-1}
+}
+.wd-hero-lezers{padding-top:26px;border-top:1px solid rgba(160,195,235,.12)}
+/* gsm: de schakelaar meteen onder het label, zodat hij in het eerste scherm staat (de tabvolgorde verandert niet) */
+@media (max-width:959px){
+  .wd-hero-lezers{display:flex;flex-direction:column}
+  .wd-lezers-tekst,.wd-schakelaar:not([hidden]){display:contents}
+  .wd-kicker{order:1}
+  .wd-hero-lezers .wd-schakel{order:2;margin-top:14px}
+  .wd-g-hero{order:3}
+  .wd-lezers{order:4;margin-top:18px!important}
+  .wd-zin{order:5}
+}
+.wd-lede{color:var(--hi);max-width:58ch}
+.wd-hero .wd-acties{margin-top:26px}
+.wd-noot{margin-top:14px!important;font-size:12.5px;color:var(--dim)}
+.wd-kicker{display:flex;align-items:center;gap:10px;font:500 11px/1.4 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#dbe3ec}
+.wd-kicker::before{content:"";width:22px;height:2px;background:var(--uline,#2f74e0)}
+.wd-lezers{margin-top:12px!important;font-size:14px;line-height:1.7;max-width:62ch}
+.wd-zin{margin-top:16px!important;font-size:13px;color:var(--dim)}
+@media (min-width:960px){.wd-zin{margin-top:30px!important}}
+.wd-schakelaar[hidden]{display:none}
+
+/* de schakelaar: twee echte knoppen met aria-pressed */
+.wd-schakel{display:flex;flex-wrap:wrap;align-items:center;margin-top:16px}
+.wd-schakel-lab{font:500 11px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-right:14px}
+.wd-knop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;margin:0;border:1px solid var(--line-2);background:rgba(10,20,36,.6);color:var(--mid);font:600 13.5px/1 var(--mono);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+.wd-knop svg{width:16px;height:16px;flex:none}
+.wd-knop[data-wd-stand="mens"]{border-radius:999px 0 0 999px}
+.wd-knop[data-wd-stand="google"]{border-radius:0 999px 999px 0;margin-left:-1px}
+.wd-knop:hover{color:#fff;border-color:rgba(150,190,235,.45)}
+.wd-knop[aria-pressed="true"]{background:#f3f6fa;border-color:#f3f6fa;color:#0b1526;position:relative;z-index:1}
+
+/* de kleine schakelaar onderaan links (vast, alleen als de hero-schakelaar uit beeld is) */
+.wd-mini{position:fixed;left:16px;bottom:27px;z-index:65;margin:0;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:rgba(9,17,31,.95);box-shadow:0 12px 30px rgba(0,0,0,.45);flex-wrap:nowrap}
+.wd-mini[hidden]{display:none}
+.wd-mini .wd-schakel-lab{display:none}
+.wd-mini .wd-knop{border:0;border-radius:999px;margin:0;padding:0 14px;background:transparent;font-size:13px}
+.wd-mini .wd-knop[aria-pressed="true"]{background:#f3f6fa}
+@media (min-width:700px){.wd-mini{left:20px}.wd-mini .wd-schakel-lab{display:inline;margin:0 10px 0 14px}}
+
+.wd-hero-fig img,.wd-fig img,.wd-poster img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px rgba(160,195,235,.14)}
+.wd-hero-fig figcaption{margin-top:10px;font-size:12px;color:var(--dim)}
+
+/* ---------------------------------------------------------------- werk */
+.wd-werk{list-style:none;padding:0;display:grid;gap:44px 28px;margin-top:36px!important}
+@media (min-width:700px){.wd-werk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.wd-werk{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 32px}}
+.wd-site{display:flex;flex-direction:column}
+.wd-fig{margin-bottom:18px!important}
+.wd-meta{margin-top:4px!important;font-size:12px;color:var(--dim)}
+.wd-wat{margin-top:12px!important;font-size:13.5px;line-height:1.7}
+.wd-actie{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:14px!important;font-size:11.5px;line-height:1.4}
+.wd-actie-lab{color:var(--dim);text-transform:uppercase;letter-spacing:.14em}
+.wd-actie-knop{color:var(--hi);border:1px solid var(--line-2);border-radius:999px;padding:3px 11px}
+.wd-site-links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px!important;font-size:13px}
+
+/* ---------------------------------------------------------------- tabellen (twee lezers, vergelijk) */
+.wd-tabel{width:100%;border-collapse:collapse;margin-top:32px;font-size:14px;line-height:1.65}
+.wd-tabel th,.wd-tabel td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-top:1px solid var(--line);font-weight:400}
+.wd-tabel thead th{font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-top:0;padding-bottom:12px}
+.wd-tabel-twee td:first-child{color:var(--hi);width:44%}
+.wd-tabel-vgl tbody th{color:var(--hi);width:24%}
+.wd-tabel-vgl .wd-wij{color:#fff;background:rgba(31,158,95,.07);padding-left:16px;padding-right:16px}
+.wd-tabel-vgl thead .wd-wij{color:#fff;box-shadow:inset 0 2px 0 #1f9e5f}
+.wd-uitleg{margin-top:28px!important;max-width:64ch}
+.wd-slot{margin-top:16px!important;max-width:64ch;color:var(--hi)}
+@media (max-width:699px){
+  .wd-tabel,.wd-tabel tbody,.wd-tabel tr,.wd-tabel th,.wd-tabel td{display:block;width:auto!important}
+  .wd-tabel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .wd-tabel tr{border-top:1px solid var(--line);padding:14px 0}
+  .wd-tabel th,.wd-tabel td{border:0;padding:4px 0}
+  .wd-tabel td::before{content:attr(data-k);display:block;font:500 10.5px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .wd-tabel-vgl tbody th{font-family:var(--font);font-weight:650;font-size:16px;color:#fff;padding-bottom:6px}
+  .wd-tabel-vgl .wd-wij{margin-top:6px;padding:8px 12px;border-radius:8px}
+  .wd-tabel-twee td+td{margin-top:6px}
+}
+
+/* ---------------------------------------------------------------- prijs */
+.wd-plannen{display:grid;gap:14px;margin-top:36px}
+@media (min-width:900px){.wd-plannen{grid-template-columns:minmax(0,5fr) auto minmax(0,7fr);gap:20px;align-items:stretch}}
+.wd-plan{border:1px solid var(--line-2);border-radius:14px;padding:24px 20px;background:rgba(6,12,24,.45)}
+@media (min-width:700px){.wd-plan{padding:30px 30px 28px}}
+.wd-of{align-self:center;text-align:center;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.16em}
+.wd-bedrag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-top:14px!important}
+.wd-bedrag b{font:800 50px/1 var(--font);letter-spacing:-.035em;color:#fff}
+.wd-bedrag span{font-size:13px;color:var(--mid)}
+.wd-jaar{margin-top:8px!important;color:var(--hi);font-size:14px}
+.wd-plan-intro{margin-top:16px!important;font-size:13.5px}
+.wd-lijst{list-style:none;padding:0;display:grid;gap:8px;margin-top:20px!important;font-size:13.5px;line-height:1.55}
+.wd-lijst li{position:relative;padding-left:24px;color:var(--hi)}
+.wd-lijst li::before{content:"";position:absolute;left:3px;top:.42em;width:9px;height:5px;border-left:1.6px solid var(--wd-groen);border-bottom:1.6px solid var(--wd-groen);transform:rotate(-45deg)}
+@media (min-width:700px){.wd-lijst-12{grid-template-columns:1fr 1fr;gap:8px 24px}}
+.wd-plan-noot{margin-top:20px!important;font-size:12.5px;color:var(--dim)}
+.wd-uitbreid{margin-top:40px}
+.wd-uitbreid ul{list-style:none;padding:0;margin-top:12px!important;max-width:760px}
+.wd-uitbreid li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0;border-top:1px solid var(--line)}
+.wd-plus{color:var(--hi);font-size:13.5px}
+.wd-prijs-links{margin-top:22px!important;max-width:64ch}
+
+/* ---------------------------------------------------------------- stappen */
+.wd-stappen{list-style:none;padding:0;margin-top:32px!important}
+.wd-stap{display:grid;gap:12px;padding:22px 0;border-top:1px solid var(--line)}
+.wd-stap:last-child{border-bottom:1px solid var(--line)}
+@media (min-width:900px){.wd-stap{grid-template-columns:250px minmax(0,1fr);gap:36px;padding:26px 0}}
+.wd-duur{margin-top:4px!important;font-size:12.5px;color:var(--wd-blauw)}
+.wd-stap-wie{display:grid;gap:12px;font-size:14px}
+@media (min-width:700px){.wd-stap-wie{grid-template-columns:1fr 1fr;gap:32px}}
+.wd-wie{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+
+/* ---------------------------------------------------------------- bewijs */
+.wd-bewijs{display:grid;gap:36px;margin-top:32px}
+@media (min-width:960px){.wd-bewijs{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}}
+.wd-citaat blockquote{margin-top:22px!important;font:600 19px/1.45 var(--font);letter-spacing:-.01em;color:#fff;quotes:"\201C" "\201D"}
+html[lang="fr"] .wd-citaat blockquote{quotes:"\00AB\00A0" "\00A0\00BB"}
+.wd-citaat blockquote p::before{content:open-quote}
+.wd-citaat blockquote p::after{content:close-quote}
+@media (min-width:960px){.wd-citaat blockquote{font-size:22px}}
+.wd-citaat figcaption{margin-top:12px;font-size:12.5px;color:var(--dim)}
+.wd-cijfers div{padding:18px 0;border-top:1px solid var(--line)}
+.wd-cijfers div:last-child{border-bottom:1px solid var(--line)}
+.wd-cijfers dt{font:800 32px/1.05 var(--font);letter-spacing:-.025em;color:#e6c46e}
+.wd-cijfers dd{margin:6px 0 0;font-size:13.5px}
+
+/* ---------------------------------------------------------------- team */
+.wd-team{list-style:none;padding:0;display:grid;gap:22px;margin-top:30px!important}
+@media (min-width:700px){.wd-team{grid-template-columns:1fr 1fr;max-width:860px}}
+.wd-mens{display:flex;gap:18px;align-items:flex-start;font-size:14px}
+.wd-foto{width:72px;height:72px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--line-2)}
+.wd-rol{margin:2px 0 6px!important;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* ---------------------------------------------------------------- faq */
+.wd-faqs{margin-top:28px;border-bottom:1px solid var(--line);max-width:880px}
+.wd-faq{border-top:1px solid var(--line)}
+.wd-faq summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;cursor:pointer;list-style:none;font:600 16px/1.4 var(--font);color:#fff}
+.wd-faq summary::-webkit-details-marker{display:none}
+.wd-faq summary::after{content:"+";flex:none;font:400 18px/1.2 var(--mono);color:var(--dim)}
+.wd-faq[open] summary::after{content:"\2212"}
+.wd-faq-a{padding:0 0 22px;max-width:68ch;font-size:14px}
+
+/* ---------------------------------------------------------------- stad en verder */
+.wd-steden{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:10px;margin-top:26px!important}
+#main .wd-steden a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line-2);border-radius:999px;color:var(--hi);text-decoration:none;font-size:13.5px}
+#main .wd-steden a:hover{border-color:var(--wd-groen);color:#fff}
+#main .wd-steden .wd-regio a{border-style:dashed}
+.wd-groepen{display:grid;gap:30px;margin-top:30px}
+@media (min-width:900px){.wd-groepen{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}}
+.wd-groep ul{list-style:none;padding:0;display:grid;gap:9px;margin-top:12px!important;font-size:13.5px;line-height:1.55}
+
+/* ---------------------------------------------------------------- slot */
+.wd-cta .wd-h2{max-width:24ch}
+@media (min-width:1100px){.wd-cta .wd-h2{font-size:44px}}
+
+/* ================================================================= stand Google: wat een zoekmachine leest */
+.wd-tag,.wd-href,.wd-alt,.wd-g{display:none}
+html[data-wd-stand="google"] #main img{display:none}
+html[data-wd-stand="google"] .wd-g{display:block}
+html[data-wd-stand="google"] .wd-alt{display:flex}
+html[data-wd-stand="google"] .wd-href{display:inline-block}
+html[data-wd-stand="google"] .wd-tag{display:inline-flex}
+html[data-wd-stand="google"] .sky{opacity:.35}
+
+/* kopniveaus */
+.wd-tag{align-items:center;gap:6px;margin-right:10px;vertical-align:.35em;font:500 11px/1.3 var(--mono);letter-spacing:0;text-transform:none;color:var(--wd-blauw);white-space:nowrap}
+.wd-tag b{font-weight:500;border:1px solid rgba(157,188,240,.5);border-radius:4px;padding:1px 6px}
+.wd-tag i{font-style:normal;color:var(--dim)}
+html[data-wd-stand="google"] .wd-tag-h1,html[data-wd-stand="google"] .wd-tag-h2{display:flex;margin:0 0 10px}
+@media (min-width:1100px){
+  html[data-wd-stand="google"] .wd-tag-h1,html[data-wd-stand="google"] .wd-tag-h2{position:absolute;right:100%;margin:0 22px 0 0;flex-direction:column;align-items:flex-end;gap:5px}
+  .wd-tag-h1{top:20px}
+  .wd-tag-h2{top:12px}
+}
+/* adres van een link: één regel, nooit breder dan de kolom */
+.wd-href{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;margin:0 0 0 8px;padding:0 6px;border:1px dashed rgba(157,188,240,.38);border-radius:4px;font:500 11px/1.6 var(--mono);letter-spacing:0;text-transform:none;color:var(--dim)}
+.wd-href::before{content:"\2192\00A0";color:var(--wd-blauw)}
+.wd-acties .wd-href,.wd-site-links .wd-href,.wd-steden .wd-href,.wd-uitbreid .wd-href{margin-left:0}
+html[data-wd-stand="google"] .wd-steden li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%}
+/* alt-tekst in plaats van het beeld */
+.wd-alt{flex-direction:column;justify-content:center;gap:8px;width:100%;padding:16px 18px;border:1px dashed rgba(157,188,240,.4);border-radius:10px;font:500 12px/1.6 var(--mono);color:var(--hi);overflow-wrap:anywhere}
+.wd-alt b{align-self:flex-start;font-weight:500;color:var(--wd-blauw);border:1px solid rgba(157,188,240,.5);border-radius:4px;padding:1px 6px;font-size:11px}
+.wd-alt-klein{width:auto;padding:10px 12px;font-size:11.5px}
+html[data-wd-stand="google"] .wd-mens{flex-direction:column;gap:10px}
+
+/* ontkleed: geen vlakken, geen schaduw, knoppen worden gewone links */
+html[data-wd-stand="google"] .wd-box{background:transparent;box-shadow:inset 0 0 0 1px rgba(157,188,240,.28)}
+html[data-wd-stand="google"] .wd-plan{background:transparent;border-style:dashed}
+html[data-wd-stand="google"] .wd-cijfers dt{color:#fff}
+html[data-wd-stand="google"] .wd-actie-knop{border-style:dashed}
+html[data-wd-stand="google"] .wd-tabel-vgl .wd-wij{background:transparent}
+html[data-wd-stand="google"] .wd-kicker::before{background:var(--line-2)}
+html[data-wd-stand="google"] #main .wd-btn,html[data-wd-stand="google"] #main .wd-btn2,html[data-wd-stand="google"] #main .wd-steden a{min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--wd-groen);font:500 14px/1.6 var(--mono);text-decoration:underline;text-underline-offset:3px}
+html[data-wd-stand="google"] #main .wd-btn svg{display:none}
+html[data-wd-stand="google"] .wd-acties{flex-direction:column;align-items:flex-start;gap:6px}
+
+/* uitleg en gegevens die alleen in de stand Google verschijnen (door websites-d.js gemaakt) */
+.wd-g-hero{margin-top:22px}
+.wd-legende{list-style:none;padding:14px 0 0;border-top:1px dashed var(--line-2);display:grid;gap:7px;font-size:12.5px;line-height:1.5}
+.wd-legende li{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px}
+.wd-legende b{font-weight:500;color:var(--wd-blauw)}
+.wd-head{margin-top:18px;padding:14px 16px;border:1px dashed var(--line-2);border-radius:10px;font-size:12px;line-height:1.55}
+.wd-g-kop{color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px!important}
+.wd-kv{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:2px 12px;padding:3px 0;overflow-wrap:anywhere}
+.wd-kv i{font-style:normal;color:var(--dim)}
+.wd-kv span{color:var(--hi)}
+.wd-g-noot{margin-top:10px!important;font-size:12px;color:var(--dim)}
+.wd-schema{margin-top:28px;padding:20px 18px;border:1px dashed rgba(157,188,240,.45);border-radius:12px;font-size:12.5px;line-height:1.6}
+.wd-schema-kop{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;color:#fff}
+.wd-schema-kop b{font-weight:500;color:var(--wd-blauw);border:1px solid rgba(157,188,240,.5);border-radius:4px;padding:1px 6px;font-size:11px}
+.wd-vb{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#0b1526;background:#dbe3ec;border-radius:4px;padding:2px 7px}
+.wd-offer{margin-top:14px;padding-left:14px;border-left:1px solid var(--line-2)}
+.wd-schema .wd-kv{grid-template-columns:minmax(0,190px) minmax(0,1fr)}
+.wd-kv-spec i{padding-left:12px}
+@media (max-width:699px){.wd-schema .wd-kv{grid-template-columns:minmax(0,1fr)}.wd-kv-spec{padding-left:12px}.wd-kv-spec i{padding-left:0}}
+.wd-g-faq{margin-top:20px!important;color:var(--wd-blauw)}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes wd-in{from{opacity:0}to{opacity:1}}
+  html[data-wd-stand="google"] .wd-tag,html[data-wd-stand="google"] .wd-href,html[data-wd-stand="google"] .wd-alt,html[data-wd-stand="google"] .wd-g{animation:wd-in .3s ease-out both}
+  .wd-mini:not([hidden]){animation:wd-in .2s ease-out both}
+  .sky{transition:opacity .45s ease}
+}
+@media (prefers-reduced-motion:reduce){
+  #main a,.wd-knop{transition:none}
+}
+@media (forced-colors:active){
+  .wd-box,.wd-plan,.wd-mini{border:1px solid CanvasText}
+  .wd-knop{border:1px solid ButtonText}
+  .wd-knop[aria-pressed="true"]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:Highlight}
+  #main .wd-btn,#main .wd-btn2{border:1px solid ButtonText}
+  .wd-tag b,.wd-href,.wd-alt,.wd-schema,.wd-head{border-color:CanvasText}
+  .wd-kicker::before{background:CanvasText}
+}
+@media print{.wd-mini,.wd-schakelaar{display:none!important}}

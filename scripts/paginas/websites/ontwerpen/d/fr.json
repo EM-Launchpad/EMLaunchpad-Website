@@ -1,0 +1,83 @@
+{
+ "x": {
+  "lezers": {
+   "label": "Deux lecteurs",
+   "tekst": "Chaque site web a deux lecteurs : votre client et Google. Votre client voit des photos, des couleurs et des boutons. Google lit les titres, les liens, le texte derrière chaque image et votre prix sous forme de données.",
+   "zin": "Passez sur Google et lisez cette page comme un moteur de recherche la lit. Il n'y a pas de second texte : tout vient de cette page elle-même.",
+   "knop_label": "Lu par",
+   "mens": "Humain",
+   "google": "Google",
+   "fig": "amakhosi.be, l'un des six sites ci-dessous"
+  },
+  "js": {
+   "aan": "Vue Google. Les niveaux de titre, les adresses des liens, les textes alt et les données de prix sont maintenant visibles dans la page.",
+   "uit": "Vue humaine. Vous voyez la page comme votre client la voit.",
+   "legende": [
+    "les niveaux de titre, la table des matières de la page",
+    "l'adresse derrière un lien",
+    "le texte que Google lit à la place d'une image",
+    "votre prix sous forme de données, au bloc des prix"
+   ],
+   "head": "Dans le head de cette page",
+   "noindex": "Cet aperçu est en noindex, Google ne l'indexe donc pas. La page définitive sera indexée.",
+   "schema_vb": "Cet aperçu ne contient pas encore de JSON-LD. C'est pourquoi nous lisons ici les données dans le bloc des prix. La page définitive les contient en JSON-LD.",
+   "schema_echt": "Tiré du JSON-LD de cette page.",
+   "alt_leeg": "vide, Google ignore cette image",
+   "faq": "Les réponses repliées sont aussi dans le HTML. Google les lit toutes.",
+   "gegevens": "Données structurées"
+  },
+  "twee": {
+   "h2": "Deux lecteurs, un seul site web.",
+   "intro": "Une bonne création de site web, c'est construire pour deux lecteurs à la fois. Ce que voit votre client et ce que lit Google se trouvent dans la même page. Voici comment nous construisons votre site :",
+   "kolommen": [
+    "Ce que voit votre client",
+    "Ce que lit Google"
+   ],
+   "rijen": [
+    {
+     "klant": "Le nom de votre commerce en haut de l'onglet.",
+     "google": "Un title et une description pour chaque page : le texte que Google affiche dans ses résultats."
+    },
+    {
+     "klant": "Un titre qui dit tout de suite ce que vous faites.",
+     "google": "Un seul h1 avec votre service, puis des titres h2 et h3 dans le bon ordre."
+    },
+    {
+     "klant": "Des photos de votre commerce, de votre équipe et de votre travail.",
+     "google": "Pour chaque image, un texte alt qui dit ce qu'on y voit."
+    },
+    {
+     "klant": "Des boutons et un menu qui mènent au bon endroit.",
+     "google": "Des liens avec un texte clair et une adresse fixe."
+    },
+    {
+     "klant": "Ce qu'est votre commerce, où il se trouve et comment vous joindre.",
+     "google": "Les mêmes données en schema.org, pour que Google sache quel type de commerce vous êtes."
+    },
+    {
+     "klant": "Une page qui s'ouvre vite sur mobile.",
+     "google": "Une page légère, sans code superflu."
+    }
+   ],
+   "slot": "Personne ne peut honnêtement vous promettre la première place dans Google. Un site que Google lit bien, ça, nous le construisons. Si vous choisissez Croissance en ligne, nous remplissons aussi entièrement votre profil Google et le tenons à jour.",
+   "uitleg": "Vous n'avez rien à connaître de tout cela. Pendant la démo, vous nous dites ce que vous faites, pour qui et où. Nous l'intégrons à votre site pour qu'un client le comprenne d'un coup d'œil et que Google le lise correctement. Si quelque chose change plus tard, comme vos horaires, votre offre ou vos prix, nous l'adaptons pour les deux lecteurs à la fois."
+  },
+  "actie": "Bouton principal",
+  "alt_werk": [
+   "Page d'accueil d'amakhosi.be : un site sombre en brun et or avec le titre Koninklijk genieten, helemaal privé, une photo du bain à remous et un bouton jaune Reserveer uw moment.",
+   "Page d'accueil de clinic3d.be : un site clair et beige avec le titre Natuurlijke schoonheid, wetenschappelijk onderbouwd, une photo du Dr Sasha Kenis et un bouton Boek je afspraak.",
+   "Page d'accueil de bambine.be : une photo douce d'un bébé dans une serviette, le titre Een warm bad voor de allerkleinsten et un bouton doré Reserveer jullie moment.",
+   "Page d'accueil de frituurmadelyn.be : une grande photo de frites dans un panier, le nom Frituur Madelyn, un bouton rouge Bekijk het menu et le numéro de téléphone.",
+   "Page d'accueil de kleinhof.be : une photo des champs à Vechmaal, avec en dessous le titre Biologisch kleinschalig.",
+   "Page d'accueil de mett-u.be : une page verte avec le nom VZW Mett-U et les boutons Lid worden of doneren et Galerij."
+  ],
+  "alt_poster": "Le Dr Sasha Kenis dans sa clinique à Hasselt pendant une interview, avec des produits de soin sur les étagères derrière lui.",
+  "alt_team": [
+   "Ebert, souriant, en veste sombre.",
+   "Martijn à son bureau, avec un écran d'ordinateur derrière lui."
+  ],
+  "wij": "Ce que nous faisons",
+  "jij": "Ce que vous faites",
+  "of": "ou"
+ }
+}

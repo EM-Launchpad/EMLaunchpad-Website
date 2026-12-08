@@ -1,0 +1,119 @@
+{
+ "x": {
+  "stage": {
+   "kop": "Clinic3D, Hasselt",
+   "wat": "Homepage, 6 November 2026",
+   "bijschrift": "This is the real homepage of Clinic3D, the website we built for Dr Kenis. Slide it apart and you see what a website is made of, layer by layer, with a label on each layer saying whether it comes with the free website or with Online Growth.",
+   "bron": "Visit clinic3d.be",
+   "schuif": "Take the homepage apart",
+   "samen": "Together",
+   "uit": "Apart",
+   "kies": "Show what is included",
+   "agenda_vraag": "Curious how a booking calendar like this works? You book a demo with us in the same calendar.",
+   "agenda_knop": "Open our calendar"
+  },
+  "lagen": [
+   {
+    "id": "beheer",
+    "naam": "Hosting and management",
+    "pakket": "gratis",
+    "zin": "We put your site online on your own domain name and update it when something changes in your business."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Design",
+    "pakket": "gratis",
+    "zin": "The clinic's own colours, shapes and typefaces. Not a template with a different logo."
+   },
+   {
+    "id": "beelden",
+    "naam": "Images",
+    "pakket": "gratis",
+    "zin": "Photos of the doctor and the practice, so you see who you are about to visit."
+   },
+   {
+    "id": "tekst",
+    "naam": "Copy",
+    "pakket": "gratis",
+    "zin": "Written for patients and structured so that Google can read it well."
+   },
+   {
+    "id": "merk",
+    "naam": "Logo and menu",
+    "pakket": "gratis",
+    "zin": "The logo, the menu and the phone number, at the top of every page."
+   },
+   {
+    "id": "knop",
+    "naam": "Button",
+    "pakket": "gratis",
+    "zin": "One clear action. On a phone it sits right below the text, where your thumb already is."
+   },
+   {
+    "id": "agenda",
+    "naam": "Calendar",
+    "pakket": "groeien",
+    "zin": "The calendar of our platform, behind the button. Patients choose a time themselves, without calling."
+   },
+   {
+    "id": "google",
+    "naam": "Google profile",
+    "pakket": "groeien",
+    "zin": "We fill in your Google profile completely and keep it up to date, so people searching for you find you."
+   },
+   {
+    "id": "mails",
+    "naam": "Emails",
+    "pakket": "groeien",
+    "zin": "A confirmation, a reminder and, after the appointment, a review request, sent automatically by email."
+   }
+  ],
+  "kaart": {
+   "agenda_titel": "Choose a time",
+   "dagen": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "google_acties": [
+    "Website",
+    "Directions",
+    "Call",
+    "Book"
+   ],
+   "mails": [
+    "Confirmation",
+    "Reminder",
+    "Review request"
+   ],
+   "beheer": [
+    "clinic3d.be",
+    "hosting",
+    "updates"
+   ]
+  },
+  "service": {
+   "h2": "What you get, layer by layer.",
+   "intro": "The same nine layers as in the drawing above, from top to bottom. The bottom six are your website: we make it for free and then you pay €100 a year. The top three turn a visitor into a customer. They come with Online Growth, and your website is included there too.",
+   "zij": "Side view",
+   "maat_gratis": "six layers",
+   "maat_groeien": "all nine layers"
+  },
+  "prijs": {
+   "ook": "also in the free website",
+   "erbij": "only in Online Growth"
+  },
+  "werk": {
+   "alt": "Homepage of"
+  },
+  "bewijs": {
+   "alt": "Dr Sasha Kenis of Clinic3D"
+  },
+  "stappen": {
+   "wij": "Us",
+   "jij": "You"
+  }
+ }
+}

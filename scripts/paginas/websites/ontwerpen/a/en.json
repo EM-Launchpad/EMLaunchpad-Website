@@ -1,0 +1,169 @@
+{
+ "x": {
+  "proef": {
+   "label": "Type specimen",
+   "datum": "Measured on 27 November 2026",
+   "uitleg": "A printer shows his typefaces in a type specimen. That is how we show our work: for each business the typefaces, the colour, how Google reads the business and the one button that matters. Next to each specimen is the real site, to compare.",
+   "kies": "Choose a business",
+   "hint": "Hover over a business or tap it: the specimen changes with it.",
+   "rol_titel": "Headings",
+   "rol_tekst": "Text",
+   "fb": "shown here in Archivo",
+   "bron": "Screenshot, phone",
+   "l_letters": "Typefaces",
+   "l_kleur": "Colour",
+   "l_schema": "For Google",
+   "l_actie": "Action",
+   "niet": "not measured",
+   "schema_uitleg": "For Google: the schema type in the code of the site. That is how Google reads whether you are a sauna, a clinic or a chip shop. Colour: the theme-color, the colour the browser on a phone shows around the site.",
+   "sites": [
+    {
+     "id": "amakhosi",
+     "fonts": [
+      "Playfair Display",
+      "Manrope"
+     ],
+     "extra": "",
+     "theme": "#1d0000",
+     "schema": "DaySpa",
+     "kleur": "--p:#1d0000;--i:#ffffff;--a:#f6c13a;--e:#d5a734;--l:#d4b7ad;--kb:#fbd245;--kt:#1d0000",
+     "img": "assets/websites-a/proef-amakhosi-520.webp",
+     "eyebrow": "Privésauna & wellness in Hamont-Achel",
+     "kop": "Koninklijk genieten, *helemaal privé.*",
+     "lede": "Uw eigen wellness-oase in warme Afrikaanse sferen.",
+     "knop": "Reserveer uw moment",
+     "noot": "",
+     "alt": "Screenshot of amakhosi.be on a phone: the heading Koninklijk genieten, helemaal privé in an elegant serif, white and gold on dark red, with the yellow button Reserveer uw moment."
+    },
+    {
+     "id": "clinic3d",
+     "fonts": [
+      "Cormorant Garamond",
+      "Jost"
+     ],
+     "extra": "",
+     "theme": "#FDFAF5",
+     "schema": "MedicalClinic",
+     "kleur": "--p:#f2eadf;--i:#1f180f;--a:#8a6837;--e:#6f5a2f;--l:#4a4136;--kb:#946f3c;--kt:#ffffff",
+     "img": "assets/websites-a/proef-clinic3d-520.webp",
+     "eyebrow": "Medisch-esthetische kliniek · Hasselt",
+     "kop": "Natuurlijke *schoonheid*, wetenschappelijk onderbouwd",
+     "lede": "Spierontspanners, fillers, skinboosters, HIFU en haarbehandelingen",
+     "knop": "Boek je afspraak",
+     "noot": "",
+     "alt": "Screenshot of clinic3d.be on a phone: light beige, with the heading Natuurlijke schoonheid, wetenschappelijk onderbouwd in a classic serif and the brown button Boek je afspraak."
+    },
+    {
+     "id": "bambine",
+     "fonts": [
+      "Fraunces",
+      "Mulish"
+     ],
+     "extra": "",
+     "theme": "#42342a",
+     "schema": "HealthAndBeautyBusiness",
+     "kleur": "--p:#42342a;--i:#fcf5f1;--a:#c8aa67;--e:#fcf5f1;--l:#efe6e1;--kb:#c8aa67;--kt:#2a211b",
+     "img": "assets/websites-a/proef-bambine-520.webp",
+     "eyebrow": "Babywellness & mamazorg in Lommel",
+     "kop": "Een warm bad voor de *allerkleinsten*",
+     "lede": "Bij Bambine dobbert je baby in water van ongeveer 37 graden en bubbelt met lichtjes en speeltjes.",
+     "knop": "Reserveer jullie moment",
+     "noot": "",
+     "alt": "Screenshot of bambine.be on a phone: the heading Een warm bad voor de allerkleinsten in a soft serif over a warm photo, with the gold button Reserveer jullie moment."
+    },
+    {
+     "id": "madelyn",
+     "fonts": [
+      "Barlow Condensed",
+      "Barlow"
+     ],
+     "extra": "",
+     "theme": "#b3261e",
+     "schema": "FastFoodRestaurant",
+     "kleur": "--p:#15100b;--i:#ffffff;--a:#ffffff;--e:#f3b707;--l:#f1ede6;--kb:#b3261e;--kt:#ffffff",
+     "img": "assets/websites-a/proef-madelyn-520.webp",
+     "eyebrow": "Fietscafé en frituur in Borgloon",
+     "kop": "Frituur Madelyn",
+     "lede": "Friet, snacks, broodjes en huisbereide gerechten.",
+     "knop": "Bekijk het menu",
+     "noot": "",
+     "alt": "Screenshot of frituurmadelyn.be on a phone: the narrow, bold heading Frituur Madelyn over a photo of chips, with the red button Bekijk het menu."
+    },
+    {
+     "id": "kleinhof",
+     "fonts": [
+      "Fraunces",
+      "Nunito Sans"
+     ],
+     "extra": "and a handwriting font",
+     "theme": "#f6f2e9",
+     "schema": "LocalBusiness",
+     "kleur": "--p:#f6f2e9;--i:#2a261e;--a:#2a261e;--e:#68655b;--l:#2a261e;--kb:#465647;--kt:#2a261e",
+     "img": "assets/websites-a/proef-kleinhof-520.webp",
+     "eyebrow": "Vechmaal",
+     "kop": "Biologisch kleinschalig",
+     "lede": "Bewust en zelfvoorzienend leven volgens de seizoenen.",
+     "knop": "Lees het verhaal",
+     "noot": "Here the action is reading, not booking: the site tells the story of the farm.",
+     "alt": "Screenshot of kleinhof.be on a phone: a photo of the fields with the handwritten line de akkers in Vechmaal, and below it the heading Biologisch kleinschalig on cream."
+    },
+    {
+     "id": "mett-u",
+     "fonts": [],
+     "extra": "",
+     "theme": "",
+     "schema": "",
+     "kleur": "--p:#6a8f63;--i:#0a0a0a;--a:#26d03c;--e:#0a0a0a;--l:#0a0a0a;--kb:#6a8f63;--kt:#ffffff",
+     "img": "assets/websites-a/proef-mett-u-520.webp",
+     "eyebrow": "",
+     "kop": "VZW *METT-U*",
+     "lede": "zet zich in om samen met u bij te dragen aan een duurzame natuur- en voedselvoorziening",
+     "knop": "Lid worden of doneren",
+     "noot": "No measured font pairing: this specimen is set in Archivo, the typeface of this page.",
+     "alt": "Screenshot of the Mett-U site on a phone: the heading VZW Mett-U in black and bright green on sage green, with the button Lid worden of doneren."
+    }
+   ]
+  },
+  "prijs": {
+   "of": "or",
+   "label": "Prices excl. VAT"
+  },
+  "stappen": {
+   "duur": "Time",
+   "wij": "We do",
+   "jij": "You do"
+  },
+  "bewijs": {
+   "alt": "Dr Sasha Kenis of Clinic3D, a still from an interview in his clinic",
+   "label": "Result"
+  },
+  "team": {
+   "label": "Made by"
+  },
+  "colofon": {
+   "h2": "Colophon of this page",
+   "regels": [
+    {
+     "label": "Typefaces",
+     "waarde": "Archivo for the text, JetBrains Mono for the small labels."
+    },
+    {
+     "label": "Colour",
+     "waarde": "#0B1526, the blue hour, with green for the button."
+    },
+    {
+     "label": "For Google",
+     "waarde": "Service with the free website and Online Growth as offers, and the questions above as FAQ."
+    },
+    {
+     "label": "Action",
+     "waarde": "Book a free demo."
+    },
+    {
+     "label": "Client typefaces",
+     "waarde": "The typefaces in the type specimen have an open licence (SIL Open Font License 1.1). They are on our own server and only load when you look at the specimen."
+    }
+   ]
+  }
+ }
+}

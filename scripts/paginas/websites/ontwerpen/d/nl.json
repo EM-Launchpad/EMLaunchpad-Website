@@ -1,0 +1,83 @@
+{
+ "x": {
+  "lezers": {
+   "label": "Twee lezers",
+   "tekst": "Elke website heeft twee lezers: jouw klant en Google. Je klant ziet foto's, kleuren en knoppen. Google leest de koppen, de links, de tekst achter elk beeld en je prijs als gegevens.",
+   "zin": "Zet de schakelaar op Google en lees deze pagina zoals een zoekmachine ze leest. Er is geen tweede tekst: alles komt uit deze pagina zelf.",
+   "knop_label": "Gelezen door",
+   "mens": "Mens",
+   "google": "Google",
+   "fig": "amakhosi.be, een van de zes sites hieronder"
+  },
+  "js": {
+   "aan": "Google-stand. De kopniveaus, de adressen van de links, de alt-teksten en de prijsgegevens staan nu zichtbaar in de pagina.",
+   "uit": "Mensenstand. Je ziet de pagina zoals je klant ze ziet.",
+   "legende": [
+    "de kopniveaus, de inhoudstafel van de pagina",
+    "het adres achter een link",
+    "de tekst die Google leest in plaats van een beeld",
+    "je prijs als gegevens, bij het prijsblok"
+   ],
+   "head": "Uit de head van deze pagina",
+   "noindex": "Deze voorvertoning staat op noindex: Google neemt ze niet op. De definitieve pagina wordt wel geïndexeerd.",
+   "schema_vb": "Deze voorvertoning bevat nog geen JSON-LD. Daarom lezen we de gegevens hier af uit het prijsblok. De definitieve pagina bevat ze als JSON-LD.",
+   "schema_echt": "Uit de JSON-LD van deze pagina.",
+   "alt_leeg": "leeg, Google slaat dit beeld over",
+   "faq": "Ook de dichtgeklapte antwoorden staan in de HTML. Google leest ze allemaal.",
+   "gegevens": "Gestructureerde gegevens"
+  },
+  "twee": {
+   "h2": "Twee lezers, één website.",
+   "intro": "Wie een website laat maken, bouwt voor twee lezers tegelijk. Wat je klant ziet en wat Google leest, staat in dezelfde pagina. Zo bouwen we jouw site:",
+   "kolommen": [
+    "Wat je klant ziet",
+    "Wat Google leest"
+   ],
+   "rijen": [
+    {
+     "klant": "De naam van je zaak bovenaan het tabblad.",
+     "google": "Een title en een description per pagina: de tekst die Google in zijn zoekresultaten toont."
+    },
+    {
+     "klant": "Een kop die meteen zegt wat je doet.",
+     "google": "Eén h1 met je dienst, en daaronder h2- en h3-koppen in de juiste volgorde."
+    },
+    {
+     "klant": "Foto's van je zaak, je team en je werk.",
+     "google": "Bij elk beeld een alt-tekst die zegt wat erop staat."
+    },
+    {
+     "klant": "Knoppen en een menu die je naar de juiste plek brengen.",
+     "google": "Links met een duidelijke tekst en een vast adres."
+    },
+    {
+     "klant": "Wat je zaak is, waar ze ligt en hoe je bereikbaar bent.",
+     "google": "Dezelfde gegevens in schema.org, zodat Google weet wat voor zaak je bent."
+    },
+    {
+     "klant": "Een pagina die snel opent op de gsm.",
+     "google": "Een lichte pagina zonder overbodige code."
+    }
+   ],
+   "slot": "Bovenaan in Google staan kan niemand eerlijk beloven. Een site die Google goed kan lezen, die bouwen we wel. Kies je Online groeien, dan vullen we ook je Google-profiel volledig in en houden we het up-to-date.",
+   "uitleg": "Daar hoef je zelf niets voor te kennen. In de demo vertel je wat je doet, voor wie en waar. Wij zetten dat zo in je site dat een klant het in één oogopslag begrijpt en dat Google het juist kan lezen. Verandert er later iets, zoals je openingsuren, je aanbod of je prijzen, dan passen wij het aan, voor allebei tegelijk."
+  },
+  "actie": "Hoofdknop",
+  "alt_werk": [
+   "Startpagina van amakhosi.be: een donkere site in bruin en goud met de titel Koninklijk genieten, helemaal privé, een foto van het bubbelbad en een gele knop Reserveer uw moment.",
+   "Startpagina van clinic3d.be: een lichte, beige site met de titel Natuurlijke schoonheid, wetenschappelijk onderbouwd, een foto van Dr. Sasha Kenis en een knop Boek je afspraak.",
+   "Startpagina van bambine.be: een zachte foto van een baby in een handdoek, de titel Een warm bad voor de allerkleinsten en een gouden knop Reserveer jullie moment.",
+   "Startpagina van frituurmadelyn.be: een grote foto van frieten in een frietmand, de naam Frituur Madelyn, een rode knop Bekijk het menu en het telefoonnummer.",
+   "Startpagina van kleinhof.be: een foto van de akkers in Vechmaal, met daaronder de titel Biologisch kleinschalig.",
+   "Startpagina van mett-u.be: een groene pagina met de naam VZW Mett-U en de knoppen Lid worden of doneren en Galerij."
+  ],
+  "alt_poster": "Dr. Sasha Kenis in zijn kliniek in Hasselt, tijdens een interview, met verzorgingsproducten op de rekken achter hem.",
+  "alt_team": [
+   "Ebert, lachend, in een donker jasje.",
+   "Martijn aan zijn bureau, met een computerscherm achter hem."
+  ],
+  "wij": "Wat wij doen",
+  "jij": "Wat jij doet",
+  "of": "of"
+ }
+}

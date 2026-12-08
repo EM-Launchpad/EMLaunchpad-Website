@@ -1,0 +1,770 @@
+[
+ {
+  "ontwerp": "a",
+  "taal": "nl",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1468,
+   "lcpEl": "p.wa-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 194590,
+   "eigenJS": 2217,
+   "alleJS": 39887,
+   "eigenCSS": 5757,
+   "alleCSS": 46710,
+   "fonts": 66714,
+   "beelden": 31349
+  }
+ },
+ {
+  "ontwerp": "a",
+  "taal": "en",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1440,
+   "lcpEl": "p.wa-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 194672,
+   "eigenJS": 2217,
+   "alleJS": 39887,
+   "eigenCSS": 5757,
+   "alleCSS": 46710,
+   "fonts": 66714,
+   "beelden": 31349
+  }
+ },
+ {
+  "ontwerp": "a",
+  "taal": "fr",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1200,
+   "lcpEl": "p.wa-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 195319,
+   "eigenJS": 2217,
+   "alleJS": 39887,
+   "eigenCSS": 5757,
+   "alleCSS": 46710,
+   "fonts": 66714,
+   "beelden": 31349
+  }
+ },
+ {
+  "ontwerp": "b",
+  "taal": "nl",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1444,
+   "lcpEl": "p.wb-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 227660,
+   "eigenJS": 1989,
+   "alleJS": 39659,
+   "eigenCSS": 5442,
+   "alleCSS": 46395,
+   "fonts": 66714,
+   "beelden": 65335
+  }
+ },
+ {
+  "ontwerp": "b",
+  "taal": "en",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1460,
+   "lcpEl": "p.wb-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 227650,
+   "eigenJS": 1989,
+   "alleJS": 39659,
+   "eigenCSS": 5442,
+   "alleCSS": 46395,
+   "fonts": 66714,
+   "beelden": 65335
+  }
+ },
+ {
+  "ontwerp": "b",
+  "taal": "fr",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "390": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "768": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1440": {
+    "over": 0,
+    "breed": [
+     "g.wb-zone-g",
+     "path.wb-zone-vlak",
+     "circle.wb-zone-rand"
+    ]
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1600,
+   "lcpEl": "p.wb-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 12,
+   "extern": 0,
+   "totaal": 228279,
+   "eigenJS": 1989,
+   "alleJS": 39659,
+   "eigenCSS": 5442,
+   "alleCSS": 46395,
+   "fonts": 66714,
+   "beelden": 65335
+  }
+ },
+ {
+  "ontwerp": "c",
+  "taal": "nl",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1828,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 13,
+   "extern": 1,
+   "totaal": 214124,
+   "eigenJS": 1192,
+   "alleJS": 38862,
+   "eigenCSS": 6869,
+   "alleCSS": 47822,
+   "fonts": 66714,
+   "beelden": 51333
+  }
+ },
+ {
+  "ontwerp": "c",
+  "taal": "en",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1764,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 13,
+   "extern": 1,
+   "totaal": 214159,
+   "eigenJS": 1192,
+   "alleJS": 38862,
+   "eigenCSS": 6869,
+   "alleCSS": 47822,
+   "fonts": 66714,
+   "beelden": 51333
+  }
+ },
+ {
+  "ontwerp": "c",
+  "taal": "fr",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1788,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 13,
+   "extern": 1,
+   "totaal": 214873,
+   "eigenJS": 1192,
+   "alleJS": 38862,
+   "eigenCSS": 6869,
+   "alleCSS": 47822,
+   "fonts": 66714,
+   "beelden": 51333
+  }
+ },
+ {
+  "ontwerp": "d",
+  "taal": "nl",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1724,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 13,
+   "extern": 0,
+   "totaal": 245275,
+   "eigenJS": 3522,
+   "alleJS": 41192,
+   "eigenCSS": 5874,
+   "alleCSS": 46827,
+   "fonts": 66714,
+   "beelden": 81200
+  }
+ },
+ {
+  "ontwerp": "d",
+  "taal": "en",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1672,
+   "lcpEl": "img.em-img",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 13,
+   "extern": 0,
+   "totaal": 245292,
+   "eigenJS": 3522,
+   "alleJS": 41192,
+   "eigenCSS": 5874,
+   "alleCSS": 46827,
+   "fonts": 66714,
+   "beelden": 81200
+  }
+ },
+ {
+  "ontwerp": "d",
+  "taal": "fr",
+  "hscroll": {
+   "320": {
+    "over": 0,
+    "breed": []
+   },
+   "390": {
+    "over": 0,
+    "breed": []
+   },
+   "768": {
+    "over": 0,
+    "breed": []
+   },
+   "1440": {
+    "over": 0,
+    "breed": []
+   },
+   "1920": {
+    "over": 0,
+    "breed": []
+   }
+  },
+  "fouten": [],
+  "nojs": {
+   "390": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   },
+   "1440": {
+    "over": 0,
+    "h1": true,
+    "faq": 13,
+    "onzichtbaar": []
+   }
+  },
+  "reduced": {
+   "loop": [],
+   "video": 0
+  },
+  "perf": {
+   "lcp": 1904,
+   "lcpEl": "p.wd-lede",
+   "cls": 0,
+   "clsNaScroll": 0,
+   "verzoeken": 14,
+   "extern": 0,
+   "totaal": 257741,
+   "eigenJS": 3522,
+   "alleJS": 41192,
+   "eigenCSS": 5874,
+   "alleCSS": 46827,
+   "fonts": 78515,
+   "beelden": 81200
+  }
+ }
+]

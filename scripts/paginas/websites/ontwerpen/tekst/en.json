@@ -1,0 +1,476 @@
+{
+ "lang": "en",
+ "meta": {
+  "title": "Free website design for small business, €100 a year",
+  "desc": "Free website design: we design, build and manage your site. No setup fee, then €100 a year, excl. VAT. Usually online within 14 days.",
+  "ogtitle": "Free website design for small business, €100 a year",
+  "service": "Websites",
+  "offer": "Included in the Online Growth package",
+  "offer_free": "Free website",
+  "offer_free_desc": "No setup fee, then €100 a year, excl. VAT.",
+  "offer_free_setup": "Setup fee",
+  "offer_free_year": "Per year"
+ },
+ "crumbs": [
+  "Home",
+  "Services",
+  "Websites"
+ ],
+ "ui": {
+  "skip": "Skip to content",
+  "new_window": "(opens in a new window)",
+  "in_dutch": "(in Dutch)",
+  "example": "Example",
+  "pause": "Pause",
+  "play": "Play",
+  "excl": "excl. VAT",
+  "crumb_label": "Breadcrumb",
+  "visit": "Visit the site",
+  "built_by": "Built by EM Launchpad",
+  "portfolio_label": "In the portfolio"
+ },
+ "hero": {
+  "h1": "Free website design that looks like your business.",
+  "lede": "Website design with us costs nothing up front: we design and build your site around your business, then manage it for €100 a year, excl. VAT. You pay for your domain name separately. Your site is usually online within 14 days, in Dutch, French or English.",
+  "cta": "Book a free demo",
+  "cta2": "See real work",
+  "cta_note": "Free and without obligation, 30 minutes."
+ },
+ "werk": {
+  "h2": "Six businesses, six websites that look nothing alike.",
+  "intro": "Not a template with a different logo. Every site below has its own house style, its own typefaces and one clear action for the visitor. They are all online: click through and see for yourself.",
+  "items": [
+   {
+    "id": "amakhosi",
+    "naam": "Amakhosi",
+    "zaak": "Private sauna and wellness",
+    "gemeente": "Hamont-Achel",
+    "domein": "amakhosi.be",
+    "href": "https://amakhosi.be",
+    "portfolio": "Portfolio#amakhosi",
+    "kaart": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/werk/amakhosi2-gsm-780.webp",
+    "desk": "assets/werk/amakhosi2-desk-1440.webp",
+    "wat": "Warm, dark and regal, like the sauna itself. On a phone, the booking button sits right below the text.",
+    "actie": "Reserveer uw moment"
+   },
+   {
+    "id": "clinic3d",
+    "naam": "Clinic3D",
+    "zaak": "Medical aesthetics clinic",
+    "gemeente": "Hasselt",
+    "domein": "clinic3d.be",
+    "href": "https://clinic3d.be",
+    "portfolio": "Portfolio#clinic3d",
+    "kaart": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/werk/clinic3d2-gsm-780.webp",
+    "desk": "assets/werk/clinic3d-desk-1440.webp",
+    "wat": "Calm and refined, with the doctor himself in the picture. Patients book their appointment online, without calling.",
+    "actie": "Boek je afspraak"
+   },
+   {
+    "id": "bambine",
+    "naam": "Bambine",
+    "zaak": "Baby wellness and care for mums",
+    "gemeente": "Lommel",
+    "domein": "bambine.be",
+    "href": "https://bambine.be",
+    "portfolio": "Portfolio#bambine",
+    "kaart": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/werk/bambine-gsm-780.webp",
+    "desk": "assets/werk/websites/bambine-desk-1440.webp",
+    "wat": "Soft and warm, for parents with a baby. Price, age and water temperature are right there on the first screen.",
+    "actie": "Reserveer jullie moment"
+   },
+   {
+    "id": "madelyn",
+    "naam": "Frituur Madelyn",
+    "zaak": "Chip shop and cyclists' café",
+    "gemeente": "Borgloon",
+    "domein": "frituurmadelyn.be",
+    "href": "https://frituurmadelyn.be",
+    "portfolio": "Portfolio#madelyn",
+    "kaart": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/werk/madelyn-gsm-780.webp",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "wat": "Bold and red, the way a Belgian chip shop should be. The menu and the phone number are at the top, because that is what people come for.",
+    "actie": "Bekijk het menu"
+   },
+   {
+    "id": "kleinhof",
+    "naam": "'t Kleinhof",
+    "zaak": "Organic and care farm",
+    "gemeente": "Vechmaal",
+    "domein": "kleinhof.be",
+    "href": "https://kleinhof.be",
+    "portfolio": "Portfolio#kleinhof",
+    "kaart": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/werk/kleinhof2-gsm-780.webp",
+    "desk": "assets/werk/kleinhof-desk-1440.webp",
+    "wat": "Earthy and calm, with the farm's own field as the first image. A site that tells you where the food comes from.",
+    "actie": "Lees het verhaal"
+   },
+   {
+    "id": "mett-u",
+    "naam": "Mett-U",
+    "zaak": "Non-profit",
+    "gemeente": "Heers",
+    "domein": "mett-u.be",
+    "href": "https://mett-u.be",
+    "portfolio": "Portfolio#mett-u",
+    "kaart": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/werk/mettu-gsm-780.webp",
+    "desk": "assets/werk/mettu-desk-1440.webp",
+    "wat": "Built in the page builder of our platform. We built the other five by hand.",
+    "actie": "Lid worden of doneren"
+   }
+  ],
+  "more": "All six in the portfolio"
+ },
+ "prijs": {
+  "h2": "How much does website design cost?",
+  "intro": "Two ways, both without a setup fee. Choose the free website if you mainly want a good site. If you also want customers to book, pay and leave a review online, choose Online Growth.",
+  "gratis": {
+   "naam": "Free website",
+   "prijs": "€0",
+   "prijs_sub": "to have it made",
+   "jaar": "then €100 a year, excl. VAT",
+   "regels": [
+    "We design and build it around your business",
+    "No setup fee",
+    "Fast on a phone and easy for Google to read",
+    "In Dutch, French or English",
+    "Usually online within 14 days"
+   ],
+   "noot": "You pay for your domain name separately."
+  },
+  "groeien": {
+   "naam": "Online Growth",
+   "prijs": "€200",
+   "prijs_sub": "a month, excl. VAT",
+   "jaar": "= €2,400 a year",
+   "intro": "Your website is included, without the €100 a year on top. Plus everything that turns a visitor into a customer:",
+   "regels": [
+    "Design around your business",
+    "Website",
+    "Hosting and management",
+    "Online appointments and forms",
+    "Online payments with Stripe: Bancontact, iDEAL, Visa, Apple Pay",
+    "Google profile and visibility",
+    "Review request by email after an appointment",
+    "CRM and inbox: WhatsApp, Instagram, email and phone together",
+    "Landing pages",
+    "Email campaigns",
+    "Smart workflows",
+    "Access to our platform"
+   ],
+   "noot": "No setup fee. Cancellable monthly."
+  },
+  "uitbreid": {
+   "titel": "Add-ons, if you need them",
+   "items": [
+    {
+     "naam": "AI chatbot",
+     "prijs": "+€100 a month",
+     "href": "AI%20Chatbots"
+    },
+    {
+     "naam": "AI receptionist",
+     "prijs": "+€200 a month and €750 one-off",
+     "href": "AI%20Voice%20Agents"
+    }
+   ]
+  },
+  "links": "All prices side by side are on [Services](Diensten#prijzen). Not sure which one fits? The [package finder](Pakketkiezer) helps you choose."
+ },
+ "stappen": {
+  "h2": "How long does website design take?",
+  "intro": "Your site is usually online within 14 days. This is how it goes, and this is what you do yourself:",
+  "items": [
+   {
+    "titel": "Free demo",
+    "duur": "30 minutes",
+    "wij": "We show you real sites we built and what you get, and we ask how your business works.",
+    "jij": "You tell us what you do and what a customer should be able to do on your site."
+   },
+   {
+    "titel": "Design and build",
+    "duur": "after the demo",
+    "wij": "We design your site around your business: colours, typefaces, photos and the copy.",
+    "jij": "You send your logo, photos and whatever you already have. If something is missing, we find a solution together."
+   },
+   {
+    "titel": "Review and go live",
+    "duur": "usually within 14 days",
+    "wij": "We get your site ready and work in your comments. Then it goes online on your own domain name.",
+    "jij": "You check everything and give your approval."
+   },
+   {
+    "titel": "Management",
+    "duur": "for as long as you are a client",
+    "wij": "We manage your site. If something changes in your business, we update it.",
+    "jij": "You let us know what changes."
+   }
+  ]
+ },
+ "vergelijk": {
+  "h2": "Do it yourself, an agency or us?",
+  "intro": "Each choice has something going for it. This is how they differ, honestly side by side.",
+  "kolommen": [
+   "Do it yourself",
+   "An agency",
+   "EM Launchpad"
+  ],
+  "rijen": [
+   {
+    "label": "Who builds the site?",
+    "waarden": [
+     "You, with a website builder",
+     "The agency",
+     "We do, around your business"
+    ]
+   },
+   {
+    "label": "What do you pay up front?",
+    "waarden": [
+     "Nothing, but your time",
+     "Often a project fee",
+     "Nothing: no setup fee"
+    ]
+   },
+   {
+    "label": "What do you pay after that?",
+    "waarden": [
+     "A subscription to the builder",
+     "Often hosting and maintenance on top",
+     "€100 a year, excl. VAT"
+    ]
+   },
+   {
+    "label": "Who manages it?",
+    "waarden": [
+     "You",
+     "Depends on your agreement",
+     "We do"
+    ]
+   },
+   {
+    "label": "Reviews from other clients?",
+    "waarden": [
+     "Not applicable",
+     "Often, yes",
+     "Not yet: we are new"
+    ]
+   }
+  ],
+  "noot": "We don't have any reviews yet. That is why we would rather show you real sites you can open yourself."
+ },
+ "bewijs": {
+  "h2": "What a website with online booking does for Clinic3D.",
+  "intro": "Clinic3D in Hasselt lets clients book online through its website. The figures come from the report covering 1 January to 20 September 2026.",
+  "cijfers": [
+   {
+    "getal": "650 of 681",
+    "label": "appointments confirmed (95.4%). The other 31 were cancelled in advance."
+   },
+   {
+    "getal": "3,250",
+    "label": "automated emails, 2,090 of them opened (64%) and 214 clicks"
+   },
+   {
+    "getal": "40,280",
+    "label": "website views"
+   },
+   {
+    "getal": "39",
+    "label": "phone calls"
+   }
+  ],
+  "citaat": "227 appointments in 104 days, […] and my diary is fuller than ever. My clients now book by themselves. I don't have to do anything anymore.",
+  "bron": "Dr Sasha Kenis, Clinic3D",
+  "link": "Read the Clinic3D case",
+  "href": "Clinic3D"
+ },
+ "team": {
+  "h2": "You talk to the people who make your site.",
+  "tekst": "EM Launchpad is Ebert and Martijn. No call centre, no account manager passing messages on. Whoever does your demo knows how your site gets built.",
+  "mensen": [
+   {
+    "naam": "Ebert",
+    "rol": "Demo and follow-up",
+    "foto": "assets/team/ebert-176.webp",
+    "zin": "Plans the demo with you and follows up."
+   },
+   {
+    "naam": "Martijn",
+    "rol": "Design and build",
+    "foto": "assets/team/martijn-176.webp",
+    "zin": "Designs and builds the sites."
+   }
+  ],
+  "link": "More about us",
+  "href": "Over%20ons"
+ },
+ "stad": {
+  "h2": "A free website for business owners, city by city.",
+  "tekst": "Looking for a website for your business in your own town? Each city page shows the businesses we built there and what is going on nearby.",
+  "steden": [
+   {
+    "naam": "Tongeren",
+    "href": "website-laten-maken-tongeren"
+   },
+   {
+    "naam": "Sint-Truiden",
+    "href": "website-laten-maken-sint-truiden"
+   },
+   {
+    "naam": "Hasselt",
+    "href": "website-laten-maken-hasselt"
+   },
+   {
+    "naam": "Genk",
+    "href": "website-laten-maken-genk"
+   },
+   {
+    "naam": "Lommel",
+    "href": "website-laten-maken-lommel"
+   },
+   {
+    "naam": "Heers",
+    "href": "website-laten-maken-heers"
+   }
+  ],
+  "regio": {
+   "naam": "All towns and municipalities",
+   "href": "website-laten-maken-limburg"
+  }
+ },
+ "verder": {
+  "h2": "Need more than a website?",
+  "groepen": [
+   {
+    "titel": "By sector",
+    "links": [
+     {
+      "label": "Website for beauty salons and wellness",
+      "href": "website-voor-schoonheidssalons"
+     },
+     {
+      "label": "Website for hairdressers",
+      "href": "website-voor-kappers"
+     },
+     {
+      "label": "Website for practices",
+      "href": "website-voor-praktijken"
+     }
+    ]
+   },
+   {
+    "titel": "With your website",
+    "links": [
+     {
+      "label": "Online booking system",
+      "href": "Afsprakensysteem"
+     },
+     {
+      "label": "AI chatbot, +€100 a month",
+      "href": "AI%20Chatbots"
+     },
+     {
+      "label": "AI receptionist, +€200 a month and €750 one-off",
+      "href": "AI%20Voice%20Agents"
+     },
+     {
+      "label": "Free website scan of your current site",
+      "href": "gratis-website-scan"
+     }
+    ]
+   },
+   {
+    "titel": "Worth reading",
+    "links": [
+     {
+      "label": "What does it cost to get a website made in Belgium?",
+      "href": "emtimes/websites/wat-kost-een-website-laten-maken/"
+     },
+     {
+      "label": "Why your website is slow (and what it costs you)",
+      "href": "emtimes/websites/waarom-je-website-traag-is/"
+     },
+     {
+      "label": "Case: Clinic3D",
+      "href": "Clinic3D"
+     },
+     {
+      "label": "About us",
+      "href": "Over%20ons"
+     }
+    ]
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Frequently asked questions about website design",
+  "items": [
+   {
+    "q": "How much does website design cost?",
+    "a": "Your website is free: no setup fee, then €100 a year, excl. VAT. You pay for your domain name separately. Want your Google profile, review requests, your CRM and online payments too? Then your website is part of Online Growth: €200 a month, excl. VAT and cancellable monthly."
+   },
+   {
+    "q": "Is a free website really free?",
+    "a": "Designing and building it costs you nothing and there is no setup fee. After that you pay €100 a year, excl. VAT. You pay for your domain name separately. That is all."
+   },
+   {
+    "q": "How much does a website cost per year?",
+    "a": "A free website costs €100 a year, excl. VAT, with no setup fee. In Online Growth your website is included: twelve times €200, so €2,400 a year, excl. VAT, with online booking, reviews and follow-up. You pay monthly and can stop any month."
+   },
+   {
+    "q": "What is the difference between the free website and Online Growth?",
+    "a": "The free website is your site: designed, built and managed by us. Online Growth is your site plus everything to win customers with it: online appointments and payments, your Google profile, review requests by email, one inbox for all your messages and email campaigns."
+   },
+   {
+    "q": "How long does website design take?",
+    "a": "Your site is usually online within 14 days. It starts with a free 30-minute demo."
+   },
+   {
+    "q": "What do I need to provide?",
+    "a": "Your logo, photos of your business and whatever copy you already have. Don't have everything? No problem: we look at it together in the demo."
+   },
+   {
+    "q": "Can customers book and pay online?",
+    "a": "Yes, in Online Growth. The appointment planner and the forms are included. Payments go through Stripe, with Bancontact, iDEAL, Visa or Apple Pay. Confirmations and reminders go out by email."
+   },
+   {
+    "q": "Which languages can my website be in?",
+    "a": "Dutch, French and English."
+   },
+   {
+    "q": "Does it come with a chatbot?",
+    "a": "Not by default. The AI chatbot is an add-on at €100 a month. Want someone to answer your phone too? That is the AI receptionist: €200 a month plus €750 one-off. All prices excl. VAT."
+   },
+   {
+    "q": "I already have a site. Does it have to go?",
+    "a": "No. If online booking is what you are after, we put the booking system on your existing site with an embed code. You can also use your own booking link. If you do want a new site, we build it around your business. Curious how your current site is doing? Try the [free website scan](gratis-website-scan)."
+   },
+   {
+    "q": "Will I be at the top of Google?",
+    "a": "Nobody can honestly promise that. We build your site to be fast and easy for Google to read, and in Online Growth we fill in your Google profile completely and keep it up to date."
+   },
+   {
+    "q": "Who manages my website?",
+    "a": "We do. We build your website and manage it after that. If something changes in your business, just let us know."
+   },
+   {
+    "q": "What if I stop?",
+    "a": "Online Growth is cancellable monthly. If you stop, we hand everything over to you: your website and all your data go to you."
+   }
+  ]
+ },
+ "cta": {
+  "h2": "Curious what your website could look like?",
+  "tekst": "In a free 30-minute demo we show you real sites, answer your questions and tell you honestly what you need. Then you decide.",
+  "knop": "Book a free demo",
+  "knop2": "Or send us a message",
+  "href2": "Contact"
+ }
+}
