@@ -3,7 +3,7 @@
       en loopt dan een rustige lus: open, Online groeien uitgelicht, de gratis website uitgelicht, de domeinnaam uitgelicht,
       open, weer samen (is-dicht), en opnieuw uit elkaar. Elke uitgelichte groep blijft lang genoeg staan om het label te lezen.
       Stil (is-stil, en de lus wacht) bij pauze, buiten beeld, in een verborgen tabblad en als je een label aanwijst.
-      Alle beweging zelf is CSS (websites-g.css).
+      Alle beweging zelf is CSS (websites-lagen.css).
    2. Echt werk: de carousel schuift traag en eindeloos naar links (een kopie van de kaarten maakt de lus, aria-hidden en inert).
       Stil bij muis, focus, pauze en buiten beeld; slepen met de muis, vegen met de vinger; een sleep is geen klik.
    Minder beweging of geen JS: het object staat stil uit elkaar en de carousel is een rij om zelf te scrollen. */

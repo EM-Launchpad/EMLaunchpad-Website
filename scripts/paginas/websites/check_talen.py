@@ -447,7 +447,7 @@ def check_ontwerp(x, definitief, uit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('ontwerpen', nargs='*', default=list('abcdefgh'))
+    ap.add_argument('ontwerpen', nargs='*', default=['g'])
     ap.add_argument('--definitief', metavar='MAP', default=None)
     a = ap.parse_args()
     check_json(os.path.join(O, 'tekst'), 'tekst')

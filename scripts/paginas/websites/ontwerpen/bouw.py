@@ -1,17 +1,19 @@
-# Bouwt de ontwerpen van de nieuwe Websites-pagina uit één bron per taal.
+# Bouwt de pagina Websites (NL, EN, FR) uit één bron per taal.
 #
-#   python3 scripts/paginas/websites/ontwerpen/bouw.py a b c d e f g h    voorvertoningen, NL + EN + FR
-#   python3 scripts/paginas/websites/ontwerpen/bouw.py a --talen nl       alleen NL
-#   python3 scripts/paginas/websites/ontwerpen/bouw.py a --definitief --uit /tmp/def
+#   python3 scripts/paginas/websites/ontwerpen/bouw.py g --definitief --uit .   de live pagina's bouwen
+#   python3 scripts/paginas/websites/ontwerpen/bouw.py g                        voorvertoning websites-g.html (noindex)
+#   python3 scripts/paginas/websites/ontwerpen/bouw.py g --talen nl             alleen NL
 #
-# Bron per taal = tekst/<taal>.json (gedeeld door de vier ontwerpen) + <ontwerp>/<taal>.json (eigen teksten
-# van dat ontwerp, onder de sleutel "x"). Sjabloon = <ontwerp>/body.py. Head en staart = kern.py.
+# Het gekozen ontwerp is g ("Uit elkaar", december 2026). De andere ontwerpen (a tot h) staan in de geschiedenis
+# van PR 13. Bron per taal = tekst/<taal>.json (gedeelde inhoud) + g/<taal>.json (teksten van het ontwerp, onder
+# de sleutel "x"). Sjabloon = g/body.py. Head en staart = kern.py. Stijl en script: websites-lagen.css en
+# websites-lagen.js in de hoofdmap, beelden in assets/websites-lagen/.
 #
-# Voorvertoning: websites-<x>.html, en/websites-<x>.html, fr/websites-<x>.html in de hoofdmap, met noindex
-# en zonder JSON-LD, canonical, og:url of hreflang. Ze staan niet in de sitemap en niemand linkt ernaar.
+# Definitief: Websites.html, en/Websites.html, fr/Websites.html met canonical, hreflang en JSON-LD. Zonder --uit
+# schrijft --definitief naar /tmp/websites-definitief. Daarna: check_talen.py g --definitief . en controle.mjs.
 #
-# Definitief (pas als Martijn gekozen heeft): Websites.html, en/Websites.html, fr/Websites.html met
-# canonical, hreflang en JSON-LD. Schrijft standaard NIET in de hoofdmap: geef --uit . pas in die stap.
+# Voorvertoning: websites-g.html, en/, fr/ met noindex en zonder JSON-LD, canonical, og:url of hreflang. Alleen
+# om te testen: niet committen.
 import argparse, importlib.util, io, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -59,7 +61,7 @@ def pad(x, lang, definitief, uit):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('ontwerpen', nargs='+', choices=list('abcdefgh'))
+    ap.add_argument('ontwerpen', nargs='+', choices=sorted(d for d in os.listdir(HERE) if os.path.isfile(os.path.join(HERE, d, 'body.py'))))
     ap.add_argument('--talen', nargs='+', default=list(TALEN), choices=TALEN)
     ap.add_argument('--definitief', action='store_true')
     ap.add_argument('--uit', default=None)

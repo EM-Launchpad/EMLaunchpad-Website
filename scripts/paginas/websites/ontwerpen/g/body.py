@@ -5,14 +5,14 @@
 #
 # Het ene bewegende object: een verzonnen website "Jouw zaak" (zichtbaar Voorbeeld), in de huisstijl van EM Launchpad,
 # volledig in HTML/CSS getekend (geen beelden, geen klantensite), in CSS 3D. Met JS bouwt ze zich op, valt ze uit elkaar in
-# drie groepen, licht ze rustig één groep na de andere uit (met het label erbij) en gaat ze weer dicht (websites-g.js).
+# drie groepen, licht ze rustig één groep na de andere uit (met het label erbij) en gaat ze weer dicht (websites-lagen.js).
 # Pauzeknop; stil buiten beeld en in een verborgen tabblad. Minder beweging en zonder JS: stil uit elkaar, met alle labels.
 #
 # De lagen komen terug: bij de prijzen (#prijs) staan de gratis website en Online groeien als twee stapels naast elkaar
 # (dezelfde lagen, stil), en de slot-CTA toont de site weer in één stuk. Daartussen de carousel "Echt werk" (#werk).
 import html, re
 
-PREFIX, CSS, JS, V, FILE = 'wg', 'websites-g.css', 'websites-g.js', '20261208m', 'websites-g'
+PREFIX, CSS, JS, V, FILE = 'wg', 'websites-lagen.css', 'websites-lagen.js', '20261208m', 'websites-g'
 MONO_PRELOAD = True  # mono staat in de labels, het kruimelpad en de noot van het eerste scherm: vroeg laden, anders wacht de LCP erop
 
 # lagen van onder naar boven (de volgorde in de json)
@@ -180,14 +180,14 @@ def hero(L, lang, H):
 
 
 def gsm_klein(src):
-    """De gsm-schermafbeelding in de carousel: een kleine afgeleide (assets/websites-g/, maak_car.py)."""
+    """De gsm-schermafbeelding in de carousel: een kleine afgeleide (assets/websites-lagen/, maak_car.py)."""
     naam = src.rsplit('/', 1)[1].replace('-780.webp', '')
-    return 'assets/websites-g/car-%s-200.webp' % naam
+    return 'assets/websites-lagen/car-%s-200.webp' % naam
 
 
 def laptop_klein(src):
-    """De laptop in de carousel: 480 px breed (assets/websites-g/, maak_car.py); de 960 van de kaart voor scherpe schermen."""
-    return 'assets/websites-g/car-%s-480.webp' % src.rsplit('/', 1)[1].replace('kaart-', '').replace('-960.webp', '')
+    """De laptop in de carousel: 480 px breed (assets/websites-lagen/, maak_car.py); de 960 van de kaart voor scherpe schermen."""
+    return 'assets/websites-lagen/car-%s-480.webp' % src.rsplit('/', 1)[1].replace('kaart-', '').replace('-960.webp', '')
 
 
 def werk(L, lang, H):

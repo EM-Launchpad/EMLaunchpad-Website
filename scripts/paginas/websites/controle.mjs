@@ -1,9 +1,9 @@
 // Controle van de ontwerpen van de Websites-pagina in headless Chromium (Playwright).
 //
-//   node scripts/paginas/websites/controle.mjs                  alle ontwerpen a b c d, NL EN FR
-//   node scripts/paginas/websites/controle.mjs a --talen nl     alleen ontwerp a in het NL
-//   node scripts/paginas/websites/controle.mjs a --geen-foto    zonder schermafbeeldingen
-//   node scripts/paginas/websites/controle.mjs live             de huidige live pagina's (Websites.html, en/, fr/) ter vergelijking
+//   node scripts/paginas/websites/controle.mjs                  de live pagina's (Websites.html, en/, fr/), NL EN FR
+//   node scripts/paginas/websites/controle.mjs live --talen nl  alleen het NL
+//   node scripts/paginas/websites/controle.mjs --geen-foto      zonder schermafbeeldingen
+//   node scripts/paginas/websites/controle.mjs g                de voorvertoning websites-g.html (na bouw.py g)
 //
 // Per ontwerp en taal:
 //   - 1920, 1440, 768, 390 en 320 px: horizontale scroll, consolefouten en paginafouten;
@@ -12,7 +12,7 @@
 //   - gsm 390x844 met vertraagd netwerk (150 ms RTT, 1,6 Mbit/s, zoals "slow 4G" van Lighthouse) en 4x tragere CPU:
 //     LCP, CLS, aantal verzoeken en overgedragen bytes tot `load` (eigen JS, alle JS, eigen CSS, totaal), zonder de chat.
 // Schermafbeeldingen naar controle/websites-2026-12/ (staat in .assetsignore, gaat niet online):
-//   NL op 1440 en 390 px, EN en FR op 1440 px, telkens het eerste scherm en de volledige pagina.
+//   NL, EN en FR op 1440 en 390 px, telkens het eerste scherm en de volledige pagina.
 // De pagina's worden geserveerd door een kleine server met gzip (zoals Cloudflare comprimeert) en nette URL's.
 // Externe verzoeken worden geblokkeerd (de chat van ons platform, de boekingspopup). Er wordt nooit geboekt.
 import { createRequire } from 'module';
@@ -34,7 +34,7 @@ const opt = (k) => args.includes(k);
 const talenIdx = args.indexOf('--talen');
 const TALEN = talenIdx >= 0 ? args.slice(talenIdx + 1).filter((a) => !a.startsWith('--')) : ['nl', 'en', 'fr'];
 const ONTWERPEN = args.filter((a, i) => !a.startsWith('--') && (talenIdx < 0 || i < talenIdx));
-const LIJST = ONTWERPEN.length ? ONTWERPEN : ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
+const LIJST = ONTWERPEN.length ? ONTWERPEN : ['live'];
 const FOTO = !opt('--geen-foto');
 const BREEDTES = [1920, 1440, 768, 390, 320];
 const HOOGTE = { 1920: 1080, 1440: 900, 768: 1024, 390: 844, 320: 640 };
@@ -116,7 +116,7 @@ async function bekijk(x, lang) {
       }
       return uit.slice(0, 5);
     });
-    const foto = FOTO && ((lang === 'nl' && (w === 1440 || w === 390)) || (lang !== 'nl' && w === 1440));
+    const foto = FOTO && (w === 1440 || w === 390);
     if (foto) {
       const naam = `${x}-${lang}-${w}`;
       // alleen voor de schermafbeelding: lazy beelden onder de vouw laten laden, anders blijven ze leeg op de volledige pagina
@@ -186,7 +186,7 @@ async function bekijk(x, lang) {
     await new Promise((r) => setTimeout(r, 300));
     const lijst = [...req.values()].filter((q) => q.url.startsWith(BASE) && !q.failed);
     const som = (f) => lijst.filter(f).reduce((s, q) => s + q.bytes, 0);
-    const eigen = x === 'live' ? 'website' : `websites-${x}`;
+    const eigen = x === 'live' ? 'websites-lagen' : `websites-${x}`;
     const m = await page.evaluate(() => ({ lcp: window.__lcp, lcpEl: window.__lcpEl, cls: window.__cls }));
     // CLS ook na wat scrollen
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });

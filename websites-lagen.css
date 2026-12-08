@@ -4,7 +4,7 @@
    Geregistreerde eigenschappen (@property), alleen door CSS-overgangen bewogen:
      --e (0 dicht, 1 uit elkaar), --fz (fase van het zweven), --in (een laag is op haar plaats), --lift (een groep komt naar
      voren), --dm (1 helder, lager is gedimd).
-   websites-g.js zet de standen: is-op (de drie lagen van Online groeien vallen op de site), is-uit (uit elkaar), data-hl="groeien|gratis|apart" (één groep
+   websites-lagen.js zet de standen: is-op (de drie lagen van Online groeien vallen op de site), is-uit (uit elkaar), data-hl="groeien|gratis|apart" (één groep
    uitgelicht), is-dicht (weer samen), is-stil (pauze, buiten beeld, verborgen tabblad).
    Zonder JS en met minder beweging: stil uit elkaar, met alle labels.
    Dezelfde lagen staan stil bij de prijzen (.wg-mini, twee stapels) en in één stuk in de slot-CTA. */
@@ -199,7 +199,7 @@ body[data-skin="v2"]{animation:none}
 .wg-gp{font:650 15.5px/1.3 var(--font);color:#fff;letter-spacing:-.005em}
 .wg-gp+.wg-gp{font:500 11.5px/1.4 var(--mono);color:var(--mid);letter-spacing:0}
 .wg-p--apart .wg-gp{font:500 11.5px/1.4 var(--mono);color:var(--mid);white-space:normal}
-/* een groep uitgelicht (websites-g.js): die lagen komen naar voren, de rest dimt */
+/* een groep uitgelicht (websites-lagen.js): die lagen komen naar voren, de rest dimt */
 .wg-podium[data-hl] :is(.wg-l,.wg-lab){--dm:.18}
 .wg-podium[data-hl="groeien"] .wg-p--groeien,.wg-podium[data-hl="gratis"] .wg-p--gratis,.wg-podium[data-hl="apart"] .wg-p--apart{--dm:1;--lift:1}
 /* een label aanwijzen: die laag licht op, de rest wijkt, alles staat stil */
@@ -225,7 +225,7 @@ body[data-skin="v2"]{animation:none}
 .wg-pauze.is-af .wg-is{display:block}
 .wg-meta .wg-pauze{margin-left:6px}
 
-/* beweging: alleen zonder voorkeur voor minder beweging; de standen zet websites-g.js */
+/* beweging: alleen zonder voorkeur voor minder beweging; de standen zet websites-lagen.js */
 @keyframes wg-zweef{to{--fz:360deg}}
 @media (prefers-reduced-motion:no-preference){
   .wg-l{transition:--in .9s cubic-bezier(.2,.75,.25,1) calc(var(--i) * 170ms - 650ms),--lift 1s cubic-bezier(.4,0,.2,1),--dm .7s ease}
@@ -242,7 +242,7 @@ body[data-skin="v2"]{animation:none}
 }
 
 /* ======================================================================================== Echt werk: de carousel (#werk)
-   Een bescheiden strip onder de hero: kaarten die traag en eindeloos naar links schuiven (websites-g.js deel 2, de kopieën maakt JS).
+   Een bescheiden strip onder de hero: kaarten die traag en eindeloos naar links schuiven (websites-lagen.js deel 2, de kopieën maakt JS).
    Stil bij muis of focus, slepen met de muis, vegen op de gsm, pauzeknop. Zonder JS of met minder beweging: zelf horizontaal scrollen. */
 .wg-car{position:relative;padding:72px 0 84px;border-top:1px solid var(--line);
   background:radial-gradient(50% 80% at 90% 0%,rgba(47,116,224,.1),rgba(47,116,224,0) 70%),linear-gradient(180deg,#0a1424 0%,#09121f 100%)}

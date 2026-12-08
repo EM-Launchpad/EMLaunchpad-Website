@@ -97,7 +97,7 @@ Sub-account EM Launchpad (`2tBkltDEdjuF6a2ULx8o`).
 - Home: de sectie `#website-scan` in `index.html` (eigen `<style>` in de sectie). Het formulier stuurt met GET naar
   `/gratis-website-scan?url=<adres>`; `website-scan.js` start de scan dan zelf.
 - Diensten: het kaartje `.dv-scan` in de hero en een regel in de kaart Website (`Diensten.html`, opmaak in `diensten.css`).
-- Websites: `scan` in `scripts/paginas/websites/nl.json`. Ook op de branche- en regiopagina's (`scripts/paginas/branche/*.json`, `scripts/paginas/regio/limburg.json`).
+- Websites: `verder` in `scripts/paginas/websites/ontwerpen/tekst/nl.json` (bouwen met `ontwerpen/bouw.py g --definitief --uit .`). Ook op de branche- en regiopagina's (`scripts/paginas/branche/*.json`, `scripts/paginas/regio/limburg.json`).
   Footer: `site.js` (in EN en FR naar de NL-pagina).
 - EM Times: in de tekst van de artikels over snelheid, kosten, de checklist, lokale SEO en het Google Bedrijfsprofiel
   (tussen `ET:PROSE:START` en `ET:PROSE:END`, daarna `node scripts/build-emtimes.mjs`).

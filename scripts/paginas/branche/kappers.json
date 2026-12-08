@@ -59,7 +59,7 @@
     "base": "kapper-voorbeeld-site",
     "sizes": "(max-width: 960px) calc(100vw - 32px), 520px",
     "alt": "Voorbeeldsite van Kapsalon Mira op een computer: de kop Knippen en kleuren in Hasselt, een foto van een salon met drie stoelen, de knop Boek nu en blokken met openingsuren, een review en het adres.",
-    "cap": "Voorbeeld: de site van Kapsalon Mira op een computer, zoals hij zich tekent op onze pagina Websites. De zaak, de review en het adres zijn verzonnen."
+    "cap": "Voorbeeld: de site van Kapsalon Mira op een computer. De zaak, de review en het adres zijn verzonnen."
    },
    "kop": "Van boeking tot review, in vijf stappen",
    "stappen": [
@@ -69,7 +69,7 @@
     ["Knippen.", "Jij ziet in je agenda wie er komt. Niets overtypen uit een schriftje."],
     ["Om een review vragen.", "Achteraf krijgt je klant een bedankje met één knop naar je Google-reviews."]
    ],
-   "link": {"t": "Bekijk de blauwdruk op de pagina Websites", "href": "Websites"}
+   "link": {"t": "Lees meer over onze websites", "href": "Websites"}
   },
   "slot": "Wat wel echt is: Clinic3D in Hasselt boekt met hetzelfde afsprakensysteem. Over 263 dagen werden daar 650 afspraken bevestigd. Een kliniek is geen kapsalon, maar de agenda, de herinneringen en de reviewvraag werken op dezelfde manier.",
   "links": [{"t": "Lees de case Clinic3D", "href": "Clinic3D"}]

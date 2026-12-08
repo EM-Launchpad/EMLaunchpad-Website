@@ -1,7 +1,8 @@
 // Korte video's van de ontwerpen (mp4, H.264, hoogstens 15 s), voor de review in de PR.
 //
-//   node scripts/paginas/websites/video.mjs e f g h            NL, 1440 en 390 px: eerste scherm en scroll
-//   node scripts/paginas/websites/video.mjs e --taal en
+//   node scripts/paginas/websites/video.mjs                    de live pagina (Websites.html), NL, 1440 en 390 px: eerste scherm en scroll
+//   node scripts/paginas/websites/video.mjs live --taal en
+//   node scripts/paginas/websites/video.mjs g                  de voorvertoning websites-g.html (na bouw.py g)
 //
 // Per ontwerp en breedte twee video's in controle/websites-2026-12/:
 //   <x>-<taal>-<breedte>-hero.mp4     het eerste scherm, met de acties uit ontwerpen/<x>/video.json (of een
@@ -32,7 +33,7 @@ const args = process.argv.slice(2);
 const ti = args.indexOf('--taal');
 const TAAL = ti >= 0 ? args[ti + 1] : 'nl';
 const LIJST = args.filter((a, i) => !a.startsWith('--') && !(ti >= 0 && i === ti + 1));
-const ONTW = LIJST.length ? LIJST : ['e', 'f', 'g', 'h'];
+const ONTW = LIJST.length ? LIJST : ['live'];
 const VENSTER = { 1440: { width: 1440, height: 900 }, 390: { width: 390, height: 844 } };
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
@@ -97,10 +98,10 @@ async function neem(x, w, soort) {
   await ctx.addInitScript(() => { try { localStorage.setItem('em_cookie', 'nodig'); } catch (e) {} });
   const page = await ctx.newPage();
   const start = Date.now();
-  await page.goto(`${BASE}/${TAAL === 'nl' ? '' : TAAL + '/'}websites-${x}`, { waitUntil: 'load' });
+  await page.goto(`${BASE}/${TAAL === 'nl' ? '' : TAAL + '/'}${x === 'live' ? 'Websites' : 'websites-' + x}`, { waitUntil: 'load' });
   const geladen = (Date.now() - start) / 1000;
   if (soort === 'hero') {
-    const f = path.join(HERE, 'ontwerpen', x, 'video.json');
+    const f = path.join(HERE, 'ontwerpen', x === 'live' ? 'g' : x, 'video.json');
     const eigen = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8'))[String(w)] : null;
     await doe(page, eigen || standaard(w), vp);
   } else {
