@@ -1,0 +1,131 @@
+{
+ "x": {
+  "podium": {
+   "label": "Exemple : un site web pour votre commerce, décomposé en huit couches. Chaque couche indique si elle est dans le site web gratuit, dans Croissance en ligne ou à part.",
+   "naam": "Votre commerce",
+   "erin": "votre site web est inclus"
+  },
+  "site": {
+   "naam": "Votre commerce",
+   "adres": "votrecommerce.be",
+   "home": "Accueil",
+   "menu": [
+    "Offre",
+    "À propos",
+    "Contact"
+   ],
+   "eyebrow": "Votre métier, votre commune",
+   "kop": "Votre commerce, en ligne.",
+   "knop": "Prendre rendez-vous",
+   "agenda": "Choisissez un moment",
+   "dagen": [
+    "lun",
+    "mar",
+    "mer",
+    "jeu",
+    "ven"
+   ],
+   "google": "Votre métier dans votre commune",
+   "acties": [
+    "Site web",
+    "Itinéraire",
+    "Appeler",
+    "Réserver"
+   ],
+   "mails": [
+    "Confirmation",
+    "Rappel",
+    "Demande d'avis"
+   ],
+   "beheer": [
+    "Hébergement",
+    "Gestion",
+    "Adaptations"
+   ]
+  },
+  "apart": "À part",
+  "lagen": [
+   {
+    "id": "domein",
+    "naam": "Nom de domaine",
+    "pakket": "apart",
+    "zin": "Votre propre adresse sur internet, comme votrecommerce.be. Votre nom de domaine se paie à part, quel que soit le pack."
+   },
+   {
+    "id": "hosting",
+    "naam": "Hébergement et gestion",
+    "pakket": "gratis",
+    "zin": "Nous mettons votre site en ligne et nous en occupons. Si quelque chose change dans votre commerce, nous l'adaptons."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Design",
+    "pakket": "gratis",
+    "zin": "Des couleurs, des polices et des formes qui vont avec votre commerce, comme pour les six sites ci-dessus."
+   },
+   {
+    "id": "fotos",
+    "naam": "Photos",
+    "pakket": "gratis",
+    "zin": "Vos propres photos de votre commerce, à la bonne taille, pour qu'elles se chargent vite, même sur mobile."
+   },
+   {
+    "id": "teksten",
+    "naam": "Textes",
+    "pakket": "gratis",
+    "zin": "Nous les écrivons à partir de ce que vous nous racontez, pour qu'un client comprenne tout de suite ce que vous faites et que Google lise bien votre site."
+   },
+   {
+    "id": "knop",
+    "naam": "Bouton et agenda",
+    "pakket": "groeien",
+    "zin": "Un seul bouton clair, avec l'agenda de notre plateforme derrière. Vos clients choisissent eux-mêmes un moment, sans téléphoner."
+   },
+   {
+    "id": "google",
+    "naam": "Profil Google",
+    "pakket": "groeien",
+    "zin": "Nous remplissons entièrement votre profil Google et le tenons à jour, pour que ceux qui vous cherchent vous trouvent."
+   },
+   {
+    "id": "mails",
+    "naam": "E-mails",
+    "pakket": "groeien",
+    "zin": "Une confirmation, un rappel et, après le rendez-vous, une demande d'avis, automatiquement et par e-mail."
+   }
+  ],
+  "service": {
+   "intro": "Quatre couches sont dans le site web gratuit. Trois s'ajoutent avec Croissance en ligne, qui inclut aussi votre site. Seul votre nom de domaine se paie à part."
+  },
+  "prijs": {
+   "ook": "aussi dans le site web gratuit",
+   "erbij": "seulement dans Croissance en ligne",
+   "alle12": "Les 12 éléments de Croissance en ligne",
+   "agenda_vraag": "Curieux de voir comment fonctionne un tel agenda ? Vous planifiez une démo chez nous avec le même agenda.",
+   "agenda_knop": "Ouvrir notre agenda"
+  },
+  "meer": {
+   "lagen": "Que contient chaque couche ?"
+  },
+  "werk": {
+   "alt": "Page d'accueil de"
+  },
+  "bewijs": {
+   "alt": "Le docteur Sasha Kenis de Clinic3D dans son cabinet",
+   "gsm_alt": "La page de réservation en ligne de clinic3d.be sur un mobile : Verken onze diensten, avec Gratis consultatie, Biostimulators et Fillers, chacun avec un bouton Selecteren.",
+   "gsm_cap": "clinic3d.be : les clients choisissent eux-mêmes"
+  },
+  "stappen": {
+   "wij": "Nous",
+   "jij": "Vous",
+   "dagen_l": "généralement en ligne en",
+   "dagen": "14 jours"
+  },
+  "aria": {
+   "obj_p": "Pause de l'animation",
+   "obj_s": "Lecture de l'animation",
+   "car_p": "Pause du carrousel",
+   "car_s": "Lecture du carrousel"
+  }
+ }
+}

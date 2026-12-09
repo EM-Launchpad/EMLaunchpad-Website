@@ -1,0 +1,131 @@
+{
+ "x": {
+  "podium": {
+   "label": "Voorbeeld: een website voor jouw zaak, uit elkaar gehaald in acht lagen. Bij elke laag staat of ze in de gratis website zit, in Online groeien of apart.",
+   "naam": "Jouw zaak",
+   "erin": "je website zit erin"
+  },
+  "site": {
+   "naam": "Jouw zaak",
+   "adres": "jouwzaak.be",
+   "home": "Home",
+   "menu": [
+    "Aanbod",
+    "Over ons",
+    "Contact"
+   ],
+   "eyebrow": "Jouw vak, jouw gemeente",
+   "kop": "Jouw zaak, online.",
+   "knop": "Boek een afspraak",
+   "agenda": "Kies een moment",
+   "dagen": [
+    "ma",
+    "di",
+    "wo",
+    "do",
+    "vr"
+   ],
+   "google": "Jouw vak in jouw gemeente",
+   "acties": [
+    "Website",
+    "Route",
+    "Bellen",
+    "Afspraak"
+   ],
+   "mails": [
+    "Bevestiging",
+    "Herinnering",
+    "Reviewverzoek"
+   ],
+   "beheer": [
+    "Hosting",
+    "Beheer",
+    "Aanpassingen"
+   ]
+  },
+  "apart": "Apart",
+  "lagen": [
+   {
+    "id": "domein",
+    "naam": "Domeinnaam",
+    "pakket": "apart",
+    "zin": "Je eigen adres op het internet, zoals jouwzaak.be. Die betaal je apart, bij welk pakket ook."
+   },
+   {
+    "id": "hosting",
+    "naam": "Hosting en beheer",
+    "pakket": "gratis",
+    "zin": "Wij zetten je site online en houden hem bij. Verandert er iets in je zaak, dan passen we het aan."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Ontwerp",
+    "pakket": "gratis",
+    "zin": "Kleuren, lettertypes en vlakken die bij jouw zaak passen, zoals bij de zes sites hierboven."
+   },
+   {
+    "id": "fotos",
+    "naam": "Foto's",
+    "pakket": "gratis",
+    "zin": "Je eigen foto's van je zaak, op de juiste maat, zodat ze ook op de gsm snel laden."
+   },
+   {
+    "id": "teksten",
+    "naam": "Teksten",
+    "pakket": "gratis",
+    "zin": "We schrijven ze rond wat jij vertelt, zodat een klant meteen snapt wat je doet en Google je site goed kan lezen."
+   },
+   {
+    "id": "knop",
+    "naam": "Boekknop en agenda",
+    "pakket": "groeien",
+    "zin": "Eén duidelijke knop met de agenda van ons platform erachter. Klanten kiezen zelf een moment, zonder te bellen."
+   },
+   {
+    "id": "google",
+    "naam": "Google-profiel",
+    "pakket": "groeien",
+    "zin": "We vullen je Google-profiel volledig in en houden het up-to-date, zodat wie zoekt je vindt."
+   },
+   {
+    "id": "mails",
+    "naam": "E-mails",
+    "pakket": "groeien",
+    "zin": "Een bevestiging, een herinnering en na de afspraak een reviewverzoek, vanzelf en per e-mail."
+   }
+  ],
+  "service": {
+   "intro": "Vier lagen zitten in de gratis website. Drie komen erbij in Online groeien, en daar zit je website ook in. Alleen je domeinnaam betaal je apart."
+  },
+  "prijs": {
+   "ook": "ook in de gratis website",
+   "erbij": "alleen in Online groeien",
+   "alle12": "Alle 12 onderdelen van Online groeien",
+   "agenda_vraag": "Benieuwd hoe zo'n agenda werkt? Met dezelfde agenda plan je bij ons een demo.",
+   "agenda_knop": "Open onze agenda"
+  },
+  "meer": {
+   "lagen": "Wat zit er in elke laag?"
+  },
+  "werk": {
+   "alt": "Startpagina van"
+  },
+  "bewijs": {
+   "alt": "Dr. Sasha Kenis van Clinic3D in zijn praktijk",
+   "gsm_alt": "De online agenda van clinic3d.be op een gsm: Verken onze diensten, met Gratis consultatie, Biostimulators en Fillers, elk met een knop Selecteren.",
+   "gsm_cap": "clinic3d.be: klanten kiezen zelf"
+  },
+  "stappen": {
+   "wij": "Wij",
+   "jij": "Jij",
+   "dagen_l": "meestal online binnen",
+   "dagen": "14 dagen"
+  },
+  "aria": {
+   "obj_p": "Pauzeer de animatie",
+   "obj_s": "Speel de animatie af",
+   "car_p": "Pauzeer de carousel",
+   "car_s": "Speel de carousel af"
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+ "x": {
+  "podium": {
+   "label": "Example: a website for your business, taken apart in eight layers. Each layer shows whether it is in the free website, in Online Growth or paid separately.",
+   "naam": "Your business",
+   "erin": "your website is included"
+  },
+  "site": {
+   "naam": "Your business",
+   "adres": "yourbusiness.be",
+   "home": "Home",
+   "menu": [
+    "Services",
+    "About",
+    "Contact"
+   ],
+   "eyebrow": "Your trade, your town",
+   "kop": "Your business, online.",
+   "knop": "Book an appointment",
+   "agenda": "Pick a time",
+   "dagen": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+   ],
+   "google": "Your trade in your town",
+   "acties": [
+    "Website",
+    "Directions",
+    "Call",
+    "Book"
+   ],
+   "mails": [
+    "Confirmation",
+    "Reminder",
+    "Review request"
+   ],
+   "beheer": [
+    "Hosting",
+    "Management",
+    "Changes"
+   ]
+  },
+  "apart": "Separately",
+  "lagen": [
+   {
+    "id": "domein",
+    "naam": "Domain name",
+    "pakket": "apart",
+    "zin": "Your own address on the internet, such as yourbusiness.be. You pay for it separately, whichever package you choose."
+   },
+   {
+    "id": "hosting",
+    "naam": "Hosting and management",
+    "pakket": "gratis",
+    "zin": "We put your site online and look after it. If something changes in your business, we update it."
+   },
+   {
+    "id": "ontwerp",
+    "naam": "Design",
+    "pakket": "gratis",
+    "zin": "Colours, typefaces and shapes that suit your business, like the six sites above."
+   },
+   {
+    "id": "fotos",
+    "naam": "Photos",
+    "pakket": "gratis",
+    "zin": "Your own photos of your business, at the right size, so they load quickly on a phone too."
+   },
+   {
+    "id": "teksten",
+    "naam": "Copy",
+    "pakket": "gratis",
+    "zin": "We write it around what you tell us, so a customer understands straight away what you do and Google can read your site well."
+   },
+   {
+    "id": "knop",
+    "naam": "Booking button and calendar",
+    "pakket": "groeien",
+    "zin": "One clear button with the calendar of our platform behind it. Customers pick a time themselves, without calling."
+   },
+   {
+    "id": "google",
+    "naam": "Google profile",
+    "pakket": "groeien",
+    "zin": "We fill in your Google profile completely and keep it up to date, so people who search can find you."
+   },
+   {
+    "id": "mails",
+    "naam": "Emails",
+    "pakket": "groeien",
+    "zin": "A confirmation, a reminder and, after the appointment, a review request, sent automatically by email."
+   }
+  ],
+  "service": {
+   "intro": "Four layers are in the free website. Three more come with Online Growth, and your website is included there too. Only your domain name is paid separately."
+  },
+  "prijs": {
+   "ook": "also in the free website",
+   "erbij": "only in Online Growth",
+   "alle12": "All 12 parts of Online Growth",
+   "agenda_vraag": "Curious how a calendar like this works? You book a demo with us in the same calendar.",
+   "agenda_knop": "Open our calendar"
+  },
+  "meer": {
+   "lagen": "What is in each layer?"
+  },
+  "werk": {
+   "alt": "Home page of"
+  },
+  "bewijs": {
+   "alt": "Dr Sasha Kenis of Clinic3D in his practice",
+   "gsm_alt": "The online booking page of clinic3d.be on a phone: Verken onze diensten, with Gratis consultatie, Biostimulators and Fillers, each with a Selecteren button.",
+   "gsm_cap": "clinic3d.be: clients choose for themselves"
+  },
+  "stappen": {
+   "wij": "Us",
+   "jij": "You",
+   "dagen_l": "usually online within",
+   "dagen": "14 days"
+  },
+  "aria": {
+   "obj_p": "Pause the animation",
+   "obj_s": "Play the animation",
+   "car_p": "Pause the carousel",
+   "car_s": "Play the carousel"
+  }
+ }
+}

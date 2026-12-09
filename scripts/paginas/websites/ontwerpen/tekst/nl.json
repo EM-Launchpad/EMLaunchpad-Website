@@ -1,0 +1,490 @@
+{
+ "lang": "nl",
+ "meta": {
+  "title": "Gratis website laten maken voor ondernemers, €100 per jaar",
+  "desc": "Gratis website laten maken: wij ontwerpen, bouwen en beheren hem. Geen opstartkost, daarna €100 per jaar, excl. btw. Meestal online binnen 14 dagen.",
+  "ogtitle": "Gratis website laten maken voor ondernemers, €100 per jaar",
+  "service": "Websites",
+  "offer": "Inbegrepen in het pakket Online groeien",
+  "offer_free": "Gratis website",
+  "offer_free_desc": "Geen opstartkost, daarna €100 per jaar, excl. btw.",
+  "offer_free_setup": "Opstartkost",
+  "offer_free_year": "Per jaar"
+ },
+ "crumbs": [
+  "Home",
+  "Diensten",
+  "Websites"
+ ],
+ "ui": {
+  "skip": "Naar inhoud",
+  "new_window": "(opent in een nieuw venster)",
+  "in_dutch": "",
+  "example": "Voorbeeld",
+  "pause": "Pauzeer",
+  "play": "Speel af",
+  "excl": "excl. btw",
+  "crumb_label": "Kruimelpad",
+  "visit": "Bekijk de site",
+  "built_by": "Gebouwd door EM Launchpad",
+  "portfolio_label": "In het portfolio"
+ },
+ "hero": {
+  "h1": "Gratis website laten maken die op jouw zaak lijkt.",
+  "lede": "Een website laten maken kost bij ons niets vooraf: wij ontwerpen en bouwen hem rond jouw zaak. Daarna betaal je €100 per jaar, excl. btw, voor hosting en beheer.",
+  "cta": "Plan een gratis demo",
+  "cta2": "Bekijk echt werk",
+  "cta_note": "Gratis en vrijblijvend, 30 minuten. Je site staat meestal binnen 14 dagen online."
+ },
+ "werk": {
+  "h2": "Zes zaken, zes websites die niet op elkaar lijken.",
+  "items": [
+   {
+    "id": "amakhosi",
+    "naam": "Amakhosi",
+    "zaak": "Privésauna en wellness",
+    "gemeente": "Hamont-Achel",
+    "domein": "amakhosi.be",
+    "href": "https://amakhosi.be",
+    "portfolio": "Portfolio#amakhosi",
+    "kaart": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/werk/amakhosi2-gsm-780.webp",
+    "desk": "assets/werk/amakhosi2-desk-1440.webp",
+    "wat": "Warm, donker en koninklijk, zoals de sauna zelf. De knop om te reserveren staat op de gsm meteen onder de tekst.",
+    "actie": "Reserveer uw moment",
+    "gebouwd": [
+     "Website",
+     "Online reserveren en betalen",
+     "Automatische mails"
+    ]
+   },
+   {
+    "id": "clinic3d",
+    "naam": "Clinic3D",
+    "zaak": "Medisch-esthetische kliniek",
+    "gemeente": "Hasselt",
+    "domein": "clinic3d.be",
+    "href": "https://clinic3d.be",
+    "portfolio": "Portfolio#clinic3d",
+    "kaart": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/werk/clinic3d2-gsm-780.webp",
+    "desk": "assets/werk/clinic3d-desk-1440.webp",
+    "wat": "Rustig en verzorgd, met de arts zelf in beeld. Patiënten boeken hun afspraak online, zonder te bellen.",
+    "actie": "Boek je afspraak",
+    "gebouwd": [
+     "Website",
+     "Online agenda",
+     "Automatische mails"
+    ]
+   },
+   {
+    "id": "bambine",
+    "naam": "Bambine",
+    "zaak": "Babywellness en mamazorg",
+    "gemeente": "Lommel",
+    "domein": "bambine.be",
+    "href": "https://bambine.be",
+    "portfolio": "Portfolio#bambine",
+    "kaart": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/werk/bambine-gsm-780.webp",
+    "desk": "assets/werk/websites/bambine-desk-1440.webp",
+    "wat": "Zacht en warm, voor ouders met een baby. Prijs, leeftijd en watertemperatuur staan meteen in het eerste scherm.",
+    "actie": "Reserveer jullie moment",
+    "gebouwd": [
+     "Website",
+     "Boekingssysteem met add-ons",
+     "Digitale cadeaubon"
+    ]
+   },
+   {
+    "id": "madelyn",
+    "naam": "Frituur Madelyn",
+    "zaak": "Frituur en fietscafé",
+    "gemeente": "Borgloon",
+    "domein": "frituurmadelyn.be",
+    "href": "https://frituurmadelyn.be",
+    "portfolio": "Portfolio#madelyn",
+    "kaart": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/werk/madelyn-gsm-780.webp",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "wat": "Stevig en rood, zoals een frituur hoort te zijn. Het menu en het telefoonnummer staan bovenaan, want daar komen mensen voor.",
+    "actie": "Bekijk het menu",
+    "gebouwd": [
+     "Website",
+     "Menukaart",
+     "Groepen en dagtoerisme"
+    ]
+   },
+   {
+    "id": "kleinhof",
+    "naam": "'t Kleinhof",
+    "zaak": "Bio- en zorgboerderij",
+    "gemeente": "Vechmaal",
+    "domein": "kleinhof.be",
+    "href": "https://kleinhof.be",
+    "portfolio": "Portfolio#kleinhof",
+    "kaart": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/werk/kleinhof2-gsm-780.webp",
+    "desk": "assets/werk/kleinhof-desk-1440.webp",
+    "wat": "Aards en rustig, met het veld van de boerderij zelf als eerste beeld. Een site die vertelt waar het eten vandaan komt.",
+    "actie": "Lees het verhaal",
+    "gebouwd": [
+     "Website",
+     "Nieuwsbrief"
+    ]
+   },
+   {
+    "id": "mett-u",
+    "naam": "Mett-U",
+    "zaak": "Vzw",
+    "gemeente": "Heers",
+    "domein": "mett-u.be",
+    "href": "https://mett-u.be",
+    "portfolio": "Portfolio#mett-u",
+    "kaart": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/werk/mettu-gsm-780.webp",
+    "desk": "assets/werk/mettu-desk-1440.webp",
+    "wat": "Gebouwd in de paginabouwer van ons platform. De andere vijf bouwden we met de hand.",
+    "actie": "Lid worden of doneren",
+    "gebouwd": [
+     "Website",
+     "Automatische opvolging",
+     "CRM"
+    ]
+   }
+  ],
+  "more": "Alle zes in het portfolio",
+  "carousel": {
+   "label": "Echt werk",
+   "lede": "Reviews hebben we nog niet. Wel zes zaken waar je zelf kunt binnenkijken.",
+   "alle": "Alle cases op Portfolio",
+   "case": "Case"
+  }
+ },
+ "prijs": {
+  "h2": "Wat kost een website laten maken?",
+  "intro": "Twee manieren, allebei zonder opstartkost. Je kiest de gratis website als je vooral een goede site wil. Wil je dat klanten ook online boeken, betalen en een review achterlaten, dan kies je Online groeien.",
+  "gratis": {
+   "naam": "Gratis website",
+   "prijs": "€0",
+   "prijs_sub": "om te laten maken",
+   "jaar": "daarna €100 per jaar voor hosting en beheer, excl. btw",
+   "jaar_kort": "daarna €100 per jaar, excl. btw",
+   "regels": [
+    "Wij ontwerpen en bouwen hem rond jouw zaak",
+    "Hosting en beheer inbegrepen",
+    "Snel op de gsm en goed leesbaar voor Google",
+    "In het Nederlands, Frans of Engels",
+    "Meestal online binnen 14 dagen"
+   ],
+   "noot": "Je domeinnaam betaal je apart."
+  },
+  "groeien": {
+   "naam": "Online groeien",
+   "prijs": "€200",
+   "prijs_sub": "per maand, excl. btw",
+   "jaar": "= €2.400 per jaar",
+   "intro": "Je website zit erin, zonder de €100 per jaar erbovenop. Plus alles om van een bezoeker een klant te maken:",
+   "regels": [
+    "Ontwerp rond jouw zaak",
+    "Website",
+    "Hosting en beheer",
+    "Online afspraken en formulieren",
+    "Online betalen met Stripe: Bancontact, iDEAL, Visa, Apple Pay",
+    "Google-profiel en zichtbaarheid",
+    "Reviewverzoek per e-mail na een afspraak",
+    "CRM en inbox: WhatsApp, Instagram, e-mail en telefoon samen",
+    "Landingspagina's",
+    "E-mailcampagnes",
+    "Slimme workflows",
+    "Toegang tot ons platform"
+   ],
+   "noot": "Geen opstartkost. Maandelijks opzegbaar."
+  },
+  "uitbreid": {
+   "titel": "Uitbreidingen, als je ze nodig hebt",
+   "items": [
+    {
+     "naam": "AI-chatbot",
+     "prijs": "+€100 per maand",
+     "href": "AI%20Chatbots"
+    },
+    {
+     "naam": "AI-receptioniste",
+     "prijs": "+€200 per maand en eenmalig €750",
+     "href": "AI%20Voice%20Agents"
+    }
+   ]
+  },
+  "links": "Alle prijzen op een rij vind je bij [Diensten](Diensten#prijzen). Twijfel je tussen de twee? De [pakketkiezer](Pakketkiezer) helpt je kiezen."
+ },
+ "stappen": {
+  "h2": "Hoe lang duurt het om een website te laten maken?",
+  "intro": "Meestal staat je site binnen 14 dagen online. Zo gaat het, en dit doe jij zelf:",
+  "items": [
+   {
+    "titel": "Gratis demo",
+    "duur": "30 minuten",
+    "wij": "We tonen je echte sites en vragen hoe jouw zaak werkt.",
+    "jij": "Je vertelt wat je doet en wat een klant op je site moet kunnen."
+   },
+   {
+    "titel": "Ontwerp en bouw",
+    "duur": "na de demo",
+    "wij": "We ontwerpen je site rond jouw zaak: kleuren, lettertypes, foto's en de teksten.",
+    "jij": "Je stuurt je logo, foto's en wat je al hebt."
+   },
+   {
+    "titel": "Nakijken en online",
+    "duur": "meestal binnen 14 dagen",
+    "wij": "We verwerken je opmerkingen en zetten je site online op je eigen domeinnaam.",
+    "jij": "Je kijkt alles na en geeft je akkoord."
+   },
+   {
+    "titel": "Beheer",
+    "duur": "zolang je klant bent",
+    "wij": "We beheren je site en passen hem aan als er iets verandert in je zaak.",
+    "jij": "Je laat ons weten wat er verandert."
+   }
+  ]
+ },
+ "vergelijk": {
+  "h2": "Zelf doen, een bureau of wij?",
+  "intro": "Elke keuze heeft iets voor. Zo verschillen ze, eerlijk naast elkaar.",
+  "kolommen": [
+   "Zelf doen",
+   "Een bureau",
+   "EM Launchpad"
+  ],
+  "rijen": [
+   {
+    "label": "Wie bouwt de site?",
+    "waarden": [
+     "Jij, met een websitebouwer",
+     "Het bureau",
+     "Wij, rond jouw zaak"
+    ]
+   },
+   {
+    "label": "Wat betaal je vooraf?",
+    "waarden": [
+     "Niets, maar wel je tijd",
+     "Vaak een projectprijs",
+     "Niets: geen opstartkost"
+    ]
+   },
+   {
+    "label": "Wat betaal je daarna?",
+    "waarden": [
+     "Een abonnement bij de bouwer",
+     "Vaak hosting en onderhoud apart",
+     "€100 per jaar, excl. btw"
+    ]
+   },
+   {
+    "label": "Wie beheert hem?",
+    "waarden": [
+     "Jij",
+     "Hangt af van je afspraken",
+     "Wij"
+    ]
+   }
+  ]
+ },
+ "bewijs": {
+  "h2": "Zo werkt Online groeien bij Clinic3D.",
+  "intro": "Clinic3D in Hasselt gebruikt Online groeien: klanten boeken zelf online via de website, en de bevestigingen en herinneringen gaan vanzelf per e-mail. De cijfers komen uit het rapport van 1 januari tot 20 september 2026.",
+  "cijfers": [
+   {
+    "getal": "650 van 681",
+    "label": "afspraken bevestigd (95,4%). De 31 andere werden vooraf afgezegd."
+   },
+   {
+    "getal": "3.250",
+    "label": "automatische e-mails, waarvan 2.090 geopend (64%) en 214 klikken"
+   }
+  ],
+  "citaat": "227 afspraken in 104 dagen, […] en mijn agenda zit voller dan ooit. Mijn klanten boeken nu zelf. Ik moet niets meer doen.",
+  "bron": "Dr. Sasha Kenis, Clinic3D",
+  "link": "Lees de case van Clinic3D",
+  "href": "Clinic3D"
+ },
+ "team": {
+  "h2": "Je praat met de mensen die je site maken.",
+  "tekst": "EM Launchpad zijn Ebert en Martijn. Geen callcenter, geen accountmanager die doorgeeft. Wie de demo met je doet, weet hoe je site gebouwd wordt.",
+  "mensen": [
+   {
+    "naam": "Ebert",
+    "rol": "Demo en opvolging",
+    "foto": "assets/team/ebert-176.webp",
+    "zin": "Plant de demo met je en volgt je op."
+   },
+   {
+    "naam": "Martijn",
+    "rol": "Ontwerp en bouw",
+    "foto": "assets/team/martijn-176.webp",
+    "zin": "Ontwerpt en bouwt de sites."
+   }
+  ],
+  "link": "Meer over ons",
+  "href": "Over%20ons"
+ },
+ "stad": {
+  "h2": "Gratis website voor ondernemers, per stad.",
+  "tekst": "Zoek je een website voor je zaak in je eigen stad? Per stad lees je wat we er deden, of welke case het dichtst in de buurt ligt.",
+  "steden": [
+   {
+    "naam": "Tongeren",
+    "href": "website-laten-maken-tongeren"
+   },
+   {
+    "naam": "Sint-Truiden",
+    "href": "website-laten-maken-sint-truiden"
+   },
+   {
+    "naam": "Hasselt",
+    "href": "website-laten-maken-hasselt"
+   },
+   {
+    "naam": "Genk",
+    "href": "website-laten-maken-genk"
+   },
+   {
+    "naam": "Lommel",
+    "href": "website-laten-maken-lommel"
+   },
+   {
+    "naam": "Heers",
+    "href": "website-laten-maken-heers"
+   }
+  ],
+  "regio": {
+   "naam": "Alle steden en gemeenten",
+   "href": "website-laten-maken-limburg"
+  }
+ },
+ "verder": {
+  "h2": "Meer dan een website nodig?",
+  "groepen": [
+   {
+    "titel": "Per sector",
+    "links": [
+     {
+      "label": "Website voor schoonheidssalons en wellness",
+      "href": "website-voor-schoonheidssalons"
+     },
+     {
+      "label": "Website voor kappers",
+      "href": "website-voor-kappers"
+     },
+     {
+      "label": "Website voor praktijken",
+      "href": "website-voor-praktijken"
+     }
+    ]
+   },
+   {
+    "titel": "Bij je website",
+    "links": [
+     {
+      "label": "Online afsprakensysteem",
+      "href": "Afsprakensysteem"
+     },
+     {
+      "label": "AI-chatbot, +€100 per maand",
+      "href": "AI%20Chatbots"
+     },
+     {
+      "label": "AI-receptioniste, +€200 per maand en eenmalig €750",
+      "href": "AI%20Voice%20Agents"
+     },
+     {
+      "label": "Gratis website scan van je huidige site",
+      "href": "gratis-website-scan"
+     }
+    ]
+   },
+   {
+    "titel": "Om te lezen",
+    "links": [
+     {
+      "label": "Wat kost een website laten maken in België?",
+      "href": "emtimes/websites/wat-kost-een-website-laten-maken/"
+     },
+     {
+      "label": "Waarom je website traag is (en wat het je kost)",
+      "href": "emtimes/websites/waarom-je-website-traag-is/"
+     },
+     {
+      "label": "Case: Clinic3D",
+      "href": "Clinic3D"
+     },
+     {
+      "label": "Over ons",
+      "href": "Over%20ons"
+     }
+    ]
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Veelgestelde vragen over een website laten maken",
+  "items": [
+   {
+    "q": "Wat kost een website laten maken, en wat betaal je per jaar?",
+    "a": "Een gratis website kost niets om te laten maken en er is geen opstartkost. Daarna betaal je €100 per jaar, excl. btw, voor hosting en beheer. Je domeinnaam betaal je apart. Wil je ook online boeken en betalen, je Google-profiel, reviewverzoeken en je CRM? Dan zit je website in Online groeien: €200 per maand, excl. btw, dus €2.400 per jaar. Online groeien is maandelijks opzegbaar."
+   },
+   {
+    "q": "Is een gratis website echt gratis?",
+    "a": "Ontwerpen en bouwen kost je niets en er is geen opstartkost. Daarna betaal je €100 per jaar, excl. btw. Je domeinnaam betaal je apart. Meer is het niet."
+   },
+   {
+    "q": "Wat is het verschil tussen de gratis website en Online groeien?",
+    "a": "De gratis website is je site: ontworpen, gebouwd en beheerd door ons. Online groeien is je site plus alles om er klanten mee te halen: online afspraken en betalen, je Google-profiel, reviewverzoeken per e-mail, één inbox voor al je berichten en e-mailcampagnes."
+   },
+   {
+    "q": "Hoe lang duurt het om een website te laten maken?",
+    "a": "Meestal staat je site binnen 14 dagen online. Het begint met een gratis demo van 30 minuten."
+   },
+   {
+    "q": "Wat moet ik zelf aanleveren?",
+    "a": "Je logo, foto's van je zaak en wat je al aan tekst hebt. Heb je niet alles, geen probleem: dat bekijken we samen in de demo."
+   },
+   {
+    "q": "Kunnen klanten online boeken en betalen?",
+    "a": "Ja, in Online groeien. De afsprakenplanner en de formulieren zitten erin. Betalen gaat via Stripe, met Bancontact, iDEAL, Visa of Apple Pay. Bevestigingen en herinneringen gaan per e-mail."
+   },
+   {
+    "q": "In welke talen kan mijn website?",
+    "a": "In het Nederlands, Frans en Engels."
+   },
+   {
+    "q": "Zit er een chatbot bij?",
+    "a": "Niet standaard. De AI-chatbot is een uitbreiding van €100 per maand. Wil je dat er ook iemand je telefoon opneemt? Dat is de AI-receptioniste: €200 per maand en eenmalig €750. Alle prijzen excl. btw."
+   },
+   {
+    "q": "Ik heb al een site. Moet die weg?",
+    "a": "Nee. Wil je vooral online boeken, dan zetten we het boekingssysteem op je bestaande site, met een insluitcode. Je kan ook een eigen boekingslink gebruiken. Wil je toch een nieuwe site, dan bouwen we die rond jouw zaak. Benieuwd hoe je huidige site ervoor staat? Doe de [gratis website scan](gratis-website-scan)."
+   },
+   {
+    "q": "Sta ik dan bovenaan in Google?",
+    "a": "Dat kan niemand eerlijk beloven. Wij bouwen je site snel en zo dat Google hem goed kan lezen, en in Online groeien vullen we je Google-profiel volledig in en houden we het up-to-date."
+   },
+   {
+    "q": "Wie beheert mijn website?",
+    "a": "Wij. We bouwen je website en beheren hem daarna. Verandert er iets in je zaak, dan laat je het ons weten."
+   },
+   {
+    "q": "Wat als ik stop?",
+    "a": "Online groeien is maandelijks opzegbaar. Stop je, dan dragen we alles aan je over: je website en al je gegevens gaan naar jou."
+   }
+  ]
+ },
+ "cta": {
+  "h2": "Benieuwd hoe jouw website eruit kan zien?",
+  "tekst": "In een gratis demo van 30 minuten tonen we je echte sites, beantwoorden we je vragen en zeggen we eerlijk wat je nodig hebt. Daarna beslis je zelf.",
+  "knop": "Plan een gratis demo",
+  "knop2": "Of stuur ons een bericht",
+  "href2": "Contact"
+ }
+}

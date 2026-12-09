@@ -1,0 +1,490 @@
+{
+ "lang": "fr",
+ "meta": {
+  "title": "Création de site web gratuite, 100 € par an HTVA",
+  "desc": "Création de site web gratuite : conçu, construit et géré par nous. 0 € au départ, puis 100 € par an HTVA. Généralement en ligne en 14 jours.",
+  "ogtitle": "Création de site web gratuite, 100 € par an HTVA",
+  "service": "Sites web",
+  "offer": "Inclus dans le pack Croissance en ligne",
+  "offer_free": "Site web gratuit",
+  "offer_free_desc": "Sans frais de démarrage, puis 100 € par an HTVA.",
+  "offer_free_setup": "Frais de démarrage",
+  "offer_free_year": "Par an"
+ },
+ "crumbs": [
+  "Accueil",
+  "Services",
+  "Sites web"
+ ],
+ "ui": {
+  "skip": "Aller au contenu",
+  "new_window": "(s'ouvre dans une nouvelle fenêtre)",
+  "in_dutch": "(en néerlandais)",
+  "example": "Exemple",
+  "pause": "Pause",
+  "play": "Lecture",
+  "excl": "HTVA",
+  "crumb_label": "Fil d'Ariane",
+  "visit": "Voir le site",
+  "built_by": "Réalisé par EM Launchpad",
+  "portfolio_label": "Dans le portfolio"
+ },
+ "hero": {
+  "h1": "Création de site web gratuite, à l'image de votre commerce.",
+  "lede": "La création de site web ne vous coûte rien au départ : nous concevons et construisons votre site autour de votre commerce. Ensuite, vous payez 100 € par an HTVA pour l'hébergement et la gestion.",
+  "cta": "Planifier une démo gratuite",
+  "cta2": "Voir des sites réels",
+  "cta_note": "Gratuite et sans obligation, 30 minutes. Votre site est généralement en ligne en 14 jours."
+ },
+ "werk": {
+  "h2": "Six commerces, six sites web qui ne se ressemblent pas.",
+  "items": [
+   {
+    "id": "amakhosi",
+    "naam": "Amakhosi",
+    "zaak": "Sauna privé et bien-être",
+    "gemeente": "Hamont-Achel",
+    "domein": "amakhosi.be",
+    "href": "https://amakhosi.be",
+    "portfolio": "Portfolio#amakhosi",
+    "kaart": "assets/werk/websites/kaart-amakhosi2-960.webp",
+    "gsm": "assets/werk/amakhosi2-gsm-780.webp",
+    "desk": "assets/werk/amakhosi2-desk-1440.webp",
+    "wat": "Chaleureux, sombre et royal, comme le sauna lui-même. Sur mobile, le bouton de réservation est juste sous le texte.",
+    "actie": "Reserveer uw moment",
+    "gebouwd": [
+     "Site web",
+     "Réservation et paiement en ligne",
+     "E-mails automatiques"
+    ]
+   },
+   {
+    "id": "clinic3d",
+    "naam": "Clinic3D",
+    "zaak": "Clinique de médecine esthétique",
+    "gemeente": "Hasselt",
+    "domein": "clinic3d.be",
+    "href": "https://clinic3d.be",
+    "portfolio": "Portfolio#clinic3d",
+    "kaart": "assets/werk/websites/kaart-clinic3d2-960.webp",
+    "gsm": "assets/werk/clinic3d2-gsm-780.webp",
+    "desk": "assets/werk/clinic3d-desk-1440.webp",
+    "wat": "Calme et soigné, avec le médecin lui-même à l'image. Les patients prennent rendez-vous en ligne, sans téléphoner.",
+    "actie": "Boek je afspraak",
+    "gebouwd": [
+     "Site web",
+     "Agenda en ligne",
+     "E-mails automatiques"
+    ]
+   },
+   {
+    "id": "bambine",
+    "naam": "Bambine",
+    "zaak": "Bien-être pour bébés et soins pour mamans",
+    "gemeente": "Lommel",
+    "domein": "bambine.be",
+    "href": "https://bambine.be",
+    "portfolio": "Portfolio#bambine",
+    "kaart": "assets/werk/websites/kaart-bambine-960.webp",
+    "gsm": "assets/werk/bambine-gsm-780.webp",
+    "desk": "assets/werk/websites/bambine-desk-1440.webp",
+    "wat": "Doux et chaleureux, pour les parents d'un bébé. Le prix, l'âge et la température de l'eau sont visibles dès le premier écran.",
+    "actie": "Reserveer jullie moment",
+    "gebouwd": [
+     "Site web",
+     "Système de réservation avec options",
+     "Bon cadeau numérique"
+    ]
+   },
+   {
+    "id": "madelyn",
+    "naam": "Frituur Madelyn",
+    "zaak": "Friterie et café vélo",
+    "gemeente": "Borgloon",
+    "domein": "frituurmadelyn.be",
+    "href": "https://frituurmadelyn.be",
+    "portfolio": "Portfolio#madelyn",
+    "kaart": "assets/werk/websites/kaart-madelyn-960.webp",
+    "gsm": "assets/werk/madelyn-gsm-780.webp",
+    "desk": "assets/werk/websites/kaart-madelyn-960.webp",
+    "wat": "Franc et rouge, comme une friterie doit l'être. Le menu et le numéro de téléphone sont en haut, car c'est pour cela qu'on vient.",
+    "actie": "Bekijk het menu",
+    "gebouwd": [
+     "Site web",
+     "Carte",
+     "Groupes et excursions"
+    ]
+   },
+   {
+    "id": "kleinhof",
+    "naam": "'t Kleinhof",
+    "zaak": "Ferme bio et ferme de soins",
+    "gemeente": "Vechmaal",
+    "domein": "kleinhof.be",
+    "href": "https://kleinhof.be",
+    "portfolio": "Portfolio#kleinhof",
+    "kaart": "assets/werk/websites/kaart-kleinhof2-960.webp",
+    "gsm": "assets/werk/kleinhof2-gsm-780.webp",
+    "desk": "assets/werk/kleinhof-desk-1440.webp",
+    "wat": "Terrien et calme, avec le champ de la ferme comme première image. Un site qui raconte d'où vient la nourriture.",
+    "actie": "Lees het verhaal",
+    "gebouwd": [
+     "Site web",
+     "Newsletter"
+    ]
+   },
+   {
+    "id": "mett-u",
+    "naam": "Mett-U",
+    "zaak": "ASBL",
+    "gemeente": "Heers",
+    "domein": "mett-u.be",
+    "href": "https://mett-u.be",
+    "portfolio": "Portfolio#mett-u",
+    "kaart": "assets/werk/websites/kaart-mettu-960.webp",
+    "gsm": "assets/werk/mettu-gsm-780.webp",
+    "desk": "assets/werk/mettu-desk-1440.webp",
+    "wat": "Construit dans l'éditeur de pages de notre plateforme. Les cinq autres, nous les avons construits à la main.",
+    "actie": "Lid worden of doneren",
+    "gebouwd": [
+     "Site web",
+     "Suivi automatique",
+     "CRM"
+    ]
+   }
+  ],
+  "more": "Les six dans le portfolio",
+  "carousel": {
+   "label": "Des sites réels",
+   "lede": "Nous n'avons pas encore d'avis. Mais six commerces que vous pouvez visiter vous-même.",
+   "alle": "Tous les cas dans le portfolio",
+   "case": "Cas"
+  }
+ },
+ "prijs": {
+  "h2": "Création de site web : combien ça coûte ?",
+  "intro": "Deux formules, toutes deux sans frais de démarrage. Choisissez le site gratuit si vous voulez surtout un bon site. Si vous voulez aussi que vos clients réservent, paient et laissent un avis en ligne, choisissez Croissance en ligne.",
+  "gratis": {
+   "naam": "Site web gratuit",
+   "prijs": "0 €",
+   "prijs_sub": "pour la création",
+   "jaar": "puis 100 € par an HTVA pour l'hébergement et la gestion",
+   "jaar_kort": "puis 100 € par an HTVA",
+   "regels": [
+    "Nous le concevons et le construisons autour de votre commerce",
+    "Hébergement et gestion inclus",
+    "Rapide sur mobile et facile à lire pour Google",
+    "En néerlandais, en français ou en anglais",
+    "Généralement en ligne en 14 jours"
+   ],
+   "noot": "Votre nom de domaine se paie à part."
+  },
+  "groeien": {
+   "naam": "Croissance en ligne",
+   "prijs": "200 €",
+   "prijs_sub": "par mois HTVA",
+   "jaar": "= 2 400 € par an",
+   "intro": "Votre site web est inclus, sans les 100 € par an en plus. Avec tout ce qu'il faut pour transformer un visiteur en client :",
+   "regels": [
+    "Design autour de votre commerce",
+    "Site web",
+    "Hébergement et gestion",
+    "Rendez-vous et formulaires en ligne",
+    "Paiement en ligne avec Stripe : Bancontact, iDEAL, Visa, Apple Pay",
+    "Profil Google et visibilité",
+    "Demande d'avis par e-mail après un rendez-vous",
+    "CRM et boîte de réception : WhatsApp, Instagram, e-mail et téléphone réunis",
+    "Pages d'atterrissage",
+    "Campagnes e-mail",
+    "Workflows intelligents",
+    "Accès à notre plateforme"
+   ],
+   "noot": "Sans frais de démarrage. Résiliable chaque mois."
+  },
+  "uitbreid": {
+   "titel": "Des extensions, si vous en avez besoin",
+   "items": [
+    {
+     "naam": "Chatbot IA",
+     "prijs": "+100 € par mois",
+     "href": "AI%20Chatbots"
+    },
+    {
+     "naam": "Réceptionniste IA",
+     "prijs": "+200 € par mois et 750 € une fois",
+     "href": "AI%20Voice%20Agents"
+    }
+   ]
+  },
+  "links": "Tous les prix côte à côte se trouvent sur [Services](Diensten#prijzen). Vous hésitez entre les deux ? Le [sélecteur de pack](Pakketkiezer) vous aide à choisir."
+ },
+ "stappen": {
+  "h2": "Création de site web : combien de temps ?",
+  "intro": "Votre site est généralement en ligne en 14 jours. Voici comment cela se passe, et ce que vous faites vous-même :",
+  "items": [
+   {
+    "titel": "Démo gratuite",
+    "duur": "30 minutes",
+    "wij": "Nous vous montrons de vrais sites et vous demandons comment fonctionne votre commerce.",
+    "jij": "Vous nous dites ce que vous faites et ce qu'un client doit pouvoir faire sur votre site."
+   },
+   {
+    "titel": "Design et construction",
+    "duur": "après la démo",
+    "wij": "Nous concevons votre site autour de votre commerce : couleurs, polices, photos et textes.",
+    "jij": "Vous envoyez votre logo, vos photos et ce que vous avez déjà."
+   },
+   {
+    "titel": "Vérification et mise en ligne",
+    "duur": "généralement en 14 jours",
+    "wij": "Nous intégrons vos remarques et mettons votre site en ligne sur votre propre nom de domaine.",
+    "jij": "Vous vérifiez tout et donnez votre accord."
+   },
+   {
+    "titel": "Gestion",
+    "duur": "tant que vous êtes client",
+    "wij": "Nous gérons votre site et l'adaptons quand quelque chose change dans votre commerce.",
+    "jij": "Vous nous dites ce qui change."
+   }
+  ]
+ },
+ "vergelijk": {
+  "h2": "Le faire vous-même, une agence ou nous ?",
+  "intro": "Chaque choix a ses avantages. Voici comment ils diffèrent, honnêtement côte à côte.",
+  "kolommen": [
+   "Le faire vous-même",
+   "Une agence",
+   "EM Launchpad"
+  ],
+  "rijen": [
+   {
+    "label": "Qui construit le site ?",
+    "waarden": [
+     "Vous, avec un outil de création",
+     "L'agence",
+     "Nous, autour de votre commerce"
+    ]
+   },
+   {
+    "label": "Que payez-vous au départ ?",
+    "waarden": [
+     "Rien, mais votre temps",
+     "Souvent un prix de projet",
+     "Rien : pas de frais de démarrage"
+    ]
+   },
+   {
+    "label": "Que payez-vous ensuite ?",
+    "waarden": [
+     "Un abonnement à l'outil",
+     "Souvent l'hébergement et la maintenance en plus",
+     "100 € par an HTVA"
+    ]
+   },
+   {
+    "label": "Qui le gère ?",
+    "waarden": [
+     "Vous",
+     "Selon vos accords",
+     "Nous"
+    ]
+   }
+  ]
+ },
+ "bewijs": {
+  "h2": "Comment Croissance en ligne fonctionne chez Clinic3D.",
+  "intro": "Clinic3D à Hasselt utilise Croissance en ligne : les clients réservent eux-mêmes en ligne via le site web, et les confirmations et les rappels partent automatiquement par e-mail. Les chiffres viennent du rapport du 1er janvier au 20 septembre 2026.",
+  "cijfers": [
+   {
+    "getal": "650 sur 681",
+    "label": "rendez-vous confirmés (95,4 %). Les 31 autres ont été annulés à l'avance."
+   },
+   {
+    "getal": "3 250",
+    "label": "e-mails automatiques, dont 2 090 ouverts (64 %) et 214 clics"
+   }
+  ],
+  "citaat": "227 rendez-vous en 104 jours, […] et mon agenda est plus rempli que jamais. Mes clients réservent maintenant eux-mêmes. Je n'ai plus rien à faire.",
+  "bron": "Dr Sasha Kenis, Clinic3D",
+  "link": "Lire le cas Clinic3D",
+  "href": "Clinic3D"
+ },
+ "team": {
+  "h2": "Vous parlez aux personnes qui font votre site.",
+  "tekst": "EM Launchpad, ce sont Ebert et Martijn. Pas de centre d'appels, pas de chargé de compte qui transmet. Celui qui fait votre démo sait comment votre site est construit.",
+  "mensen": [
+   {
+    "naam": "Ebert",
+    "rol": "Démo et suivi",
+    "foto": "assets/team/ebert-176.webp",
+    "zin": "Planifie la démo avec vous et assure le suivi."
+   },
+   {
+    "naam": "Martijn",
+    "rol": "Design et construction",
+    "foto": "assets/team/martijn-176.webp",
+    "zin": "Conçoit et construit les sites."
+   }
+  ],
+  "link": "En savoir plus sur nous",
+  "href": "Over%20ons"
+ },
+ "stad": {
+  "h2": "Un site web gratuit pour les entrepreneurs, ville par ville.",
+  "tekst": "Vous cherchez un site web pour votre commerce dans votre ville ? Chaque page de ville vous dit ce que nous y avons fait, ou quel cas est le plus proche de chez vous.",
+  "steden": [
+   {
+    "naam": "Tongeren",
+    "href": "website-laten-maken-tongeren"
+   },
+   {
+    "naam": "Sint-Truiden",
+    "href": "website-laten-maken-sint-truiden"
+   },
+   {
+    "naam": "Hasselt",
+    "href": "website-laten-maken-hasselt"
+   },
+   {
+    "naam": "Genk",
+    "href": "website-laten-maken-genk"
+   },
+   {
+    "naam": "Lommel",
+    "href": "website-laten-maken-lommel"
+   },
+   {
+    "naam": "Heers",
+    "href": "website-laten-maken-heers"
+   }
+  ],
+  "regio": {
+   "naam": "Toutes les villes et communes",
+   "href": "website-laten-maken-limburg"
+  }
+ },
+ "verder": {
+  "h2": "Besoin de plus qu'un site web ?",
+  "groepen": [
+   {
+    "titel": "Par secteur",
+    "links": [
+     {
+      "label": "Site web pour salons de beauté et bien-être",
+      "href": "website-voor-schoonheidssalons"
+     },
+     {
+      "label": "Site web pour coiffeurs",
+      "href": "website-voor-kappers"
+     },
+     {
+      "label": "Site web pour cabinets",
+      "href": "website-voor-praktijken"
+     }
+    ]
+   },
+   {
+    "titel": "Avec votre site",
+    "links": [
+     {
+      "label": "Système de réservation en ligne",
+      "href": "Afsprakensysteem"
+     },
+     {
+      "label": "Chatbot IA, +100 € par mois",
+      "href": "AI%20Chatbots"
+     },
+     {
+      "label": "Réceptionniste IA, +200 € par mois et 750 € une fois",
+      "href": "AI%20Voice%20Agents"
+     },
+     {
+      "label": "Scan gratuit de votre site actuel",
+      "href": "gratis-website-scan"
+     }
+    ]
+   },
+   {
+    "titel": "À lire",
+    "links": [
+     {
+      "label": "Combien coûte un site web en Belgique ?",
+      "href": "emtimes/websites/wat-kost-een-website-laten-maken/"
+     },
+     {
+      "label": "Pourquoi votre site est lent (et ce que cela vous coûte)",
+      "href": "emtimes/websites/waarom-je-website-traag-is/"
+     },
+     {
+      "label": "Cas : Clinic3D",
+      "href": "Clinic3D"
+     },
+     {
+      "label": "À propos de nous",
+      "href": "Over%20ons"
+     }
+    ]
+   }
+  ]
+ },
+ "faq": {
+  "h2": "Questions fréquentes sur la création de site web",
+  "items": [
+   {
+    "q": "Combien coûte la création de site web, et combien payez-vous par an ?",
+    "a": "Un site web gratuit ne coûte rien à créer et il n'y a pas de frais de démarrage. Ensuite, vous payez 100 € par an HTVA pour l'hébergement et la gestion. Votre nom de domaine se paie à part. Vous voulez aussi la réservation et le paiement en ligne, votre profil Google, des demandes d'avis et votre CRM ? Alors votre site fait partie de Croissance en ligne : 200 € par mois HTVA, soit 2 400 € par an. Croissance en ligne est résiliable chaque mois."
+   },
+   {
+    "q": "Un site web gratuit, c'est vraiment gratuit ?",
+    "a": "La conception et la construction ne vous coûtent rien et il n'y a pas de frais de démarrage. Ensuite, vous payez 100 € par an HTVA. Votre nom de domaine se paie à part. C'est tout."
+   },
+   {
+    "q": "Quelle est la différence entre le site gratuit et Croissance en ligne ?",
+    "a": "Le site gratuit, c'est votre site : conçu, construit et géré par nous. Croissance en ligne, c'est votre site plus tout ce qu'il faut pour trouver des clients avec : rendez-vous et paiement en ligne, votre profil Google, des demandes d'avis par e-mail, une seule boîte de réception pour tous vos messages et des campagnes e-mail."
+   },
+   {
+    "q": "Combien de temps prend la création de site web ?",
+    "a": "Votre site est généralement en ligne en 14 jours. Tout commence par une démo gratuite de 30 minutes."
+   },
+   {
+    "q": "Que dois-je fournir ?",
+    "a": "Votre logo, des photos de votre commerce et les textes que vous avez déjà. Vous n'avez pas tout ? Pas de souci : nous regardons cela ensemble pendant la démo."
+   },
+   {
+    "q": "Mes clients peuvent-ils réserver et payer en ligne ?",
+    "a": "Oui, dans Croissance en ligne. Le planificateur de rendez-vous et les formulaires sont inclus. Le paiement passe par Stripe, avec Bancontact, iDEAL, Visa ou Apple Pay. Les confirmations et les rappels partent par e-mail."
+   },
+   {
+    "q": "Dans quelles langues peut être mon site ?",
+    "a": "En néerlandais, en français et en anglais."
+   },
+   {
+    "q": "Y a-t-il un chatbot ?",
+    "a": "Pas de base. Le chatbot IA est une extension à 100 € par mois. Vous voulez aussi que quelqu'un réponde à votre téléphone ? C'est la réceptionniste IA : 200 € par mois et 750 € une fois. Tous les prix HTVA."
+   },
+   {
+    "q": "J'ai déjà un site. Doit-il disparaître ?",
+    "a": "Non. Si vous voulez surtout la réservation en ligne, nous ajoutons le système de réservation à votre site existant, avec un code d'intégration. Vous pouvez aussi utiliser votre propre lien de réservation. Si vous voulez quand même un nouveau site, nous le construisons autour de votre commerce. Curieux de savoir où en est votre site actuel ? Faites le [scan gratuit de votre site](gratis-website-scan)."
+   },
+   {
+    "q": "Serai-je en tête de Google ?",
+    "a": "Personne ne peut honnêtement le promettre. Nous construisons votre site pour qu'il soit rapide et facile à lire pour Google, et dans Croissance en ligne nous remplissons entièrement votre profil Google et le tenons à jour."
+   },
+   {
+    "q": "Qui gère mon site web ?",
+    "a": "Nous. Nous construisons votre site et le gérons ensuite. Si quelque chose change dans votre commerce, dites-le-nous."
+   },
+   {
+    "q": "Et si j'arrête ?",
+    "a": "Croissance en ligne est résiliable chaque mois. Si vous arrêtez, nous vous remettons tout : votre site web et toutes vos données vous reviennent."
+   }
+  ]
+ },
+ "cta": {
+  "h2": "Curieux de voir à quoi votre site pourrait ressembler ?",
+  "tekst": "Pendant une démo gratuite de 30 minutes, nous vous montrons de vrais sites, répondons à vos questions et vous disons honnêtement ce dont vous avez besoin. Ensuite, c'est vous qui décidez.",
+  "knop": "Planifier une démo gratuite",
+  "knop2": "Ou envoyez-nous un message",
+  "href2": "Contact"
+ }
+}

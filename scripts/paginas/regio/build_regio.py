@@ -4,7 +4,8 @@
 #   steden/<stad>.json      -> website-laten-maken-<stad>.html   (alleen met "klaar": true)
 # De <head> (laadscript, fonts-preload, #business-blok) komt uit het bestaande bestand, of bij een nieuwe pagina
 # uit de regiopagina website-laten-maken-limburg.html (tot 2026-11-02 uit eml-ai-team.html, die nu op een eigen
-# site staat). Model: scripts/paginas/websites/build_ws.py.
+# site staat). Model: de vroegere build_ws.py van de pagina Websites (nu scripts/paginas/websites/ontwerpen/bouw.py g --definitief --uit .,
+# gecontroleerd met scripts/paginas/websites/check_talen.py).
 # Gebruik (vanuit deze map of de repo):
 #   py build_regio.py                 alles (regio + alle steden met "klaar": true)
 #   py build_regio.py limburg hasselt alleen die pagina's (de links tussen de pagina's komen altijd uit alle json's)
