@@ -1,8 +1,11 @@
 # Controle: NL, EN en FR van de Websites-pagina zijn dezelfde pagina.
 #
-#   python3 scripts/paginas/websites/check_talen.py                 voorvertoningen a b c d (in de hoofdmap)
-#   python3 scripts/paginas/websites/check_talen.py a c             alleen die ontwerpen
-#   python3 scripts/paginas/websites/check_talen.py a --definitief /tmp/def
+#   python3 scripts/paginas/websites/check_talen.py                          de live pagina's in de hoofdmap (= g --definitief .)
+#   python3 scripts/paginas/websites/check_talen.py g --definitief /tmp/def  een definitieve bouw elders (bouw.py g --definitief)
+#   python3 scripts/paginas/websites/check_talen.py g --voorvertoning        de voorvertoning websites-g.html (na bouw.py g)
+#
+# Het gekozen ontwerp is g ("Uit elkaar"); de live pagina's Websites.html, en/ en fr/ bouw je met
+#   python3 scripts/paginas/websites/ontwerpen/bouw.py g --definitief --uit .
 #
 # Stopt met een fout (exitcode 1) als:
 #   - de json's van de drie talen niet dezelfde sleutelboom, dezelfde soorten waarden en even lange lijsten hebben
@@ -448,8 +451,11 @@ def check_ontwerp(x, definitief, uit):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ontwerpen', nargs='*', default=['g'])
-    ap.add_argument('--definitief', metavar='MAP', default=None)
+    ap.add_argument('--definitief', metavar='MAP', default=R, help='map met de definitieve pagina\'s (standaard de hoofdmap)')
+    ap.add_argument('--voorvertoning', action='store_true', help='de voorvertoning websites-<x>.html controleren')
     a = ap.parse_args()
+    if a.voorvertoning:
+        a.definitief = None
     check_json(os.path.join(O, 'tekst'), 'tekst')
     stats = {}
     for x in a.ontwerpen:

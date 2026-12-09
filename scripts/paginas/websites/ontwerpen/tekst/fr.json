@@ -31,14 +31,13 @@
  },
  "hero": {
   "h1": "Création de site web gratuite, à l'image de votre commerce.",
-  "lede": "La création de site web ne vous coûte rien au départ : nous concevons et construisons votre site autour de votre commerce, puis nous le gérons pour 100 € par an HTVA. Ce n'est pas un outil à faire soi-même : nous faisons tout. Votre nom de domaine se paie à part. Votre site est généralement en ligne en 14 jours, en néerlandais, en français ou en anglais.",
+  "lede": "La création de site web ne vous coûte rien au départ : nous concevons et construisons votre site autour de votre commerce. Ensuite, vous payez 100 € par an HTVA pour l'hébergement et la gestion.",
   "cta": "Planifier une démo gratuite",
   "cta2": "Voir des sites réels",
-  "cta_note": "Gratuite et sans obligation, 30 minutes."
+  "cta_note": "Gratuite et sans obligation, 30 minutes. Votre site est généralement en ligne en 14 jours."
  },
  "werk": {
   "h2": "Six commerces, six sites web qui ne se ressemblent pas.",
-  "intro": "Pas un modèle avec un autre logo. Chaque site ci-dessous a son propre style, ses propres polices et une seule action claire pour le visiteur. Ils sont tous en ligne : cliquez et voyez par vous-même.",
   "items": [
    {
     "id": "amakhosi",
@@ -169,10 +168,11 @@
    "naam": "Site web gratuit",
    "prijs": "0 €",
    "prijs_sub": "pour la création",
-   "jaar": "puis 100 € par an HTVA",
+   "jaar": "puis 100 € par an HTVA pour l'hébergement et la gestion",
+   "jaar_kort": "puis 100 € par an HTVA",
    "regels": [
     "Nous le concevons et le construisons autour de votre commerce",
-    "Sans frais de démarrage",
+    "Hébergement et gestion inclus",
     "Rapide sur mobile et facile à lire pour Google",
     "En néerlandais, en français ou en anglais",
     "Généralement en ligne en 14 jours"
@@ -225,25 +225,25 @@
    {
     "titel": "Démo gratuite",
     "duur": "30 minutes",
-    "wij": "Nous vous montrons de vrais sites que nous avons construits et ce que vous obtenez, et nous vous demandons comment fonctionne votre commerce.",
+    "wij": "Nous vous montrons de vrais sites et vous demandons comment fonctionne votre commerce.",
     "jij": "Vous nous dites ce que vous faites et ce qu'un client doit pouvoir faire sur votre site."
    },
    {
     "titel": "Design et construction",
     "duur": "après la démo",
     "wij": "Nous concevons votre site autour de votre commerce : couleurs, polices, photos et textes.",
-    "jij": "Vous envoyez votre logo, vos photos et ce que vous avez déjà. S'il manque quelque chose, nous trouvons une solution ensemble."
+    "jij": "Vous envoyez votre logo, vos photos et ce que vous avez déjà."
    },
    {
     "titel": "Vérification et mise en ligne",
     "duur": "généralement en 14 jours",
-    "wij": "Nous préparons votre site et intégrons vos remarques. Ensuite, il est mis en ligne sur votre propre nom de domaine.",
+    "wij": "Nous intégrons vos remarques et mettons votre site en ligne sur votre propre nom de domaine.",
     "jij": "Vous vérifiez tout et donnez votre accord."
    },
    {
     "titel": "Gestion",
     "duur": "tant que vous êtes client",
-    "wij": "Nous gérons votre site. Si quelque chose change dans votre commerce, nous l'adaptons.",
+    "wij": "Nous gérons votre site et l'adaptons quand quelque chose change dans votre commerce.",
     "jij": "Vous nous dites ce qui change."
    }
   ]
@@ -288,21 +288,12 @@
      "Selon vos accords",
      "Nous"
     ]
-   },
-   {
-    "label": "Des avis d'autres clients ?",
-    "waarden": [
-     "Sans objet",
-     "Souvent, oui",
-     "Pas encore : nous sommes nouveaux"
-    ]
    }
-  ],
-  "noot": "Nous n'avons pas encore d'avis. C'est pourquoi nous préférons vous montrer de vrais sites que vous pouvez ouvrir vous-même."
+  ]
  },
  "bewijs": {
-  "h2": "Ce qu'un site web avec réservation en ligne fait pour Clinic3D.",
-  "intro": "Clinic3D à Hasselt permet à ses clients de réserver en ligne via son site web. Les chiffres viennent du rapport du 1er janvier au 20 septembre 2026.",
+  "h2": "Comment Croissance en ligne fonctionne chez Clinic3D.",
+  "intro": "Clinic3D à Hasselt utilise Croissance en ligne : les clients réservent eux-mêmes en ligne via le site web, et les confirmations et les rappels partent automatiquement par e-mail. Les chiffres viennent du rapport du 1er janvier au 20 septembre 2026.",
   "cijfers": [
    {
     "getal": "650 sur 681",
@@ -311,14 +302,6 @@
    {
     "getal": "3 250",
     "label": "e-mails automatiques, dont 2 090 ouverts (64 %) et 214 clics"
-   },
-   {
-    "getal": "40 280",
-    "label": "vues du site web"
-   },
-   {
-    "getal": "39",
-    "label": "appels téléphoniques"
    }
   ],
   "citaat": "227 rendez-vous en 104 jours, […] et mon agenda est plus rempli que jamais. Mes clients réservent maintenant eux-mêmes. Je n'ai plus rien à faire.",
@@ -348,7 +331,7 @@
  },
  "stad": {
   "h2": "Un site web gratuit pour les entrepreneurs, ville par ville.",
-  "tekst": "Vous cherchez un site web pour votre commerce dans votre ville ? Chaque page de ville montre les commerces que nous y avons construits et ce qui se passe près de chez vous.",
+  "tekst": "Vous cherchez un site web pour votre commerce dans votre ville ? Chaque page de ville vous dit ce que nous y avons fait, ou quel cas est le plus proche de chez vous.",
   "steden": [
    {
     "naam": "Tongeren",
@@ -448,16 +431,12 @@
   "h2": "Questions fréquentes sur la création de site web",
   "items": [
    {
-    "q": "Combien coûte la création de site web ?",
-    "a": "Votre site web est gratuit : pas de frais de démarrage, puis 100 € par an HTVA. Votre nom de domaine se paie à part. Vous voulez aussi votre profil Google, des demandes d'avis, votre CRM et le paiement en ligne ? Alors votre site fait partie de Croissance en ligne : 200 € par mois HTVA, résiliable chaque mois."
+    "q": "Combien coûte la création de site web, et combien payez-vous par an ?",
+    "a": "Un site web gratuit ne coûte rien à créer et il n'y a pas de frais de démarrage. Ensuite, vous payez 100 € par an HTVA pour l'hébergement et la gestion. Votre nom de domaine se paie à part. Vous voulez aussi la réservation et le paiement en ligne, votre profil Google, des demandes d'avis et votre CRM ? Alors votre site fait partie de Croissance en ligne : 200 € par mois HTVA, soit 2 400 € par an. Croissance en ligne est résiliable chaque mois."
    },
    {
     "q": "Un site web gratuit, c'est vraiment gratuit ?",
     "a": "La conception et la construction ne vous coûtent rien et il n'y a pas de frais de démarrage. Ensuite, vous payez 100 € par an HTVA. Votre nom de domaine se paie à part. C'est tout."
-   },
-   {
-    "q": "Combien coûte un site web par an ?",
-    "a": "Un site web gratuit coûte 100 € par an HTVA, sans frais de démarrage. Dans Croissance en ligne, votre site est inclus : douze fois 200 €, soit 2 400 € par an HTVA, avec la réservation en ligne, les avis et le suivi. Vous payez au mois et pouvez arrêter chaque mois."
    },
    {
     "q": "Quelle est la différence entre le site gratuit et Croissance en ligne ?",

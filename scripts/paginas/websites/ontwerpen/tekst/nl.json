@@ -31,14 +31,13 @@
  },
  "hero": {
   "h1": "Gratis website laten maken die op jouw zaak lijkt.",
-  "lede": "Een website laten maken kost bij ons niets vooraf: wij ontwerpen en bouwen hem rond jouw zaak, en daarna beheren we hem voor €100 per jaar, excl. btw. Je domeinnaam betaal je apart. Meestal staat je site binnen 14 dagen online, in het Nederlands, Frans of Engels.",
+  "lede": "Een website laten maken kost bij ons niets vooraf: wij ontwerpen en bouwen hem rond jouw zaak. Daarna betaal je €100 per jaar, excl. btw, voor hosting en beheer.",
   "cta": "Plan een gratis demo",
   "cta2": "Bekijk echt werk",
-  "cta_note": "Gratis en vrijblijvend, 30 minuten."
+  "cta_note": "Gratis en vrijblijvend, 30 minuten. Je site staat meestal binnen 14 dagen online."
  },
  "werk": {
   "h2": "Zes zaken, zes websites die niet op elkaar lijken.",
-  "intro": "Geen sjabloon met een ander logo. Elke site hieronder heeft een eigen huisstijl, eigen lettertypes en één duidelijke actie voor de bezoeker. Ze staan allemaal online: klik door en kijk zelf.",
   "items": [
    {
     "id": "amakhosi",
@@ -169,10 +168,11 @@
    "naam": "Gratis website",
    "prijs": "€0",
    "prijs_sub": "om te laten maken",
-   "jaar": "daarna €100 per jaar, excl. btw",
+   "jaar": "daarna €100 per jaar voor hosting en beheer, excl. btw",
+   "jaar_kort": "daarna €100 per jaar, excl. btw",
    "regels": [
     "Wij ontwerpen en bouwen hem rond jouw zaak",
-    "Geen opstartkost",
+    "Hosting en beheer inbegrepen",
     "Snel op de gsm en goed leesbaar voor Google",
     "In het Nederlands, Frans of Engels",
     "Meestal online binnen 14 dagen"
@@ -225,25 +225,25 @@
    {
     "titel": "Gratis demo",
     "duur": "30 minuten",
-    "wij": "We tonen je echte sites die we bouwden en wat je krijgt, en we vragen hoe jouw zaak werkt.",
+    "wij": "We tonen je echte sites en vragen hoe jouw zaak werkt.",
     "jij": "Je vertelt wat je doet en wat een klant op je site moet kunnen."
    },
    {
     "titel": "Ontwerp en bouw",
     "duur": "na de demo",
     "wij": "We ontwerpen je site rond jouw zaak: kleuren, lettertypes, foto's en de teksten.",
-    "jij": "Je stuurt je logo, foto's en wat je al hebt. Ontbreekt er iets, dan zoeken we samen een oplossing."
+    "jij": "Je stuurt je logo, foto's en wat je al hebt."
    },
    {
     "titel": "Nakijken en online",
     "duur": "meestal binnen 14 dagen",
-    "wij": "We zetten je site klaar en verwerken je opmerkingen. Dan gaat hij online op je eigen domeinnaam.",
+    "wij": "We verwerken je opmerkingen en zetten je site online op je eigen domeinnaam.",
     "jij": "Je kijkt alles na en geeft je akkoord."
    },
    {
     "titel": "Beheer",
     "duur": "zolang je klant bent",
-    "wij": "Wij beheren je site. Verandert er iets in je zaak, dan passen we het aan.",
+    "wij": "We beheren je site en passen hem aan als er iets verandert in je zaak.",
     "jij": "Je laat ons weten wat er verandert."
    }
   ]
@@ -288,21 +288,12 @@
      "Hangt af van je afspraken",
      "Wij"
     ]
-   },
-   {
-    "label": "Reviews van andere klanten?",
-    "waarden": [
-     "Niet van toepassing",
-     "Vaak wel",
-     "Nog niet: we zijn nieuw"
-    ]
    }
-  ],
-  "noot": "We hebben nog geen reviews. Daarom tonen we liever echte sites die je zelf kan openen."
+  ]
  },
  "bewijs": {
-  "h2": "Wat een website met online boeken doet bij Clinic3D.",
-  "intro": "Clinic3D in Hasselt laat klanten online boeken via zijn website. De cijfers komen uit het rapport van 1 januari tot 20 september 2026.",
+  "h2": "Zo werkt Online groeien bij Clinic3D.",
+  "intro": "Clinic3D in Hasselt gebruikt Online groeien: klanten boeken zelf online via de website, en de bevestigingen en herinneringen gaan vanzelf per e-mail. De cijfers komen uit het rapport van 1 januari tot 20 september 2026.",
   "cijfers": [
    {
     "getal": "650 van 681",
@@ -311,14 +302,6 @@
    {
     "getal": "3.250",
     "label": "automatische e-mails, waarvan 2.090 geopend (64%) en 214 klikken"
-   },
-   {
-    "getal": "40.280",
-    "label": "weergaven van de website"
-   },
-   {
-    "getal": "39",
-    "label": "telefoontjes"
    }
   ],
   "citaat": "227 afspraken in 104 dagen, […] en mijn agenda zit voller dan ooit. Mijn klanten boeken nu zelf. Ik moet niets meer doen.",
@@ -348,7 +331,7 @@
  },
  "stad": {
   "h2": "Gratis website voor ondernemers, per stad.",
-  "tekst": "Zoek je een website voor je zaak in je eigen stad? Per stad vind je de zaken die we er bouwden en wat er in de buurt speelt.",
+  "tekst": "Zoek je een website voor je zaak in je eigen stad? Per stad lees je wat we er deden, of welke case het dichtst in de buurt ligt.",
   "steden": [
    {
     "naam": "Tongeren",
@@ -448,16 +431,12 @@
   "h2": "Veelgestelde vragen over een website laten maken",
   "items": [
    {
-    "q": "Wat kost een website laten maken?",
-    "a": "Je website is gratis: geen opstartkost, daarna €100 per jaar, excl. btw. Je domeinnaam betaal je apart. Wil je ook je Google-profiel, reviewverzoeken, je CRM en online betalen? Dan zit je website in Online groeien: €200 per maand, excl. btw en maandelijks opzegbaar."
+    "q": "Wat kost een website laten maken, en wat betaal je per jaar?",
+    "a": "Een gratis website kost niets om te laten maken en er is geen opstartkost. Daarna betaal je €100 per jaar, excl. btw, voor hosting en beheer. Je domeinnaam betaal je apart. Wil je ook online boeken en betalen, je Google-profiel, reviewverzoeken en je CRM? Dan zit je website in Online groeien: €200 per maand, excl. btw, dus €2.400 per jaar. Online groeien is maandelijks opzegbaar."
    },
    {
     "q": "Is een gratis website echt gratis?",
     "a": "Ontwerpen en bouwen kost je niets en er is geen opstartkost. Daarna betaal je €100 per jaar, excl. btw. Je domeinnaam betaal je apart. Meer is het niet."
-   },
-   {
-    "q": "Hoeveel kost een website per jaar?",
-    "a": "Een gratis website kost €100 per jaar, excl. btw, zonder opstartkost. In Online groeien zit je website mee: twaalf keer €200, dus €2.400 per jaar, excl. btw, met online boeken, reviews en opvolging. Je betaalt per maand en kan elke maand stoppen."
    },
    {
     "q": "Wat is het verschil tussen de gratis website en Online groeien?",

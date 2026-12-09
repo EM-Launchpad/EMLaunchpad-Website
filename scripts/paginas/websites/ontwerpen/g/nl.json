@@ -61,7 +61,7 @@
     "id": "ontwerp",
     "naam": "Ontwerp",
     "pakket": "gratis",
-    "zin": "Kleuren, lettertypes en vlakken rond jouw zaak. Geen sjabloon met een ander logo."
+    "zin": "Kleuren, lettertypes en vlakken die bij jouw zaak passen, zoals bij de zes sites hierboven."
    },
    {
     "id": "fotos",
@@ -105,19 +105,27 @@
    "agenda_knop": "Open onze agenda"
   },
   "meer": {
-   "lagen": "Wat zit er in elke laag?",
-   "stappen": "Wat wij doen en wat jij doet, per stap",
-   "vergelijk": "Bekijk de drie naast elkaar"
+   "lagen": "Wat zit er in elke laag?"
   },
   "werk": {
    "alt": "Startpagina van"
   },
   "bewijs": {
-   "alt": "Dr. Sasha Kenis van Clinic3D in zijn praktijk"
+   "alt": "Dr. Sasha Kenis van Clinic3D in zijn praktijk",
+   "gsm_alt": "De online agenda van clinic3d.be op een gsm: Verken onze diensten, met Gratis consultatie, Biostimulators en Fillers, elk met een knop Selecteren.",
+   "gsm_cap": "clinic3d.be: klanten kiezen zelf"
   },
   "stappen": {
    "wij": "Wij",
-   "jij": "Jij"
+   "jij": "Jij",
+   "dagen_l": "meestal online binnen",
+   "dagen": "14 dagen"
+  },
+  "aria": {
+   "obj_p": "Pauzeer de animatie",
+   "obj_s": "Speel de animatie af",
+   "car_p": "Pauzeer de carousel",
+   "car_s": "Speel de carousel af"
   }
  }
 }

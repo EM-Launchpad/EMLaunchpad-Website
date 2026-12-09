@@ -1,11 +1,13 @@
-/* Websites, ontwerp G "Uit elkaar" (definitieve uitwerking, 8/12/2026).
+/* Websites, ontwerp G "Uit elkaar" (definitieve uitwerking, 8/12/2026; bijsturing 9/12/2026).
    1. Het object: de website van "Jouw zaak" staat er meteen; de drie lagen van Online groeien vallen erop (is-op), valt na het laden uit elkaar in drie groepen (is-uit)
-      en loopt dan een rustige lus: open, Online groeien uitgelicht, de gratis website uitgelicht, de domeinnaam uitgelicht,
-      open, weer samen (is-dicht), en opnieuw uit elkaar. Elke uitgelichte groep blijft lang genoeg staan om het label te lezen.
+      en loopt dan een rustige lus van ongeveer 21 s: open, de gratis website uitgelicht (eerst wat gratis is), Online groeien uitgelicht,
+      de domeinnaam uitgelicht, open, weer samen (is-dicht), en opnieuw uit elkaar. Elke uitgelichte groep blijft lang genoeg staan om het label
+      te lezen; de groepsnamen en prijzen blijven altijd leesbaar (CSS). Pauzeer je tijdens een uitgelichte groep, dan staan alle labels er weer.
       Stil (is-stil, en de lus wacht) bij pauze, buiten beeld, in een verborgen tabblad en als je een label aanwijst.
       Alle beweging zelf is CSS (websites-lagen.css).
    2. Echt werk: de carousel schuift traag en eindeloos naar links (een kopie van de kaarten maakt de lus, aria-hidden en inert).
       Stil bij muis, focus, pauze en buiten beeld; slepen met de muis, vegen met de vinger; een sleep is geen klik.
+   3. De stappen: als ze in beeld komen, pulseert de hostinglaag van de dichte stapel (beheer) drie keer zacht (is-zicht, CSS).
    Minder beweging of geen JS: het object staat stil uit elkaar en de carousel is een rij om zelf te scrollen. */
 (function () {
   'use strict';
@@ -22,6 +24,7 @@
       af = !af;
       knop.classList.toggle('is-af', af);
       lab.textContent = af ? knop.getAttribute('data-s') : knop.getAttribute('data-p');
+      knop.setAttribute('aria-label', af ? knop.getAttribute('data-sa') : knop.getAttribute('data-pa'));
       cb(af);
     });
   }
@@ -31,7 +34,7 @@
     var pod = document.querySelector('[data-wg]');
     if (!pod) return;
     // de lus: [stand, duur in ms]; '' = open, 'dicht' = weer samen (2,4 s dicht gaan + 2 s stil), de rest = die groep uitgelicht
-    var LUS = [['', 1300], ['groeien', 3900], ['gratis', 3900], ['apart', 2700], ['', 1300], ['dicht', 4400], ['', 3700]];
+    var LUS = [['', 1300], ['gratis', 4200], ['groeien', 3900], ['apart', 2700], ['', 1300], ['dicht', 4400], ['', 3700]];
     var af = false, zicht = true, tab = !document.hidden, wijs = false, klaar = false, n = 0, t = 0;
     function stil() { return af || !zicht || !tab || wijs; }
     function toon(s) {
@@ -49,7 +52,7 @@
     function zet() {
       pod.classList.toggle('is-stil', stil());
       if (!klaar) return;
-      if (stil()) { clearTimeout(t); t = 0; if (wijs) toon(''); }
+      if (stil()) { clearTimeout(t); t = 0; if (wijs || af) toon(''); }
       else if (!t) t = setTimeout(stap, 900);
     }
     var knop = pod.querySelector('[data-pauze]');
@@ -155,6 +158,8 @@
     baan.addEventListener('pointerup', los);
     baan.addEventListener('pointercancel', los);
     baan.addEventListener('click', function (e) { if (bewogen) { e.preventDefault(); e.stopPropagation(); bewogen = false; } }, true);
+    // geen native slepen van beelden en links: dat zou de sleep van de carousel overnemen
+    baan.addEventListener('dragstart', function (e) { e.preventDefault(); });
     baan.addEventListener('wheel', function (e) {
       var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
       if (!d) return;
@@ -166,5 +171,14 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { maat(); zet(); });
     watch(baan, function (v) { zicht = v; start(); });
     document.addEventListener('visibilitychange', function () { tab = !document.hidden; start(); });
+  })();
+
+  /* 3. de stappen */
+  (function () {
+    var ol = document.querySelector('[data-stap]');
+    if (!ol || !hasIO) return;
+    // pas als de stappen een eind in beeld zijn, zodat je de puls ook ziet
+    new IntersectionObserver(function (es) { ol.classList.toggle('is-zicht', es[es.length - 1].isIntersecting); },
+      { rootMargin: '0px 0px -35% 0px' }).observe(ol);
   })();
 })();

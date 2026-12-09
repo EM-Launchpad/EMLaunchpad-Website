@@ -61,7 +61,7 @@
     "id": "ontwerp",
     "naam": "Design",
     "pakket": "gratis",
-    "zin": "Colours, typefaces and shapes built around your business. Not a template with a different logo."
+    "zin": "Colours, typefaces and shapes that suit your business, like the six sites above."
    },
    {
     "id": "fotos",
@@ -105,19 +105,27 @@
    "agenda_knop": "Open our calendar"
   },
   "meer": {
-   "lagen": "What is in each layer?",
-   "stappen": "What we do and what you do, step by step",
-   "vergelijk": "See the three side by side"
+   "lagen": "What is in each layer?"
   },
   "werk": {
    "alt": "Home page of"
   },
   "bewijs": {
-   "alt": "Dr Sasha Kenis of Clinic3D in his practice"
+   "alt": "Dr Sasha Kenis of Clinic3D in his practice",
+   "gsm_alt": "The online booking page of clinic3d.be on a phone: Verken onze diensten, with Gratis consultatie, Biostimulators and Fillers, each with a Selecteren button.",
+   "gsm_cap": "clinic3d.be: clients choose for themselves"
   },
   "stappen": {
    "wij": "Us",
-   "jij": "You"
+   "jij": "You",
+   "dagen_l": "usually online within",
+   "dagen": "14 days"
+  },
+  "aria": {
+   "obj_p": "Pause the animation",
+   "obj_s": "Play the animation",
+   "car_p": "Pause the carousel",
+   "car_s": "Play the carousel"
   }
  }
 }
