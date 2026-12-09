@@ -16,7 +16,7 @@
 # de domeinnaam = grijs gestreept; groen is alleen voor knoppen en links. Paars is één keer een vlak: de Clinic3D-band.
 import html, re
 
-PREFIX, CSS, JS, V, FILE = 'wg', 'websites-lagen.css', 'websites-lagen.js', '20261209a', 'websites-g'
+PREFIX, CSS, JS, V, FILE = 'wg', 'websites-lagen.css', 'websites-lagen.js', '20261209b', 'websites-g'
 MONO_PRELOAD = True  # mono staat in de labels, het kruimelpad en de noot van het eerste scherm: vroeg laden, anders wacht de LCP erop
 
 # lagen van onder naar boven (de volgorde in de json)
