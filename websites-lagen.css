@@ -62,6 +62,8 @@ body[data-skin="v2"]{animation:none}
     radial-gradient(38% 52% at 70% 50%,rgba(47,116,224,.17),rgba(47,116,224,0) 70%),
     radial-gradient(28% 32% at 72% 24%,rgba(67,40,98,.45),rgba(67,40,98,0) 70%),
     radial-gradient(40% 50% at 4% 100%,rgba(31,158,95,.15),rgba(31,158,95,0) 70%),
+    radial-gradient(80% 90% at 80% 18%,rgba(67,40,98,.55),rgba(67,40,98,0) 72%),
+    radial-gradient(60% 65% at 20% 6%,rgba(67,40,98,.3),rgba(67,40,98,0) 70%),
     linear-gradient(180deg,#05090f 0%,#08101d 60%,#0a1424 100%)}
 .wg-intro{position:relative;z-index:3;width:100%;max-width:1280px;margin:0 auto;padding:calc(var(--navh) + 36px) 40px 56px;pointer-events:none}
 .wg-intro>*{position:relative;z-index:3;pointer-events:auto;max-width:520px}
@@ -392,6 +394,8 @@ body[data-skin="v2"]{animation:none}
 .wg-verg{padding-bottom:64px}
 .wg-team{padding-top:64px}
 .wg-faqs,.wg-links{background:#070d18}
+/* paarse gloed onderaan: één grote wazige ellips over de naad tussen links en slot (zelfde maat in px, zodat de twee helften aansluiten) */
+.wg-links{background:radial-gradient(1300px 520px at 30% 100%,rgba(67,40,98,.55),rgba(67,40,98,0) 72%),#070d18}
 
 /* ======================================================================================== de stappen: een stapel die per stap groeit */
 .wg-stkop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:28px 56px}
@@ -485,6 +489,7 @@ body[data-skin="v2"]{animation:none}
 .wg-slot{padding:110px 0 120px;overflow:hidden;background:
   radial-gradient(50% 70% at 80% 40%,rgba(47,116,224,.14),rgba(47,116,224,0) 70%),
   radial-gradient(60% 70% at 15% 100%,rgba(31,158,95,.2),rgba(31,158,95,0) 70%),
+  radial-gradient(1300px 520px at 30% 0,rgba(67,40,98,.55),rgba(67,40,98,0) 72%),
   linear-gradient(180deg,#08111f,#0a1a1d)}
 .wg-sg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
 .wg-st{max-width:640px}
