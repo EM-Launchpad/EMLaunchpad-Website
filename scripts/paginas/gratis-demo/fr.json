@@ -49,7 +49,7 @@
      "hint": "Un numéro belge. Un autre pays ? Commencez par + et l’indicatif.",
      "fout": "Indiquez un numéro de téléphone valide, par exemple 470 12 34 56."},
     {"id": "toestemming", "type": "consent", "q": "Une dernière chose avant d’envoyer.", "req": true,
-     "tekst": "J’accepte qu’EM Launchpad conserve et utilise mes données pour me contacter au sujet de ma démo. Lisez notre [politique de confidentialité](privacy).",
+     "tekst": "En confirmant, j’autorise EM Launchpad à me contacter par e-mail, téléphone ou SMS au sujet de ma demande de démo. Mes données sont traitées de manière confidentielle conformément à la [politique de confidentialité](privacy).",
      "fout": "Cochez la case pour envoyer votre demande."}
   ],
   "bedankt": {

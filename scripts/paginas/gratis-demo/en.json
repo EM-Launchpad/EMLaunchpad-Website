@@ -49,7 +49,7 @@
      "hint": "A Belgian number. Another country? Start with + and the country code.",
      "fout": "Please enter a valid phone number, for example 470 12 34 56."},
     {"id": "toestemming", "type": "consent", "q": "One more thing before you send.", "req": true,
-     "tekst": "I agree that EM Launchpad stores and uses my details to contact me about my demo. Read our [privacy policy](privacy).",
+     "tekst": "By confirming this, I give EM Launchpad permission to contact me by email, phone or SMS about my demo request. My details are treated confidentially in accordance with the [privacy policy](privacy).",
      "fout": "Please tick the box to send your request."}
   ],
   "bedankt": {

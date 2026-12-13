@@ -49,7 +49,7 @@
      "hint": "Een Belgisch nummer. Een ander land? Begin dan met + en de landcode.",
      "fout": "Vul een geldig telefoonnummer in, bijvoorbeeld 470 12 34 56."},
     {"id": "toestemming", "type": "consent", "q": "Nog één ding voor je verstuurt.", "req": true,
-     "tekst": "Ik ga akkoord dat EM Launchpad mijn gegevens bewaart en gebruikt om contact met mij op te nemen over mijn demo. Lees ons [privacybeleid](privacy).",
+     "tekst": "Door dit te bevestigen geef ik EM Launchpad toestemming om contact met mij op te nemen via e-mail, telefoon of SMS in verband met mijn demo-aanvraag. Mijn gegevens worden vertrouwelijk behandeld conform het [privacybeleid](privacy).",
      "fout": "Vink het vakje aan om je aanvraag te versturen."}
   ],
   "bedankt": {
