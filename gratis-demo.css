@@ -1,6 +1,6 @@
 /* Gratis demo: één vraag per scherm (prefix gd-). Bouw: scripts/paginas/gratis-demo/build_gratis_demo.py */
 .gd{display:block;outline:none}
-.gd-stage{position:relative;min-height:calc(100svh - 88px);display:flex;align-items:flex-start;padding:clamp(20px,5vh,64px) 0 48px;overflow:hidden}
+.gd-stage{position:relative;min-height:calc(100svh - 88px);display:flex;align-items:flex-start;padding:clamp(20px,5vh,64px) 0 48px;overflow:hidden;overflow:clip}
 .gd-stage>.glow{position:absolute;left:50%;top:-30%;width:1200px;height:760px;transform:translateX(-50%);filter:blur(40px);opacity:.7;pointer-events:none;background:radial-gradient(ellipse 55% 50% at 50% 45%,rgba(36,178,170,.12) 0%,rgba(40,110,255,.07) 45%,transparent 72%)}
 .gd-wrap{position:relative;z-index:1;width:100%;max-width:760px;margin:0 auto;padding:0 32px}
 .gd-top{margin-bottom:clamp(24px,5vh,48px)}
@@ -122,12 +122,23 @@
   .gd-q{margin-bottom:16px}
   .gd-hint{margin:-4px 0 16px;font-size:15px}
   .gd-enter{display:none}
-  .gd-nav{margin-top:22px}
-  .gd-alt{margin-top:28px}
+  /* knoppen altijd in beeld: onderaan vast zolang het formulier in beeld is (gratis-demo.js zet body.gd-vast).
+     Geen sticky: html en body hebben overflow-x:hidden, en dan blijft sticky niet plakken. */
+  .gd-nav{flex-wrap:nowrap;margin-top:22px}
+  body.gd-vast .gd-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;margin:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--ink) 74%,rgba(6,8,12,0))}
+  body.gd-vast .gd-form{padding-bottom:84px}
+  .gd-next{min-width:0}
+  .gd-alt{margin-top:24px}
+  .gd-consent{padding:14px;font-size:15px;line-height:1.5;gap:12px}
+  .gd-step[data-type="consent"] .gd-q{font-size:clamp(24px,6.4vw,30px)}
+  /* de chatknop schuift boven de knoppenbalk, zodat hij Volgende of Verstuur nooit bedekt */
+  body.gd-vast .em-chat{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.gd-vast .gd-step .gd-err{padding-right:66px}
   .gd-next{flex:1;justify-content:center;width:auto}
 }
 @media (max-width:360px){
   .gd-wrap{padding:0 16px}
+  body.gd-vast .gd-nav{padding-left:16px;padding-right:16px}
   .gd-q{font-size:24px}
   .gd-stage{padding-top:14px}
   .gd-choices{gap:8px}
@@ -135,6 +146,12 @@
   .gd-key{width:26px;height:26px}
   .gd-lbl{font-size:15.5px}
   .gd-back{padding:0 14px}
+}
+@media (max-width:420px){
+  /* Terug wordt een ronde pijlknop, zodat Verstuur mijn aanvraag ernaast past */
+  .gd-back{width:48px;padding:0;justify-content:center;flex:none}
+  .gd-back span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .gd-next{padding-left:18px;padding-right:18px}
 }
 @media (hover:none){.gd-enter{display:none}}
 @media (prefers-reduced-motion:reduce){

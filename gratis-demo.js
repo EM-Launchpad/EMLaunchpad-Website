@@ -178,6 +178,7 @@
     try { window.dataLayer && window.dataLayer.push({ event: 'gratis_demo_aanvraag' }); } catch (e) {}
     anim(form, { opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-28px)' }, 220, function () {
       form.hidden = true;
+      document.body.classList.remove('gd-vast');
       if (alt) alt.hidden = true;
       naam();
       done.hidden = false;
@@ -228,6 +229,13 @@
 
   status();
   live.textContent = '';
+
+  /* gsm: de knoppen staan onderaan vast zolang het formulier in beeld is (opmaak in gratis-demo.css, tot 760 px) */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      document.body.classList.toggle('gd-vast', e[0].isIntersecting && !form.hidden);
+    }).observe(form);
+  }
 
   /* ---------- terugval: de vragenlijst van ons platform pas laden als je ze openklapt ---------- */
   var fb = document.querySelector('.gd-fb');

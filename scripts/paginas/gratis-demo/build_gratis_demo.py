@@ -8,7 +8,7 @@ import io, re, json, html, sys, os
 
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')).replace(os.sep, '/') + '/'
 HERE = os.path.dirname(os.path.abspath(__file__))
-V = '20261213b'            # gratis-demo.css en gratis-demo.js (ophogen bij elke wijziging)
+V = '20261213c'            # gratis-demo.css en gratis-demo.js (ophogen bij elke wijziging)
 FILE = 'Gratis Demo.html'
 SLUG = 'Gratis%20Demo'
 SITE = 'https://emlaunchpad.com/'
