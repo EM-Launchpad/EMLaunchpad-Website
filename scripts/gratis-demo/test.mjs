@@ -100,6 +100,13 @@ await t('niet ingesteld: 503', async () => {
   assert.equal(r.status, 503); assert.equal((await r.json()).fout, 'niet-ingesteld'); assert.equal(f.log.length, 0);
 });
 
+await t('lege POST: 400 als ingesteld, 503 als niet ingesteld, nooit naar het platform', async () => {
+  const f = nep();
+  const r1 = await handleDemo(req({}), ENV, f); assert.equal(r1.status, 400);
+  const r2 = await handleDemo(req({}), {}, f); assert.equal(r2.status, 503);
+  assert.equal(f.log.length, 0);
+});
+
 await t('platform faalt: 502, geen tag als de notitie faalt', async () => {
   const f = nep({ '/contacts/c1/notes': 500 });
   const r = await handleDemo(req(GOED), ENV, f);

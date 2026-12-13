@@ -198,6 +198,13 @@ export async function handleDemo(request, env = {}, fetcher = fetch) {
   const ip = request.headers.get('cf-connecting-ip') || request.headers.get('x-forwarded-for') || 'onbekend';
   if (!(await magAanvragen(env, ip))) return json({ ok: false, fout: 'te-vaak', bericht: BERICHT['te-vaak'] }, 429, { 'retry-after': '60' });
 
+  // eerst de instellingen: zo kun je met een lege POST ({}) veilig nakijken of de koppeling staat
+  // (503 niet-ingesteld = sleutel of locationId ontbreekt, 400 ongeldig = ingesteld), zonder iets door te sturen
+  if (!env.GHL_TOKEN || !env.GHL_LOCATION_ID) {
+    console.error('demo: GHL_TOKEN of GHL_LOCATION_ID ontbreekt');
+    return json({ ok: false, fout: 'niet-ingesteld', bericht: BERICHT['niet-ingesteld'] }, 503);
+  }
+
   let body;
   try {
     const tekst = await request.text();
@@ -213,11 +220,6 @@ export async function handleDemo(request, env = {}, fetcher = fetch) {
   let a;
   try { a = controleer(body); }
   catch (e) { return json({ ok: false, fout: 'ongeldig', veld: e.veld || null, bericht: BERICHT.ongeldig }, 400); }
-
-  if (!env.GHL_TOKEN || !env.GHL_LOCATION_ID) {
-    console.error('demo: GHL_TOKEN of GHL_LOCATION_ID ontbreekt');
-    return json({ ok: false, fout: 'niet-ingesteld', bericht: BERICHT['niet-ingesteld'] }, 503);
-  }
 
   try {
     await naarPlatform(env, a, fetcher);
