@@ -148,8 +148,10 @@ geen beweging. Zonder JavaScript: de vragenlijst van ons platform (`<noscript>`)
 - `POST` met `content-type: application/json`, max. 4000 tekens, alleen vanaf onze eigen site (`Origin`).
   Body: `wat` (lijst uit `chatbot`, `voice`, `automatisatie`, `stack`), `start` (`asap`, `1m`, `3m`, `later`), `branche`,
   `bedrijf`, `voornaam`, `email` (verplicht), `telefoon` (verplicht; zonder landcode wordt het +32), `toestemming` (`true`,
-  verplicht), `taal`, plus de honeypot `website` en `ms` (tijd sinds het laden).
-- Honeypot ingevuld of sneller dan 2,5 s: antwoord `{ok:true}`, maar niets naar ons platform.
+  verplicht), `taal`, plus de honeypot `hp_x7q` en `ms` (tijd sinds het laden).
+- Honeypot ingevuld of sneller dan 2,5 s: antwoord `{ok:true}`, maar niets naar ons platform (log `demo: honeypot` of `demo: te snel`).
+  Het veld heet bewust `hp_x7q`: een veld `website` werd door autofill soms zelf ingevuld, en dan ging een echte aanvraag verloren.
+- Logregels zonder persoonsgegevens: `demo: ok nieuw` of `demo: ok bestaand` na een geslaagde doorsturing.
 - Daarna in ons platform (sub-account EM Launchpad): contact aanmaken of bijwerken (`/contacts/upsert`: voornaam, e-mail,
   telefoon, bedrijfsnaam, bron "Website gratis demo"), een notitie met alle antwoorden, en als laatste de tag
   `gratis-demo-aanvraag` (via Add Tags, zodat bestaande tags blijven staan). De workflow start op die tag.

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { handleDemo, telefoon, controleer, notitie, TAG } from '../../worker/demo.js';
 
 const ENV = { GHL_TOKEN: 'nep', GHL_LOCATION_ID: 'loc123' };
-const GOED = { wat: ['chatbot', 'stack'], start: '1m', branche: 'Kapsalon', bedrijf: 'Salon Test', voornaam: 'Jan', email: 'Jan@Voorbeeld.be', telefoon: '0470 12 34 56', toestemming: true, taal: 'nl', website: '', ms: 30000 };
+const GOED = { wat: ['chatbot', 'stack'], start: '1m', branche: 'Kapsalon', bedrijf: 'Salon Test', voornaam: 'Jan', email: 'Jan@Voorbeeld.be', telefoon: '0470 12 34 56', toestemming: true, taal: 'nl', hp_x7q: '', ms: 30000 };
 let n = 0, ip = 0;
 const req = (body, { method = 'POST', ct = 'application/json', origin = 'https://emlaunchpad.com' } = {}) => new Request('https://emlaunchpad.com/api/demo', {
   method, headers: { 'content-type': ct, origin, 'cf-connecting-ip': '10.0.0.' + (++ip) }, body: method === 'POST' ? (typeof body === 'string' ? body : JSON.stringify(body)) : undefined,
@@ -79,11 +79,27 @@ for (const [naam, veld, wijz] of [
 }
 
 await t('honeypot en te snel: ok terug, niets doorgestuurd', async () => {
-  for (const extra of [{ website: 'spam.com' }, { ms: 800 }]) {
+  for (const extra of [{ hp_x7q: 'spam' }, { ms: 800 }]) {
     const f = nep();
     const r = await handleDemo(req({ ...GOED, ...extra }), ENV, f);
     assert.equal(r.status, 200); assert.equal(f.log.length, 0);
   }
+});
+
+await t('oud veld "website" ingevuld (autofill) blokkeert niets meer', async () => {
+  const f = nep();
+  const r = await handleDemo(req({ ...GOED, website: 'https://jouwzaak.be' }), ENV, f);
+  assert.equal(r.status, 200); assert.equal(f.log.length, 3);
+});
+
+await t('logregels zonder persoonsgegevens', async () => {
+  const log = []; const orig = console.log; console.log = (...a) => log.push(a.join(' '));
+  try {
+    await handleDemo(req({ ...GOED, hp_x7q: 'x' }), ENV, nep());
+    await handleDemo(req({ ...GOED, ms: 100 }), ENV, nep());
+    await handleDemo(req(GOED), ENV, nep());
+  } finally { console.log = orig; }
+  assert.deepEqual(log, ['demo: honeypot', 'demo: te snel', 'demo: ok nieuw']);
 });
 
 await t('methode, type, herkomst, grootte', async () => {

@@ -127,7 +127,7 @@
 
   /* ---------- versturen ---------- */
   function gegevens() {
-    var o = { taal: D.lang, website: form.elements.website.value, ms: Date.now() - t0 };
+    var o = { taal: D.lang, hp_x7q: form.elements.hp_x7q.value, ms: Date.now() - t0 };
     steps.forEach(function (st) { o[st.dataset.id] = waarde(st); });
     o.telefoon = telefoon(o.telefoon) || o.telefoon;
     return o;

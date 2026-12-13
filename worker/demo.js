@@ -212,8 +212,15 @@ export async function handleDemo(request, env = {}, fetcher = fetch) {
     body = JSON.parse(tekst);
   } catch { return json({ ok: false, fout: 'ongeldig', bericht: BERICHT.ongeldig }, 400); }
 
-  // honeypot (verborgen veld "website") of sneller ingevuld dan een mens kan: doen alsof het lukte, niets doorsturen
-  if (body && ((typeof body.website === 'string' && body.website.trim() !== '') || (typeof body.ms === 'number' && body.ms < 2500))) {
+  // honeypot (verborgen veld "hp_x7q", een naam die browsers en wachtwoordbeheerders niet herkennen) of sneller
+  // ingevuld dan een mens kan: doen alsof het lukte, niets doorsturen. Wel een logregel, zonder persoonsgegevens.
+  // (Tot 13/12/2026 heette het veld "website": dat vulde autofill soms zelf in, en dan ging een echte aanvraag verloren.)
+  if (body && typeof body.hp_x7q === 'string' && body.hp_x7q.trim() !== '') {
+    console.log('demo: honeypot');
+    return json({ ok: true });
+  }
+  if (body && typeof body.ms === 'number' && body.ms < 2500) {
+    console.log('demo: te snel');
     return json({ ok: true });
   }
 
@@ -222,7 +229,8 @@ export async function handleDemo(request, env = {}, fetcher = fetch) {
   catch (e) { return json({ ok: false, fout: 'ongeldig', veld: e.veld || null, bericht: BERICHT.ongeldig }, 400); }
 
   try {
-    await naarPlatform(env, a, fetcher);
+    const { nieuw } = await naarPlatform(env, a, fetcher);
+    console.log(nieuw ? 'demo: ok nieuw' : 'demo: ok bestaand');
     return json({ ok: true });
   } catch (e) {
     const code = e instanceof DemoFout ? e.code : 'platform';
