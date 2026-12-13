@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Free 30-minute demo via Teams | EM Launchpad",
+    "desc": "Book a free 30-minute demo. Answer a few short questions and see a website, chatbot, AI receptionist or online calendar at work for a business like yours.",
+    "ogtitle": "Free 30-minute demo via Teams",
+    "crumb_home": "Home",
+    "crumb": "Free demo",
+    "skip": "Skip to content"
+  },
+  "kop": {
+    "kicker": "Free and no obligation · 30 minutes via Teams",
+    "h1": "Your free demo, in a few short questions.",
+    "alt": "Rather pick a moment right away?",
+    "alt_link": "Open the calendar"
+  },
+  "ui": {
+    "volgende": "Next",
+    "terug": "Back",
+    "enter": "or press",
+    "enter_key": "Enter",
+    "versturen": "Send my request",
+    "bezig": "One moment",
+    "stap": "Question {n} of {t}",
+    "voortgang": "Progress",
+    "optioneel": "Optional",
+    "geen_js": "Your browser doesn't allow this form. Please use the questionnaire below."
+  },
+  "vragen": [
+    {"id": "wat", "type": "multi", "q": "What would you like to see in the demo?", "hint": "You can pick more than one.",
+     "opties": [
+       {"v": "chatbot", "l": "AI Chatbot"},
+       {"v": "voice", "l": "AI Voice Agent (phone)"},
+       {"v": "automatisatie", "l": "Automations and workflows"},
+       {"v": "stack", "l": "Full stack"}
+     ]},
+    {"id": "start", "type": "single", "q": "When would you like to start?",
+     "opties": [
+       {"v": "asap", "l": "As soon as possible"},
+       {"v": "1m", "l": "Within 1 month"},
+       {"v": "3m", "l": "Within 3 months"},
+       {"v": "later", "l": "I'm exploring for later"}
+     ]},
+    {"id": "branche", "type": "text", "q": "What industry is your business in?", "ph": "E.g. hair salon, dentist or garage", "ac": "off"},
+    {"id": "bedrijf", "type": "text", "q": "What's the name of your business?", "ph": "Your business name", "ac": "organization"},
+    {"id": "voornaam", "type": "text", "q": "What's your first name?", "ph": "Your first name", "ac": "given-name"},
+    {"id": "email", "type": "email", "q": "Which email address can we use{naam}?", "ph": "name@yourbusiness.com", "ac": "email", "req": true,
+     "fout": "Please enter a valid email address, for example name@yourbusiness.com."},
+    {"id": "telefoon", "type": "tel", "q": "Which number can we call you on?", "prefix": "+32", "ph": "470 12 34 56", "ac": "tel-national", "req": true,
+     "hint": "A Belgian number. Another country? Start with + and the country code.",
+     "fout": "Please enter a valid phone number, for example 470 12 34 56."},
+    {"id": "toestemming", "type": "consent", "q": "One more thing before you send.", "req": true,
+     "tekst": "I agree that EM Launchpad stores and uses my details to contact me about my demo. Read our [privacy policy](privacy).",
+     "fout": "Please tick the box to send your request."}
+  ],
+  "bedankt": {
+    "kicker": "Request received",
+    "h": "Thanks{naam}! We've got your request.",
+    "p": "We'll look at your answers and get in touch soon. Don't want to wait? Pick a moment for your 30-minute demo via Teams right now.",
+    "knop": "Pick a moment in the calendar",
+    "of": "Or call us on [+32 476 01 54 51](tel:+32476015451)."
+  },
+  "fouten": {
+    "netwerk": "Your request wasn't sent. Check your connection and try again.",
+    "platform": "Something went wrong on our side. Your request wasn't sent. Try again in a moment, use the questionnaire below or call us on +32 476 01 54 51.",
+    "te_vaak": "You've just sent a request. Please try again in a minute.",
+    "ongeldig": "Please check your answers. Something isn't right."
+  },
+  "terugval": {
+    "s": "Form above not working? Use the questionnaire instead.",
+    "title": "Questionnaire for your demo"
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "h2": "Good",
+    "h2g": "to know.",
+    "items": [
+      {"q": "Is it really free?", "a": "Yes. The demo costs nothing and you're not tied to anything. Want to continue afterwards? Our prices are simply [on the site](Diensten): Online Growth costs €200 a month (excl. VAT) and is cancellable monthly."},
+      {"q": "Do I need to prepare anything?", "a": "No. We briefly ask about your business and how customers find you now, and then show you what fits. All you need is a computer or phone to join via Teams."}
+    ]
+  }
+}
