@@ -126,7 +126,7 @@ def body(L, lang, pre):
 </div>
 <noscript><style>.gd-form,.gd-alt{{display:none!important}}</style><p class="gd-nojs">{tekst(u['geen_js'], lang)}</p><div class="survey-body gd-survey"><iframe src="{SURVEY}" title="{attr(tv['title'])}" style="border:none;width:100%;min-height:720px"></iframe></div></noscript>
 <form class="gd-form" id="gd-form" novalidate="" autocomplete="on" data-lang="{lang}" data-stap="{attr(u['stap'])}" data-volgende="{attr(u['volgende'])}" data-versturen="{attr(u['versturen'])}" data-bezig="{attr(u['bezig'])}" {data}>
-<div class="gd-hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label></div>
+<div class="gd-hp" aria-hidden="true"><label>Laat leeg <input type="text" name="hp_x7q" id="gd-hp" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore="" data-bwignore="" data-form-type="other" value=""/></label></div>
 <div class="gd-steps">
 {steps}</div>
 <p class="gd-err gd-send-err" role="alert" hidden></p>
