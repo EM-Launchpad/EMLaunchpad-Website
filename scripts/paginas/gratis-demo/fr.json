@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Démo gratuite de 30 minutes via Teams | EM Launchpad",
+    "desc": "Planifiez une démo gratuite de 30 minutes. Répondez à quelques questions courtes et voyez un site web, un chatbot, une réceptionniste IA ou un agenda en ligne fonctionner pour une entreprise comme la vôtre.",
+    "ogtitle": "Démo gratuite de 30 minutes via Teams",
+    "crumb_home": "Accueil",
+    "crumb": "Démo gratuite",
+    "skip": "Aller au contenu"
+  },
+  "kop": {
+    "kicker": "Gratuit et sans engagement · 30 minutes via Teams",
+    "h1": "Votre démo gratuite, en quelques questions courtes.",
+    "alt": "Vous préférez choisir un moment tout de suite ?",
+    "alt_link": "Ouvrir l’agenda"
+  },
+  "ui": {
+    "volgende": "Suivant",
+    "terug": "Retour",
+    "enter": "ou appuyez sur",
+    "enter_key": "Entrée",
+    "versturen": "Envoyer ma demande",
+    "bezig": "Un instant",
+    "stap": "Question {n} sur {t}",
+    "voortgang": "Progression",
+    "optioneel": "Facultatif",
+    "geen_js": "Votre navigateur ne permet pas ce formulaire. Utilisez le questionnaire ci-dessous."
+  },
+  "vragen": [
+    {"id": "wat", "type": "multi", "q": "Que voulez-vous voir pendant la démo ?", "hint": "Plusieurs choix possibles.",
+     "opties": [
+       {"v": "chatbot", "l": "Chatbot IA"},
+       {"v": "voice", "l": "Agent vocal IA (téléphone)"},
+       {"v": "automatisatie", "l": "Automatisations et workflows"},
+       {"v": "stack", "l": "Stack complète"}
+     ]},
+    {"id": "start", "type": "single", "q": "Quand voulez-vous commencer ?",
+     "opties": [
+       {"v": "asap", "l": "Le plus vite possible"},
+       {"v": "1m", "l": "Dans le mois"},
+       {"v": "3m", "l": "D’ici 3 mois"},
+       {"v": "later", "l": "Je me renseigne pour plus tard"}
+     ]},
+    {"id": "branche", "type": "text", "q": "Dans quel secteur travaille votre entreprise ?", "ph": "P. ex. salon de coiffure, dentiste ou garage", "ac": "off"},
+    {"id": "bedrijf", "type": "text", "q": "Quel est le nom de votre entreprise ?", "ph": "Nom de votre entreprise", "ac": "organization"},
+    {"id": "voornaam", "type": "text", "q": "Quel est votre prénom ?", "ph": "Votre prénom", "ac": "given-name"},
+    {"id": "email", "type": "email", "q": "À quelle adresse e-mail pouvons-nous vous écrire{naam} ?", "ph": "nom@votreentreprise.be", "ac": "email", "req": true,
+     "fout": "Indiquez une adresse e-mail valide, par exemple nom@votreentreprise.be."},
+    {"id": "telefoon", "type": "tel", "q": "À quel numéro pouvons-nous vous appeler ?", "prefix": "+32", "ph": "470 12 34 56", "ac": "tel-national", "req": true,
+     "hint": "Un numéro belge. Un autre pays ? Commencez par + et l’indicatif.",
+     "fout": "Indiquez un numéro de téléphone valide, par exemple 470 12 34 56."},
+    {"id": "toestemming", "type": "consent", "q": "Une dernière chose avant d’envoyer.", "req": true,
+     "tekst": "En confirmant, j’autorise EM Launchpad à me contacter par e-mail, téléphone ou SMS au sujet de ma demande de démo. Mes données sont traitées de manière confidentielle conformément à la [politique de confidentialité](privacy).",
+     "fout": "Cochez la case pour envoyer votre demande."}
+  ],
+  "bedankt": {
+    "kicker": "Demande reçue",
+    "h": "Merci{naam} ! Votre demande est bien arrivée.",
+    "p": "Nous examinons vos réponses et vous recontactons rapidement. Vous ne voulez pas attendre ? Choisissez dès maintenant un moment pour votre démo de 30 minutes via Teams.",
+    "knop": "Choisir un moment dans l’agenda",
+    "of": "Ou appelez-nous au [+32 476 01 54 51](tel:+32476015451)."
+  },
+  "fouten": {
+    "netwerk": "Votre demande n’a pas été envoyée. Vérifiez votre connexion et réessayez.",
+    "platform": "Un problème est survenu de notre côté. Votre demande n’a pas été envoyée. Réessayez dans un instant, utilisez le questionnaire ci-dessous ou appelez-nous au +32 476 01 54 51.",
+    "te_vaak": "Vous venez d’envoyer une demande. Réessayez dans une minute.",
+    "ongeldig": "Vérifiez vos réponses. Quelque chose ne va pas."
+  },
+  "terugval": {
+    "s": "Le formulaire ci-dessus ne fonctionne pas ? Utilisez le questionnaire.",
+    "title": "Questionnaire pour votre démo"
+  },
+  "faq": {
+    "eyebrow": "Questions fréquentes",
+    "h2": "Bon",
+    "h2g": "à savoir.",
+    "items": [
+      {"q": "Est-ce vraiment gratuit ?", "a": "Oui. La démo ne coûte rien et vous ne vous engagez à rien. Vous voulez continuer ensuite ? Nos prix figurent simplement [sur le site](Diensten) : Croissance en ligne coûte 200 € par mois HTVA, résiliable chaque mois."},
+      {"q": "Dois-je préparer quelque chose ?", "a": "Non. Nous vous posons quelques questions sur votre entreprise et sur la façon dont vos clients vous trouvent aujourd’hui, puis nous vous montrons ce qui convient. Un ordinateur ou un smartphone pour suivre via Teams suffit."}
+    ]
+  }
+}

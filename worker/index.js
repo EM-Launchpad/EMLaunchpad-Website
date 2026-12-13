@@ -5,8 +5,12 @@
 // POST /api/scan  {"url": "jouwzaak.be"}  -> JSON met het resultaat van de gratis website scan (worker/scan.js).
 // Limiet per IP: binding SCAN_LIMIT (Workers Rate Limiting, zie wrangler.jsonc). Ontbreekt de binding (bv. lokaal),
 // dan een eenvoudige teller per isolate. Geen geheimen of sleutels nodig.
+//
+// POST /api/demo  -> een aanvraag voor een gratis demo naar ons platform (worker/demo.js). Gebruikt het secret
+// GHL_TOKEN en de variabele GHL_LOCATION_ID; limiet per IP via DEMO_LIMIT.
 
 import { scan, foutAntwoord, ScanFout } from './scan.js';
+import { handleDemo } from './demo.js';
 
 const JSON_HEADERS = {
   'content-type': 'application/json; charset=utf-8',
@@ -66,6 +70,7 @@ export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
     if (pathname === '/api/scan') return handleScan(request, env);
+    if (pathname === '/api/demo') return handleDemo(request, env);
     if (pathname.startsWith('/api/')) return json({ ok: false, fout: 'onbekend', bericht: 'Onbekend adres.' }, 404);
     // al de rest: gewoon de statische site (404-pagina, nette URL's en _redirects blijven werken)
     return env.ASSETS.fetch(request);

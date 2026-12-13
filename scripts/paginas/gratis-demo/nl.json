@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "Gratis demo van 30 minuten via Teams | EM Launchpad",
+    "desc": "Plan een gratis demo van 30 minuten. Beantwoord een paar korte vragen en zie een website, chatbot, AI-receptioniste of online agenda werken voor een zaak zoals de jouwe.",
+    "ogtitle": "Gratis demo van 30 minuten via Teams",
+    "crumb_home": "Home",
+    "crumb": "Gratis demo",
+    "skip": "Naar inhoud"
+  },
+  "kop": {
+    "kicker": "Gratis en vrijblijvend · 30 minuten via Teams",
+    "h1": "Je gratis demo, in een paar korte vragen.",
+    "alt": "Liever meteen een moment kiezen?",
+    "alt_link": "Open de agenda"
+  },
+  "ui": {
+    "volgende": "Volgende",
+    "terug": "Terug",
+    "enter": "of druk op",
+    "enter_key": "Enter",
+    "versturen": "Verstuur mijn aanvraag",
+    "bezig": "Even geduld",
+    "stap": "Vraag {n} van {t}",
+    "voortgang": "Voortgang",
+    "optioneel": "Niet verplicht",
+    "geen_js": "Je browser laat dit formulier niet toe. Gebruik de vragenlijst hieronder."
+  },
+  "vragen": [
+    {"id": "wat", "type": "multi", "q": "Wat wil je zien in de demo?", "hint": "Je mag er meerdere kiezen.",
+     "opties": [
+       {"v": "chatbot", "l": "AI Chatbot"},
+       {"v": "voice", "l": "AI Voice Agent (telefoon)"},
+       {"v": "automatisatie", "l": "Automatisaties en workflows"},
+       {"v": "stack", "l": "Volledige stack"}
+     ]},
+    {"id": "start", "type": "single", "q": "Wanneer wil je starten?",
+     "opties": [
+       {"v": "asap", "l": "Zo snel mogelijk"},
+       {"v": "1m", "l": "Binnen 1 maand"},
+       {"v": "3m", "l": "Binnen 3 maanden"},
+       {"v": "later", "l": "Ik verken voor later"}
+     ]},
+    {"id": "branche", "type": "text", "q": "In welke branche zit je zaak?", "ph": "Bv. kapsalon, tandarts of garage", "ac": "off"},
+    {"id": "bedrijf", "type": "text", "q": "Hoe heet je zaak?", "ph": "Naam van je zaak", "ac": "organization"},
+    {"id": "voornaam", "type": "text", "q": "Wat is je voornaam?", "ph": "Je voornaam", "ac": "given-name"},
+    {"id": "email", "type": "email", "q": "Op welk e-mailadres mogen we je mailen{naam}?", "ph": "naam@jouwzaak.be", "ac": "email", "req": true,
+     "fout": "Vul een geldig e-mailadres in, bijvoorbeeld naam@jouwzaak.be."},
+    {"id": "telefoon", "type": "tel", "q": "Op welk nummer kunnen we je bellen?", "prefix": "+32", "ph": "470 12 34 56", "ac": "tel-national", "req": true,
+     "hint": "Een Belgisch nummer. Een ander land? Begin dan met + en de landcode.",
+     "fout": "Vul een geldig telefoonnummer in, bijvoorbeeld 470 12 34 56."},
+    {"id": "toestemming", "type": "consent", "q": "Nog één ding voor je verstuurt.", "req": true,
+     "tekst": "Door dit te bevestigen geef ik EM Launchpad toestemming om contact met mij op te nemen via e-mail, telefoon of SMS in verband met mijn demo-aanvraag. Mijn gegevens worden vertrouwelijk behandeld conform het [privacybeleid](privacy).",
+     "fout": "Vink het vakje aan om je aanvraag te versturen."}
+  ],
+  "bedankt": {
+    "kicker": "Aanvraag ontvangen",
+    "h": "Bedankt{naam}! Je aanvraag is binnen.",
+    "p": "We bekijken je antwoorden en nemen snel contact met je op. Wil je niet wachten? Kies nu meteen een moment voor je demo van 30 minuten via Teams.",
+    "knop": "Kies een moment in de agenda",
+    "of": "Of bel ons op [+32 476 01 54 51](tel:+32476015451)."
+  },
+  "fouten": {
+    "netwerk": "Je aanvraag is niet verstuurd. Kijk je verbinding na en probeer opnieuw.",
+    "platform": "Er liep iets mis aan onze kant. Je aanvraag is niet verstuurd. Probeer het zo meteen opnieuw, gebruik de vragenlijst onderaan of bel ons op +32 476 01 54 51.",
+    "te_vaak": "Je hebt net al een aanvraag verstuurd. Probeer het over een minuut opnieuw.",
+    "ongeldig": "Kijk je antwoorden nog even na. Er klopt iets niet."
+  },
+  "terugval": {
+    "s": "Lukt het formulier hierboven niet? Gebruik dan de vragenlijst.",
+    "title": "Vragenlijst voor je demo"
+  },
+  "faq": {
+    "eyebrow": "Veelgestelde vragen",
+    "h2": "Goed om",
+    "h2g": "te weten.",
+    "items": [
+      {"q": "Is het echt gratis?", "a": "Ja. De demo kost niets en je zit nergens aan vast. Wil je daarna verder, dan staan onze prijzen gewoon [op de site](Diensten): Online groeien kost €200 per maand (excl. btw) en is maandelijks opzegbaar."},
+      {"q": "Moet ik iets voorbereiden?", "a": "Nee. We vragen kort naar je zaak en hoe klanten je nu vinden, en tonen je dan wat past. Een computer of gsm om via Teams mee te kijken volstaat."}
+    ]
+  }
+}

@@ -127,6 +127,48 @@ Verander je `website-scan.css`, `website-scan.js`, `site.js` of `i18n.js`, verho
 - CPU-tijd van de Worker in de logs: de analyse duurt 2 tot 6 ms (de eerste keer na een koude start meer).
   Op het gratis plan is de grens 10 ms per verzoek.
 
+## Gratis demo (`/Gratis Demo`)
+
+Eén vraag per scherm, in NL, EN en FR: bij het openen staat meteen de eerste vraag groot op het scherm. Antwoord eronder,
+Volgende (of Enter), een vloeiende overgang, een voortgangsbalk, een terugknop en op het einde een bedankscherm met de
+agenda (`data-book`). Keuzevragen: letters A-D kiezen, bij één keuze gaat een tik vanzelf verder. `prefers-reduced-motion`:
+geen beweging. Zonder JavaScript: de vragenlijst van ons platform (`<noscript>`).
+
+| Bestand | Wat |
+|---|---|
+| `scripts/paginas/gratis-demo/nl.json`, `en.json`, `fr.json` | Alle teksten, de vragen en antwoorden, de foutmeldingen (NL is de bron) |
+| `scripts/paginas/gratis-demo/body.py`, `build_gratis_demo.py` | Sjabloon en bouwscript: `python3 build_gratis_demo.py nl en fr` (verhoog `V` bij een wijziging aan css of js) |
+| `gratis-demo.css`, `gratis-demo.js` | Opmaak (prefix `gd-`) en de werking (stappen, controle, versturen naar `/api/demo`) |
+| `worker/demo.js` | `POST /api/demo`: controle, honeypot, limiet, en het contact in ons platform |
+| `scripts/gratis-demo/test.mjs` | Test van `/api/demo` met een nagebootst platform (er gaat niets echt weg) |
+| `scripts/gratis-demo/controle.mjs` | Doorloopt de pagina op 1440, 375 en 320 px (muis, toetsenbord, fout van het platform), schermafbeeldingen in `controle/gratis-demo/`. `/api/demo` wordt in de browser onderschept. |
+
+### Het endpoint `/api/demo`
+
+- `POST` met `content-type: application/json`, max. 4000 tekens, alleen vanaf onze eigen site (`Origin`).
+  Body: `wat` (lijst uit `chatbot`, `voice`, `automatisatie`, `stack`), `start` (`asap`, `1m`, `3m`, `later`), `branche`,
+  `bedrijf`, `voornaam`, `email` (verplicht), `telefoon` (verplicht; zonder landcode wordt het +32), `toestemming` (`true`,
+  verplicht), `taal`, plus de honeypot `website` en `ms` (tijd sinds het laden).
+- Honeypot ingevuld of sneller dan 2,5 s: antwoord `{ok:true}`, maar niets naar ons platform.
+- Daarna in ons platform (sub-account EM Launchpad): contact aanmaken of bijwerken (`/contacts/upsert`: voornaam, e-mail,
+  telefoon, bedrijfsnaam, bron "Website gratis demo"), een notitie met alle antwoorden, en als laatste de tag
+  `gratis-demo-aanvraag` (via Add Tags, zodat bestaande tags blijven staan). De workflow start op die tag.
+- Fouten: 400 `ongeldig` (met `veld`), 403 `herkomst`, 405, 415, 429 `te-vaak` (5 per minuut per IP, binding `DEMO_LIMIT`),
+  503 `niet-ingesteld` (sleutel of locationId ontbreekt), 502 `platform` (ons platform gaf een fout; `detail: sleutel` bij 401/403).
+  Persoonsgegevens komen nooit in de logs, alleen de status.
+- Instellingen: secret `GHL_TOKEN` (Private Integration-sleutel, scope `contacts.write`), variabele `GHL_LOCATION_ID` in `wrangler.jsonc`.
+
+### Testen zonder echte aanvragen
+
+```
+node scripts/gratis-demo/test.mjs                                   # endpoint, nagebootst platform
+node scripts/website-scan/devserver.mjs 8795                        # lokaal; /api/demo bootst ons platform na (DEMO_MODUS=ok|fout|sleutel|geen)
+NODE_PATH=$(npm root -g) node scripts/gratis-demo/controle.mjs http://localhost:8795 nl
+```
+
+De vragenlijst van ons platform (`Cx5c32CgPxep7RXVKmfa`) staat onderaan als terugval (pas geladen als je ze openklapt).
+Haal ze pas weg als de koppeling getest is.
+
 ## Advertentiebeheer / Google Ads (`/advertenties`)
 
 Dienstpagina "Het spoor" in NL, EN en FR (`advertenties.html`, `en/advertenties.html`, `fr/advertenties.html`).

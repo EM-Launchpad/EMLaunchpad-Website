@@ -8,7 +8,11 @@
 // - global_fetch_strictly_public: fetch() van de scan gaat altijd via het publieke internet, zoals een gewone bezoeker.
 //   Zonder deze vlag geeft een scan van emlaunchpad.com zelf een fout (522: een Worker kan zijn eigen domein niet
 //   ophalen) en gaan verzoeken naar onze eigen zone rechtstreeks naar de origin, langs de beveiliging van Cloudflare heen.
-// Uitleg: README.md, deel "Gratis website scan".
+// - /api/demo (worker/demo.js): aanvraag voor een gratis demo naar ons platform. GHL_LOCATION_ID hieronder is geen geheim
+//   (het sub-account EM Launchpad). De sleutel GHL_TOKEN is een secret en staat NOOIT in dit bestand: zet hem in Cloudflare
+//   (Workers & Pages > emlaunchpad-website > Settings > Variables and Secrets) of met `npx wrangler secret put GHL_TOKEN`.
+//   DEMO_LIMIT: max. 5 aanvragen per minuut per IP.
+// Uitleg: README.md, delen "Gratis website scan" en "Gratis demo".
 {
   "name": "emlaunchpad-website",
   "compatibility_date": "2026-10-01",
@@ -23,11 +27,19 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
+  "vars": {
+    "GHL_LOCATION_ID": "2tBkltDEdjuF6a2ULx8o"
+  },
   "ratelimits": [
     {
       "name": "SCAN_LIMIT",
       "namespace_id": "1103",
       "simple": { "limit": 8, "period": 60 }
+    },
+    {
+      "name": "DEMO_LIMIT",
+      "namespace_id": "1104",
+      "simple": { "limit": 5, "period": 60 }
     }
   ]
 }
