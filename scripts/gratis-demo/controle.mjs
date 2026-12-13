@@ -102,7 +102,40 @@ for (const [w, h] of [[1440, 900], [375, 812], [320, 640]]) {
   await ctx.close();
 }
 
-// 4. volledige pagina
+// 4. kleine schermen: Terug en Volgende/Verstuur bij elke vraag in beeld zonder scrollen, en niet onder de chatknop
+for (const [w, h] of [[375, 667], [360, 640], [320, 568], [380, 541]]) {
+  const { ctx, p } = await pagina(w, h, { touch: true });
+  const meet = async (label) => {
+    const r = await p.evaluate(() => {
+      const box = (el) => { if (!el || el.hidden || !el.offsetParent) return null; const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, r: b.right, b: b.bottom }; };
+      return { next: box(document.querySelector('.gd-next')), back: box(document.querySelector('.gd-back')), chat: box(document.querySelector('.em-chat')), vh: innerHeight, vw: innerWidth, sw: document.documentElement.scrollWidth };
+    });
+    const raak = (a, c) => a && c && a.x < c.r && a.r > c.x && a.y < c.b && a.b > c.y;
+    for (const k of ['next', 'back']) {
+      const b = r[k];
+      if (!b) { if (k === 'next') fouten.push(`${w}x${h} ${label}: geen knop ${k}`); continue; }
+      if (b.y < 0 || b.b > r.vh + 0.5) fouten.push(`${w}x${h} ${label}: ${k} niet volledig in beeld (${Math.round(b.y)}-${Math.round(b.b)} van ${r.vh})`);
+      if (raak(b, r.chat)) fouten.push(`${w}x${h} ${label}: chatknop bedekt ${k}`);
+    }
+    if (r.sw > r.vw) fouten.push(`${w}x${h} ${label}: horizontaal scrollen`);
+  };
+  const volgende = async () => { await p.locator('.gd-next').click(); await wacht(700); };
+  await meet('1 wat'); await p.locator('.gd-choice').nth(2).click(); await volgende();
+  await meet('2 start'); await p.locator('.gd-step:not([hidden]) .gd-choice').nth(3).click(); await wacht(1100);
+  await meet('3 branche'); await p.locator('#gd-branche-in').fill('Kapsalon'); await volgende();
+  await meet('4 bedrijf'); await volgende();
+  await meet('5 voornaam'); await p.locator('#gd-voornaam-in').fill('Jan'); await volgende();
+  await meet('6 email'); await p.locator('.gd-next').click(); await wacht(300); await meet('6 email fout');
+  await p.locator('#gd-email-in').fill('jan@voorbeeld.be'); await volgende();
+  await meet('7 telefoon'); await p.locator('#gd-telefoon-in').fill('0470123456'); await volgende();
+  await meet('8 toestemming'); await shot(p, `${w}x${h}-8-toestemming`);
+  await p.locator('.gd-next').click(); await wacht(300); await meet('8 toestemming fout'); await shot(p, `${w}x${h}-8-toestemming-fout`);
+  await p.locator('.gd-consent').click({ position: { x: 20, y: 20 } }); await p.locator('.gd-next').click(); await wacht(1300);
+  if (!(await p.locator('.gd-done').isVisible())) fouten.push(`${w}x${h}: bedankscherm niet zichtbaar`);
+  await ctx.close();
+}
+
+// 5. volledige pagina
 { const { ctx, p } = await pagina(1440, 900); await shot(p, '1440-volle-pagina', true); await ctx.close(); }
 { const { ctx, p } = await pagina(375, 812); await shot(p, '375-volle-pagina', true); await ctx.close(); }
 
