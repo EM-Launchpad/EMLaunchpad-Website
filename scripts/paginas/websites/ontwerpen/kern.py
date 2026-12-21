@@ -16,7 +16,7 @@ LOCALE = {'nl': 'nl_BE', 'en': 'en_GB', 'fr': 'fr_BE'}
 
 # gedeelde bestanden, zelfde versies als op de rest van de site (8/12/2026)
 V_HOME, V_SKIN = '20261126a', '20260925a'      # home.css, home-redesign.css
-V_I18N, V_SITE, V_FX = '20261130a', '20261204a', '20261106a'
+V_I18N, V_SITE, V_FX = '20261130a', '20261221a', '20261106a'
 
 
 def esc(s):

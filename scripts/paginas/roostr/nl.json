@@ -1,0 +1,23 @@
+{
+  "slug": "roostr",
+  "fallback": "Diensten.html",
+  "meta": {
+    "title": "Lessenrooster maken voor je school met Roostr | EM Launchpad",
+    "ogtitle": "Roostr: het lessenrooster van je school, zonder puzzelzomer",
+    "desc": "Een lessenrooster maken voor je secundaire school? Roostr puzzelt de lessen, legt uit wat niet past en regelt vervangingen. Probeer het in de voorbeeldschool.",
+    "app": "Roostr",
+    "appdesc": "Roostr is een webapp waarmee een schoolteam in het secundair onderwijs samen het lessenrooster maakt: automatisch berekenen, zelf lessen verplaatsen, publiceren en vervangingen regelen.",
+    "features": ["Lessenrooster automatisch berekenen", "Lessen verplaatsen met uitleg waarom iets niet kan", "Vervangingen bij afwezige leerkrachten", "Toezichten verdelen", "Examenrooster maken", "Klassenraden en oudercontact plannen", "Gegevens inlezen uit Excel, Untis en aSc Timetables"],
+    "ogimage": "assets/og-roostr.png"
+  },
+  "faq": [
+    {"q": "Wat is Roostr?", "a": "Roostr is een webapp waarmee een schoolteam samen het lessenrooster maakt. De computer puzzelt alle lessen op een lesuur en in een lokaal, jij stuurt bij en de directie keurt goed. Daarna gebruik je hetzelfde rooster voor vervangingen, toezichten, examens en klassenraden. Roostr is gemaakt door EM Launchpad."},
+    {"q": "Voor welke scholen is Roostr gemaakt?", "a": "Voor het Vlaamse secundair onderwijs, ook het buitengewoon secundair onderwijs. Roostr kent keuzevakken over meerdere klassen, blokuren, A- en B-weken, meerdere campussen, deeltijdse leerkrachten en klassen met busvervoer."},
+    {"q": "Hoe lang duurt het om een lessenrooster te berekenen?", "a": "Dat hangt af van de grootte van je school en van je regels. Het rooster van de voorbeeldschool op deze pagina (4 klassen, 128 lessen) was in 15 seconden berekend. Voor een grotere school kies je zelf hoelang Roostr mag zoeken: 20 seconden, 2 minuten of 5 minuten. Je ziet het rooster ondertussen beter worden."},
+    {"q": "Wat als er geen rooster mogelijk is met onze regels?", "a": "Dan zegt Roostr welke regels samen botsen, in gewone taal, en welke je moet loslaten om wel een rooster te krijgen. Je klikt door naar de juiste leerkracht of les en past het daar aan."},
+    {"q": "Kunnen we overstappen van Untis of aSc Timetables?", "a": "Ja, Roostr leest de exportbestanden van Untis (DIF) en aSc Timetables (XML), en ook gewone Excel-bestanden. Die import is gebouwd volgens de documentatie van die programma's en nog niet getest met het bestand van een echte school. Daarom kijken we jouw bestand samen met jou na."},
+    {"q": "Beslist de AI over ons rooster?", "a": "Nee. Het rooster komt uit een rekenprogramma dat elke regel narekent. De AI-assistent beantwoordt vragen en zet voorstellen klaar. Er verandert pas iets als jij op Toepassen klikt."},
+    {"q": "Gebruiken er al scholen Roostr?", "a": "Nog niet. Roostr is nieuw en we zoeken de eerste scholen die er hun volledige jaarrooster mee willen maken. Alle namen en roosters op deze pagina komen uit een verzonnen voorbeeldschool."},
+    {"q": "Wat kost Roostr?", "a": "Er is nog geen vaste prijslijst. In een gratis demo bekijken we hoe groot je school is en wat je nodig hebt. Daarna krijg je een voorstel, zonder verplichting."}
+  ]
+}
