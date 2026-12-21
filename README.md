@@ -127,6 +127,16 @@ Verander je `website-scan.css`, `website-scan.js`, `site.js` of `i18n.js`, verho
 - CPU-tijd van de Worker in de logs: de analyse duurt 2 tot 6 ms (de eerste keer na een koude start meer).
   Op het gratis plan is de grens 10 ms per verzoek.
 
+## Projecten (`/Projecten`)
+
+Het menu-item Projecten, in NL, EN en FR. Eerst kies je tussen Klantprojecten en Eigen projecten (Roostr), daarna schakel je
+bovenaan tussen de twee. Rechtstreeks linken kan met `#klanten` en `#eigen`. Een kaart gaat naar het deel op `/Portfolio`
+of naar de case Clinic3D. Zonder JavaScript staat alles onder elkaar.
+
+- Teksten: `scripts/paginas/projecten/{nl,en,fr}.json`. Klanten en volgorde: `CASES` in `body.py`. Beelden: `maak-beelden.py`.
+- Bouwen: `python3 scripts/paginas/projecten/build_projecten.py` (verhoog `V` bij een wijziging aan css of js), daarna `node scripts/crawl-fallback.mjs`.
+- `projecten.css`, `projecten.js`: prefix `pj-`. De glasrand die het beeld verbuigt, werkt alleen in Chrome en Edge; elders is het gewoon matglas.
+
 ## Gratis demo (`/Gratis Demo`)
 
 Eén vraag per scherm, in NL, EN en FR: bij het openen staat meteen de eerste vraag groot op het scherm. Antwoord eronder,

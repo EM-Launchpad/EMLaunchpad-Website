@@ -1,0 +1,43 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "Projects: client work and our own products | EM Launchpad",
+    "ogtitle": "Projects by EM Launchpad: for clients and for ourselves",
+    "desc": "Choose from our client projects, such as Clinic3D, Amakhosi Sauna and Bambine, or discover Roostr, the project of our own we are building now.",
+    "naam": "Projects"
+  },
+  "h1": "What we build, for clients and for ourselves.",
+  "lede": "Choose where you want to look around.",
+  "kies": "Choose a type of project",
+  "klant": {
+    "naam": "Client projects",
+    "deur": "Six businesses from Limburg with a website that is online today, from Clinic3D to Frituur Madelyn.",
+    "knop": "See the 6 projects",
+    "lede": "Six businesses from Limburg, six websites that are online today. Choose one and read what we made.",
+    "open": "Open {d} in a new window",
+    "alle": "Read everything on one page"
+  },
+  "eigen": {
+    "naam": "Our own projects",
+    "deur": "Products we think up and make ourselves. In development now: Roostr, timetables for schools.",
+    "knop": "See what we are building",
+    "lede": "Products we think up and make ourselves. You can look along while we build them."
+  },
+  "roostr": {
+    "status": "In development",
+    "kop": "A school timetable, without a summer of puzzling.",
+    "tekst": "Roostr puts every lesson in its place and says in plain language why something does not fit. We are now looking for the first schools that want to make their full year's timetable with it.",
+    "knop": "Discover Roostr",
+    "nl": "This page is in Dutch.",
+    "alt": "Roostr showing the weekly timetable of class 1A: the subject, teacher and room for every lesson"
+  },
+  "cases": {
+    "clinic3d": ["Medical aesthetic clinic in Hasselt", "650 of 681 appointments confirmed, measured over 263 days"],
+    "amakhosi": ["Private sauna in Hamont-Achel", "Book online and pay right away"],
+    "kleinhof": ["Organic and care farm in Vechmaal", "Reserve produce from the farm online"],
+    "bambine": ["Baby wellness and care for mums in Lommel", "Booking system, gift card and automatic emails"],
+    "madelyn": ["Chip shop and cyclists' café in Borgloon", "The menu, and whether they are open right now"],
+    "mett-u": ["Non-profit in Heers", "Website with automated follow-up"]
+  },
+  "cta": {"kop": "Is your idea the next project?", "tekst": "Tell us about it in a free 30-minute call.", "knop": "Book a free demo"}
+}
