@@ -39,6 +39,7 @@ const VOOR_WIE = [
   ["website-voor-schoonheidssalons", "Website voor schoonheidssalons en wellness"],
   ["website-voor-kappers", "Website voor kappers"],
   ["website-voor-praktijken", "Website voor praktijken"],
+  ["roostr", "Lessenrooster maken voor scholen met Roostr"],
   ["website-laten-maken-limburg", "Website laten maken in Limburg"],
 ];
 /** Stadspagina's over de gratis website, dezelfde vier als in de footer van site.js. Alleen op Nederlandse pagina's. */

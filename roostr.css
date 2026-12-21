@@ -1,0 +1,337 @@
+/* roostr.css: opmaak van /roostr (prefix ro-). Gebouwd door scripts/paginas/roostr/.
+   Het eerste scherm is het weekrooster van klas 1A; de kop staat in de vrije woensdagnamiddag.
+   Kleuren per vakgroep, het marineblauw, het markeergeel en Lexend komen uit Roostr zelf. Groen is alleen voor knoppen en "kan". */
+@font-face{font-family:'Lexend';src:url('/assets/fonts/lexend-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body.ro{
+  --nacht:#000f42;--inkt:#00195e;--inkt-z:#3a4a85;--mist:#eef1f8;--lijn:#d6dcec;--geel:#f6c945;--rood:#b42318;
+  --licht:#c9d3ee;--rlijn:rgba(201,211,238,.2);
+  --rf:'Lexend',var(--font);--ease:cubic-bezier(.22,1,.36,1);
+  background:var(--nacht);overflow-x:clip;animation:none;
+}
+.g-talen{--b:#e6ecfb;--e:#2f4fb8}.g-exact{--b:#e2f3f0;--e:#146457}.g-mens{--b:#f4ecdf;--e:#7d5011}
+.g-kunst{--b:#f8e7ee;--e:#9c2f5c}.g-sport{--b:#fff3d1;--e:#875a12}.g-levens{--b:#eee9f8;--e:#6447a8}
+.ro-main{font-family:var(--rf);color:#fff;display:block;outline:0}
+.ro-main h1,.ro-main h2,.ro-main h3{font-family:var(--rf);margin:0;text-wrap:balance}
+.ro-main h2{font-weight:600;font-size:clamp(30px,4.1vw,52px);line-height:1.1;letter-spacing:-.03em}
+.ro-main h3{font-weight:600;font-size:19px;line-height:1.3;letter-spacing:-.01em}
+.ro-main p{margin:0;line-height:1.6}
+.ro-main button{font-family:var(--rf)}
+.ro-main .btn{font-family:var(--rf);font-weight:600}
+.ro-main :is(a,button):focus-visible{outline:3px solid var(--geel);outline-offset:2px}
+.ro-sec{position:relative;padding:clamp(76px,9vw,132px) 0}
+.ro-kop{max-width:800px;margin-bottom:clamp(32px,4vw,56px)}
+.ro-kop p{margin-top:18px;font-size:clamp(16px,1.4vw,19px);color:var(--licht);max-width:60ch}
+.ro-licht{background:var(--mist);color:var(--inkt)}
+.ro-licht .ro-kop p,.ro-licht p{color:var(--inkt-z)}
+
+/* ───── hero: het weekrooster met de vrije woensdagnamiddag ───── */
+.ro-hero{
+  --g:6px;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  margin-top:-86px;padding:98px 16px 14px;height:max(720px,min(100svh,1040px));
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(560px,2.7fr) repeat(2,minmax(0,1fr));
+  grid-template-rows:20px repeat(4,minmax(46px,1fr)) 8px repeat(4,minmax(0,1.75fr)) auto;gap:var(--g);
+  background:radial-gradient(70% 60% at 50% 100%,#0b2f8f 0,rgba(11,47,143,0) 70%),linear-gradient(180deg,#000a2e,var(--nacht) 45%,#001352);
+}
+.ro-bord{display:contents}
+.ro-dag{align-self:end;font-size:12.5px;font-weight:500;color:var(--licht);padding-left:4px}
+.ro-t{
+  position:relative;min-width:0;overflow:hidden;border-radius:9px;background:var(--b);color:var(--e);
+  box-shadow:inset 5px 0 0 var(--e);padding:8px 10px 8px 16px;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;
+  font-size:12px;line-height:1.3;transition:opacity .25s ease,box-shadow .25s ease;
+}
+.ro-t b{font-weight:600;font-size:14.5px;line-height:1.25;letter-spacing:-.01em}
+.ro-t span{color:var(--inkt-z);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro-t.is-leeg{background:transparent;box-shadow:inset 0 0 0 1px var(--rlijn)}
+.ro-t.is-duo{padding:0;background:none;box-shadow:none;flex-direction:row;gap:3px}
+.ro-t.is-duo i{flex:1;min-width:0;font-style:normal;background:var(--b);color:var(--e);box-shadow:inset 5px 0 0 var(--e);border-radius:9px;padding:8px 4px 8px 13px}
+.ro-hero .ro-t[data-d="2"]{flex-direction:row;align-items:center;gap:12px}
+.ro-hero .ro-t[data-d="2"].is-duo{align-items:stretch;gap:3px}
+.ro-hero .ro-t[data-d="2"].is-duo i{display:flex;align-items:center}
+.ro-bord.is-zoek .ro-t:not(.is-zelfde){opacity:.22}
+@media (min-width:761px) and (max-height:860px){.ro-hero .ro-t:is([data-p="0"],[data-p="1"],[data-p="2"],[data-p="3"]):not(.is-duo):not([data-d="2"]){justify-content:center;padding-block:0}.ro-hero .ro-t:is([data-p="0"],[data-p="1"],[data-p="2"],[data-p="3"]):not([data-d="2"]) span{display:none}}
+html.ro-wacht .ro-hero .ro-t{opacity:0}
+.ro-gat{
+  grid-area:7/3/11/4;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:0 8px;position:relative;z-index:2;
+}
+.ro-logo{width:138px;height:auto;margin-bottom:clamp(12px,2.2vh,24px)}
+.ro-main h1{font-weight:600;font-size:clamp(36px,min(3.45vw,6.4vh),60px);line-height:1.08;letter-spacing:-.035em}
+.ro-lede{font-size:clamp(15.5px,1.2vw,18px);color:var(--licht);max-width:46ch;margin-top:clamp(12px,1.8vh,20px)!important;text-wrap:pretty}
+.ro-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 24px;margin-top:clamp(16px,2.6vh,28px)}
+.ro-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;font-size:15px;color:#fff;text-decoration:underline;text-decoration-color:var(--geel);text-decoration-thickness:2px;text-underline-offset:6px}
+.ro-link svg{width:14px;height:14px}
+.ro-voet{grid-area:11/1/12/-1;display:flex;align-items:center;justify-content:center;gap:10px 22px;padding:6px 84px 0;min-width:0}
+.ro-voet p{font-size:13px;color:var(--licht)}
+.ro-klassen{display:inline-flex;flex:none;gap:2px;padding:3px;border-radius:11px;background:rgba(201,211,238,.13)}
+.ro-klassen button{min-width:44px;height:38px;border:0;border-radius:8px;background:none;color:inherit;font-weight:500;font-size:14px;cursor:pointer;color:var(--licht)}
+.ro-klassen button[aria-pressed=true]{background:#fff;color:var(--inkt)}
+.ro-klassen.is-licht{background:#fff}
+.ro-klassen.is-licht button{color:var(--inkt-z)}
+.ro-klassen.is-licht button[aria-pressed=true]{background:var(--inkt);color:#fff}
+@media (max-width:1180px){
+  .ro-hero{grid-template-columns:minmax(0,1fr) minmax(500px,3.4fr) minmax(0,1fr)}
+  .ro-hero :is(.ro-t[data-d="0"],.ro-t[data-d="4"],.ro-dag:nth-child(1),.ro-dag:nth-child(5)){display:none}
+  .ro-hero .ro-dag:nth-child(2),.ro-hero .ro-t[data-d="1"]{grid-column:1!important}
+  .ro-hero .ro-dag:nth-child(3),.ro-hero .ro-t[data-d="2"],.ro-gat{grid-column:2!important}
+  .ro-hero .ro-dag:nth-child(4),.ro-hero .ro-t[data-d="3"]{grid-column:3!important}
+}
+@media (max-width:760px){
+  .ro-hero{--g:4px;padding:92px 6px 12px;height:auto;min-height:max(640px,100svh);grid-template-columns:34px minmax(0,1fr) 34px;
+    grid-template-rows:18px repeat(4,46px) 6px repeat(4,minmax(86px,1fr)) auto}
+  .ro-dag{font-size:12px}
+  .ro-hero .ro-dag:not(:nth-child(3)){font-size:0}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]){padding:0;align-items:center;justify-content:center;box-shadow:inset 0 4px 0 var(--e)}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]) span{display:none}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]) b{font-size:0}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]) b::before{content:attr(data-k);font-size:11px;letter-spacing:0}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]).is-duo{flex-direction:column;align-items:stretch;box-shadow:none}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]).is-duo i{display:flex;align-items:center;justify-content:center;padding:0;border-radius:7px;box-shadow:none}
+  .ro-hero .ro-t:is([data-d="1"],[data-d="3"]).is-leeg{box-shadow:inset 0 0 0 1px var(--rlijn)}
+  .ro-gat{padding:18px 10px}
+  .ro-main h1{font-size:clamp(28px,8.7vw,40px)}
+  .ro-logo{width:122px}
+  .ro-voet{flex-direction:column;padding:12px 10px 4px;text-align:center}
+}
+
+/* ───── verplaats zelf een les ───── */
+.ro-speel{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,3.4vw,52px);align-items:start}
+.ro-paneel{display:grid;gap:20px;position:sticky;top:104px;min-width:0}
+.ro-paneel .ro-klassen{justify-self:start}
+.ro-zeg{min-height:148px;padding:18px 20px;border-radius:14px;background:#fff;color:var(--inkt);box-shadow:inset 0 5px 0 var(--k,var(--lijn));transition:box-shadow .2s ease}
+.ro-zeg b{display:block;font-weight:600;font-size:18px;line-height:1.35}
+.ro-zeg p{margin-top:8px!important;font-size:15px;line-height:1.55!important}
+.ro-zeg.kan{--k:#1f7a4d}.ro-zeg.liever{--k:var(--geel)}.ro-zeg.niet{--k:var(--rood)}
+.ro-legende{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--inkt-z)}
+.ro-legende li::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-2px;box-shadow:inset 0 0 0 2px var(--k);background:var(--kb)}
+.kan{--k:#1f7a4d;--kb:#e6f4ec}.liever{--k:#c79a12;--kb:#fff3d1}.niet{--k:var(--rood);--kb:#fdecea}
+.ro-tel{margin:0;display:grid;gap:8px;font-size:15px}
+.ro-tel div{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--lijn);padding-top:8px}
+.ro-tel dt{color:var(--inkt-z)}
+.ro-tel dd{margin:0;font-weight:600;font-size:21px;font-variant-numeric:tabular-nums}
+.ro-knoppen{display:flex;flex-wrap:wrap;gap:8px}
+.ro-knoppen button{height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--inkt);background:none;color:var(--inkt);font-size:14px;font-weight:500;cursor:pointer}
+.ro-knoppen button:disabled{border-color:var(--lijn);color:#7380a8;cursor:default}
+.ro-raster{display:grid;grid-template-columns:54px repeat(5,minmax(0,1fr));gap:4px;padding:clamp(10px,1.6vw,22px);background:#fff;border-radius:18px;user-select:none;-webkit-user-select:none}
+.ro-pdag b{font-weight:600;font-size:15px;padding-left:6px}.ro-pdag i{display:none}
+.ro-uur{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;padding-right:10px;font-size:12px;color:var(--inkt-z);font-variant-numeric:tabular-nums}
+.ro-uur b{font-weight:600;font-size:17px;color:var(--inkt)}
+.ro-middag{grid-column:1/-1;font-size:12px;color:var(--inkt-z);border-bottom:1px solid var(--lijn);padding:2px 0 6px 6px;margin-bottom:4px}
+.ro-c{position:relative;height:64px;min-width:0;padding:0;border:0;border-radius:9px;background:#f6f8fc;text-align:left;cursor:pointer;color:inherit;touch-action:manipulation}
+.ro-c-in{position:absolute;inset:0;border-radius:9px;overflow:hidden;background:var(--b,transparent);color:var(--e);box-shadow:inset 5px 0 0 var(--e,transparent);padding:9px 8px 6px 15px;font-size:12px;line-height:1.35;display:block;transition:opacity .2s ease,transform .2s var(--ease)}
+.ro-c b{display:block;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro-c-in>span{display:block;color:var(--inkt-z);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ro-c.is-duo .ro-c-in{padding:0;background:none;box-shadow:none;display:flex;gap:3px}
+.ro-c.is-duo i{flex:1;min-width:0;font-style:normal;background:var(--b);color:var(--e);box-shadow:inset 5px 0 0 var(--e);border-radius:9px;padding:9px 3px 6px 12px}
+.ro-c.is-dicht{cursor:default;background:repeating-linear-gradient(-45deg,#f6f8fc 0 7px,var(--lijn) 7px 8px)}
+.ro-c::after{content:"";position:absolute;inset:0;border-radius:9px;pointer-events:none;opacity:0;transform:scale(.92);transition:opacity .22s ease var(--w,0s),transform .3s var(--ease) var(--w,0s)}
+.ro-c:is(.kan,.liever,.niet)::after{opacity:1;transform:none;box-shadow:inset 0 0 0 3px var(--k)}
+.ro-c.kan::after{background:rgba(52,190,112,.16)}
+.ro-c.liever::after{box-shadow:inset 0 0 0 2px var(--k)}
+.ro-c.niet::after{background:repeating-linear-gradient(-45deg,transparent 0 7px,rgba(180,35,24,.34) 7px 8px);box-shadow:none}
+.ro-c.niet .ro-c-in{opacity:.42}
+.ro-c.is-op .ro-c-in{box-shadow:inset 5px 0 0 var(--e),0 0 0 3px var(--inkt),0 12px 24px rgba(0,25,94,.28);transform:translateY(-3px)}
+.ro-c.is-op{z-index:3}
+.ro-c.is-doel::after{box-shadow:inset 0 0 0 4px var(--k)}
+.ro-c.is-nee{animation:ro-nee .3s ease}
+@keyframes ro-nee{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+.ro-sleep{position:fixed;z-index:200;margin:0;pointer-events:none;border-radius:9px;box-shadow:0 18px 40px rgba(0,25,94,.35);rotate:-2.5deg}
+.ro-nojs{margin-top:20px!important}
+@media (max-width:980px){
+  .ro-speel{grid-template-columns:minmax(0,1fr)}
+  .ro-speel{gap:16px}
+  .ro-paneel{display:contents}
+  .ro-paneel .ro-klassen{justify-self:start}
+  .ro-zeg{min-height:104px;order:1;z-index:6;padding:16px 18px;box-shadow:inset 0 5px 0 var(--k,var(--lijn)),0 10px 24px rgba(0,25,94,.12)}
+  .ro-raster{order:2}.ro-legende{order:0}.ro-tel{order:3}.ro-knoppen{order:4}
+  .ro-tel{grid-template-columns:repeat(3,1fr);gap:14px;font-size:13px}
+  .ro-tel div{flex-direction:column-reverse;justify-content:flex-end;gap:2px}
+}
+@media (max-width:980px) and (min-height:700px){.ro-zeg{position:sticky;top:88px}}
+@media (max-width:640px){
+  .ro-raster{grid-template-columns:22px repeat(5,minmax(0,1fr));gap:3px;padding:10px 8px;margin:0 -12px;border-radius:14px}
+  .ro-uur{font-size:0;padding-right:4px}.ro-uur b{font-size:13px}
+  .ro-pdag b{display:none}.ro-pdag i{display:block;font-style:normal;font-weight:600;font-size:13px;text-align:center}
+  .ro-c{height:48px}
+  .ro-c-in{padding:0;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 4px 0 var(--e,transparent)}
+  .ro-c-in>span{display:none}
+  .ro-c b,.ro-c.is-duo b{font-size:0;overflow:visible}
+  .ro-c b::before{content:attr(data-k);font-size:13px;letter-spacing:0}
+  .ro-c.is-duo .ro-c-in{gap:2px;flex-direction:column;align-items:stretch}
+  .ro-c.is-duo i{padding:0 0 0 3px;display:flex;align-items:center;justify-content:center;border-radius:6px;box-shadow:inset 3px 0 0 var(--e)}
+  .ro-c.is-duo b::before{font-size:11px}
+  .ro-c.is-op .ro-c-in{box-shadow:inset 0 4px 0 var(--e),0 0 0 3px var(--inkt),0 8px 18px rgba(0,25,94,.28)}
+}
+
+/* ───── ingreep: zes lessen verschuiven ───── */
+.ro-ingreep{background:linear-gradient(180deg,var(--nacht),#000a2e)}
+.ro-in-grid{display:grid;grid-template-columns:minmax(280px,400px) minmax(0,1fr);gap:clamp(32px,5vw,76px);align-items:center}
+.ro-chat{display:grid;gap:16px;font-size:17px}
+.ro-jij{justify-self:end;max-width:92%;background:var(--geel);color:var(--inkt);padding:14px 20px;border-radius:20px 20px 5px 20px;font-weight:500}
+.ro-as{max-width:96%;background:#fff;color:var(--inkt);padding:18px 20px;border-radius:20px 20px 20px 5px}
+.ro-doe{margin-top:16px;height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--inkt);color:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.ro-doe:hover{background:#0a2f94}
+.ro-doe:disabled{background:var(--mist);color:var(--inkt-z);cursor:default}
+.ro-uit{color:var(--licht);transition:opacity .4s ease;min-height:3.2em}
+.ro-uit b{color:#fff;font-weight:600}
+html.js .ro-ingreep:not(.is-klaar) .ro-uit{opacity:0}
+.ro-borden{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,28px)}
+.ro-borden figure{margin:0;min-width:0}
+.ro-borden figcaption{font-weight:600;font-size:16px;margin-bottom:8px}
+.ro-mini{position:relative;height:clamp(196px,20vw,272px);border-radius:12px;background:rgba(201,211,238,.07)}
+.ro-mini i{position:absolute;left:calc(var(--d)*20%);top:calc(var(--p)*12.5%);width:calc(20% - 3px);height:calc(12.5% - 3px);margin:1.5px;border-radius:5px;background:var(--b);box-shadow:inset 3px 0 0 var(--e);
+  font-style:normal;font-weight:600;font-size:11px;color:var(--e);display:grid;place-items:center;transition:opacity .5s ease,left .9s var(--ease),top .9s var(--ease),scale .4s var(--ease)}
+.ro-mini i.is-duo{background:linear-gradient(90deg,#e6ecfb 50%,#e2f3f0 50%);box-shadow:inset 3px 0 0 #2f4fb8}
+.ro-ingreep.is-stap1 .ro-mini i:not(.is-weg),.ro-ingreep.is-klaar .ro-mini i:not(.is-weg){opacity:.3}
+.ro-ingreep.is-stap1 .ro-mini i.is-peeters{outline:3px solid #ff8a7a;outline-offset:1px}
+.ro-ingreep.is-klaar .ro-mini i.is-weg{z-index:2;outline:3px solid var(--geel);outline-offset:1px}
+.ro-ingreep.is-vlucht .ro-mini i.is-weg{scale:1.18}
+@media (max-width:900px){.ro-in-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.ro-borden{gap:14px 10px}.ro-mini i{font-size:9.5px;border-radius:4px}.ro-mini{height:190px}}
+
+/* ───── de ochtend: een klok die meeloopt met het scrollen ───── */
+.ro-ochtend{background:radial-gradient(90% 46% at 50% 100%,#f6c945 0,rgba(240,150,90,.75) 26%,rgba(90,90,190,.35) 62%,rgba(0,10,46,0) 100%),#000a2e;padding-bottom:clamp(180px,24vw,320px)}
+.ro-och-grid{display:grid;grid-template-columns:minmax(260px,420px) minmax(0,1fr);gap:clamp(36px,7vw,110px)}
+.ro-klokvak{height:100%}
+.ro-klok{position:sticky;top:max(110px,calc(50vh - 210px))}
+.ro-nu{display:none}
+.ro-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ro-klok svg{display:block;width:100%;height:auto;overflow:visible}
+.ro-klok circle:first-child{fill:#fff;stroke:var(--geel);stroke-width:5}
+.ro-klok .tik{stroke:var(--inkt);stroke-width:2.4;stroke-linecap:round}
+.ro-klok .cij{font:600 17px var(--rf);fill:var(--inkt);text-anchor:middle}
+.ro-klok [data-wz]{stroke:var(--inkt);stroke-linecap:round;fill:none;transform-origin:100px 100px}
+.ro-klok .wz-u{stroke-width:7}.ro-klok .wz-m{stroke-width:4.5}.ro-klok .as{fill:var(--geel);stroke:var(--inkt);stroke-width:3}
+.ro-och-tekst ol{list-style:none;margin:clamp(36px,5vw,72px) 0 0;padding:0;display:grid;gap:clamp(56px,9vh,110px)}
+.ro-och-tekst li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:20px;transition:opacity .35s ease}
+.ro-och-tekst time{font-weight:600;font-size:24px;line-height:1.2;color:var(--geel);font-variant-numeric:tabular-nums}
+.ro-och-tekst h3{font-size:24px}
+.ro-och-tekst p{margin-top:10px;color:#dfe6f8;font-size:17px;max-width:54ch}
+.ro-och-tekst table{width:100%;margin-top:18px;border-collapse:separate;border-spacing:0 5px;font-size:15px;color:var(--inkt)}
+.ro-och-tekst :is(td,th){background:#fff;padding:12px 14px;text-align:left;font-weight:400}
+.ro-och-tekst th{border-radius:9px 0 0 9px;font-weight:600;white-space:nowrap}
+.ro-och-tekst td:last-child{border-radius:0 9px 9px 0;color:var(--inkt-z)}
+.ro-och-tekst td b{color:var(--inkt);font-weight:600}
+@media (min-width:821px){html.js .ro-ochtend.is-live li:not(.is-nu){opacity:.42}}
+@media (max-width:820px){
+  .ro-och-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .ro-klokvak{height:auto;position:sticky;top:88px;z-index:2;order:1}
+  .ro-klok{position:static;display:flex;align-items:center;gap:16px;padding:9px 18px 9px 10px;border-radius:18px;background:#04123f;border:1px solid var(--rlijn);box-shadow:0 14px 30px rgba(0,5,30,.45)}
+  .ro-klok svg{width:76px;flex:none}
+  .ro-nu{display:block;font-weight:600;font-size:17px;line-height:1.3}
+  .ro-nu b{display:block;font-size:26px;font-weight:600;color:var(--geel);font-variant-numeric:tabular-nums}
+  .ro-och-tekst{display:contents}
+  .ro-och-tekst ol{order:2;margin-top:36px;gap:52px}
+  .ro-och-tekst h2{margin-bottom:28px}
+  .ro-och-tekst li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .ro-och-tekst tr{display:grid;grid-template-columns:auto 1fr;background:#fff;border-radius:9px;margin-bottom:6px;padding:10px 14px;gap:2px 12px}
+  .ro-och-tekst :is(td,th){padding:0;background:none}.ro-och-tekst td:last-child{grid-column:1/-1}
+}
+
+/* ───── wie ziet wat ───── */
+.ro-rol{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:0}
+.ro-rol>li{border-top:1px solid var(--lijn);padding:22px 0}
+.ro-rol h3{font-size:clamp(20px,2vw,27px)}
+.ro-rol button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;cursor:pointer}
+.ro-rol-t p{padding-top:10px;max-width:44ch;font-size:16.5px}
+.ro-w{margin-top:22px}
+.ro-w p,.ro-w blockquote{color:var(--inkt-z)}
+.ro-tt{font-weight:600;font-size:19px;color:var(--inkt)!important;line-height:1.35!important}
+.ro-tt span{display:block;font-weight:400;font-size:14px;color:var(--inkt-z)}
+.ro-tel-toestel{width:min(310px,100%);box-sizing:border-box;padding:30px 18px 26px;border-radius:38px;background:#fff;border:9px solid var(--inkt);margin:0 auto}
+.ro-lijst{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.ro-lijst li{display:grid;grid-template-columns:46px 1fr;column-gap:8px;padding:11px 12px 11px 15px;border-radius:10px;background:var(--b);box-shadow:inset 5px 0 0 var(--e);font-size:13.5px}
+.ro-lijst time{grid-row:1/3;color:var(--inkt-z);font-variant-numeric:tabular-nums;padding-top:1px}
+.ro-lijst b{color:var(--e);font-weight:600;font-size:15px}.ro-lijst span{color:var(--inkt-z)}
+.ro-lijst.is-dicht{gap:4px}.ro-lijst.is-dicht li{padding:6px 12px 6px 15px}
+.ro-lijst .is-verv{--b:var(--geel);--e:var(--inkt)}.ro-lijst .is-verv :is(time,span){color:var(--inkt)}
+.ro-kaart,.ro-tv,.ro-deur{box-sizing:border-box;background:#fff;border-radius:20px;padding:clamp(22px,3vw,36px);width:100%;margin:0 auto}
+.ro-kaart{max-width:480px}
+.ro-kaart blockquote{margin:22px 0 0;padding:18px 20px;border-radius:14px 14px 14px 4px;background:#fff3d1;color:var(--inkt);font-size:17px;line-height:1.5}
+.ro-bij{margin-top:10px!important;font-size:14px}
+.ro-knopjes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px!important}
+.ro-knopjes span{padding:10px 16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--inkt);color:var(--inkt);font-weight:500;font-size:14px}
+.ro-knopjes .ja{background:var(--inkt);color:#fff}
+.ro-tv{background:var(--nacht);border:10px solid #04081f;max-width:560px}
+.ro-tv .ro-tt{color:#fff!important;font-size:22px}.ro-tv .ro-tt span{color:var(--licht)}
+.ro-tv table{width:100%;border-collapse:collapse;margin-top:20px;color:#fff;font-size:clamp(14px,1.4vw,17px)}
+.ro-tv td{padding:13px 8px 13px 0;border-top:1px solid var(--rlijn)}
+.ro-tv td:first-child{font-weight:600;color:var(--geel);width:26px}
+.ro-deur{max-width:330px;border:9px solid var(--inkt);text-align:left}
+.ro-bezet{margin:26px 0 8px!important;font-weight:600;font-size:56px;letter-spacing:-.04em;line-height:1!important;color:var(--rood)!important}
+@media (min-width:901px){
+  html.js .ro-rol{padding-right:54%;min-height:560px;align-content:start}
+  html.js .ro-w{position:absolute;right:0;top:0;width:48%;height:560px;margin:0;display:flex;align-items:center;visibility:hidden;opacity:0;transform:translateY(26px) scale(.97);transition:opacity .25s ease,transform .5s var(--ease),visibility 0s linear .25s}
+  html.js .is-aan .ro-w{visibility:visible;opacity:1;transform:none;transition:opacity .35s ease .08s,transform .6s var(--ease) .08s}
+  html.js .ro-rol-t{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--ease),visibility 0s linear .4s}
+  html.js .ro-rol-t p{overflow:hidden}
+  html.js .ro-rol-t p{padding-top:0}
+  html.js .is-aan .ro-rol-t{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--ease)}
+  html.js .is-aan .ro-rol-t p{padding-top:10px}
+  html.js .ro-rol>li:not(.is-aan) h3{color:var(--inkt-z);font-weight:500}
+  html.js .ro-rol>li.is-aan{border-top-color:var(--inkt);box-shadow:inset 0 2px 0 var(--inkt)}
+}
+@media (max-width:900px){
+  html.js .ro-rol>li:not(.is-aan) :is(.ro-w,.ro-rol-t){display:none}
+  .ro-rol button{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+  .ro-rol button::after{content:"";width:10px;height:10px;margin-right:8px;border:solid var(--inkt);border-width:0 2px 2px 0;rotate:45deg;translate:0 -3px;transition:rotate .2s ease}
+  .ro-rol .is-aan button::after{rotate:225deg;translate:0 3px}
+}
+
+/* ───── het schooljaar ───── */
+.ro-jaar{background:linear-gradient(180deg,#001352,var(--nacht))}
+.ro-maanden,.ro-baan{display:grid;grid-template-columns:repeat(11,1fr)}
+.ro-maanden{margin-left:44%;font-size:14px;color:var(--licht);padding-bottom:10px}
+.ro-banen{list-style:none;margin:0;padding:0}
+.ro-banen li{position:relative;display:grid;grid-template-columns:44% 1fr;align-items:center;border-top:1px solid var(--rlijn);padding:17px 0}
+.ro-banen h3,.ro-banen p{grid-column:1;padding-right:36px}
+.ro-banen p{font-size:15.5px;color:var(--licht);margin-top:4px}
+.ro-baan{position:absolute;left:44%;right:0;top:0;bottom:0;display:block;background:repeating-linear-gradient(90deg,var(--rlijn) 0 1px,transparent 1px calc(100%/11))}
+.ro-baan i{position:absolute;left:calc(var(--s)*100%/11);width:calc(var(--l)*100%/11);top:22%;bottom:22%;border-radius:8px;background:var(--b);box-shadow:inset 5px 0 0 var(--e);transform-origin:0 50%;transition:transform .9s var(--ease) var(--w,0s)}
+html.js .ro-jaar.wacht .ro-baan i{transform:scaleX(0)}
+.ro-noot{margin-top:18px!important;font-size:14px;color:var(--licht)}
+@media (max-width:760px){
+  .ro-maanden{display:none}
+  .ro-banen li{grid-template-columns:minmax(0,1fr);padding:18px 0 20px}
+  .ro-baan{position:relative;left:0;height:22px;margin-top:12px}
+  .ro-baan i{top:0;bottom:0;border-radius:5px;min-width:9px}
+  .ro-noot::before{content:"Elke balk loopt van augustus tot juni. "}
+}
+
+/* ───── beginnen met je lijsten ───── */
+.ro-start-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,5vw,80px);align-items:center}
+.ro-start p{margin-top:20px;font-size:17px;max-width:54ch}
+.ro-start figure{margin:0}
+.ro-start img{width:100%;height:auto;border-radius:14px;box-shadow:0 30px 70px rgba(0,25,94,.2)}
+.ro-start figcaption{margin-top:14px;font-size:14px;color:var(--inkt-z)}
+.ro-kolommen{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:6px;max-width:430px}
+.ro-kolommen li{display:grid;grid-template-columns:84px 1fr;gap:34px;position:relative;font-size:15.5px}
+.ro-kolommen li::before{content:"";position:absolute;left:84px;width:34px;top:50%;height:2px;background:var(--inkt);transform-origin:0 50%;transition:transform .5s var(--ease) var(--w,0s)}
+.ro-kolommen span{background:#fff;border:1px solid var(--lijn);padding:10px 12px;color:var(--inkt-z);font-family:var(--mono);font-size:14px}
+.ro-kolommen b{background:var(--geel);color:var(--inkt);font-weight:600;padding:10px 14px;border-radius:8px;transition:opacity .4s ease var(--w,0s),transform .5s var(--ease) var(--w,0s)}
+html.js .ro-start.wacht .ro-kolommen b{opacity:0;transform:translateX(-14px)}
+html.js .ro-start.wacht .ro-kolommen li::before{transform:scaleX(0)}
+@media (max-width:900px){.ro-start-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ───── vragen ───── */
+.ro-faq{background:var(--nacht)}
+.ro-faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px)}
+.ro-faq-grid>div>p{margin-top:18px;color:var(--licht)}
+.ro-faq a{color:#fff;text-decoration:underline;text-decoration-color:var(--geel);text-decoration-thickness:2px;text-underline-offset:4px}
+.ro-main .faq-list{margin:0;max-width:none}
+.ro-main .faq-item{border:0;border-top:1px solid var(--rlijn);border-radius:0;background:none;margin:0}
+.ro-main .faq-q{padding:20px 4px;font-size:18px;font-weight:500;color:#fff}
+.ro-main .faq-q .ic{color:var(--geel);border-color:var(--rlijn)}
+.ro-main .faq-a-inner{padding:0 48px 24px 4px;font-size:16px;color:var(--licht)}
+@media (max-width:820px){.ro-faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* ───── slot: één vrij lesuur ───── */
+.ro-slot{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--nacht),#0b2f8f);padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(480px,2.4fr) repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,104px);gap:6px}
+.ro-slot-bord{display:contents}
+.ro-slot .ro-t{transition:translate 1s var(--ease) var(--w,0s),opacity .6s ease var(--w,0s)}
+html.js .ro-slot.wacht .ro-t{opacity:0;translate:var(--x,0) 0}
+.ro-slot-in{grid-area:1/3/5/4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px dashed var(--geel);border-radius:12px;padding:28px}
+.ro-slot-in p{margin:16px 0 26px;color:var(--licht);font-size:17px;max-width:40ch}
+@media (max-width:1180px){.ro-slot{grid-template-columns:minmax(0,1fr) minmax(460px,3fr) minmax(0,1fr)}.ro-slot .ro-t:is(:nth-child(4n+1),:nth-child(4n)){display:none}.ro-slot .ro-t:nth-child(4n+2){grid-column:1!important}.ro-slot .ro-t:nth-child(4n+3){grid-column:3!important}.ro-slot-in{grid-column:2}}
+@media (max-width:760px){.ro-slot{display:block;padding:20px 14px}.ro-slot-bord{display:none}.ro-slot-in{padding:64px 20px}}
+
+@media (prefers-reduced-motion:reduce){.ro-main *,.ro-main *::before,.ro-main *::after{transition:none!important;animation:none!important}}

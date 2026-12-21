@@ -185,3 +185,21 @@ budget rechtstreeks aan Google of Meta). Gelinkt vanaf de kaart Advertentiebehee
 | `spoor.css`, `spoor.js` | Opmaak (prefix `sp-`) en het voorbeeld (aanvraag of advertentie kiezen, het spoor tekenen) |
 
 Geen bestandsnamen of klassen met "ad", "ads" of "advert": adblockers verbergen die. Daarom `spoor.*` en `sp-`.
+
+## Roostr (lessenrooster voor scholen)
+
+Pagina: `https://emlaunchpad.com/roostr` (alleen Nederlands). `/rooster` en `/lessenrooster` verwijzen ernaar door.
+De hero is het weekrooster van klas 1A, met de titel op de vrije woensdagnamiddag.
+
+| Bestand | Wat |
+|---|---|
+| `roostr.html` | Gebouwd door `scripts/paginas/roostr/build_roostr.py`. Niet met de hand aanpassen. |
+| `roostr.css`, `roostr.js` | Opmaak (prefix `ro-`) en de werking: de lessen in de hero, zelf een les verplaatsen, opnieuw berekenen, de klok en de tabs. Na een wijziging `V` in `build_roostr.py` ophogen. |
+| `scripts/paginas/roostr/nl.json` | Titel, omschrijving en FAQ (ook de bron van de FAQPage-data). |
+| `scripts/paginas/roostr/body.py` | De secties van de pagina. |
+| `scripts/paginas/roostr/rooster.json` | De roosters op de pagina: uitvoer van de rekendienst van Roostr voor een verzonnen voorbeeldschool. `ingreep` is het tweede rooster, waarin Mevr. Peeters op maandagnamiddag niet kan. Niet met de hand aanpassen, anders kloppen de tellers niet meer. |
+| `scripts/paginas/roostr/maak-og.py`, `maak-og.mjs` | Deelafbeelding `assets/og-roostr.png` (1200x630) uit hetzelfde rooster. |
+
+```
+python3 scripts/paginas/roostr/build_roostr.py && node scripts/crawl-fallback.mjs
+```

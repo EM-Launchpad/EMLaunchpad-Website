@@ -60,6 +60,9 @@ OUD = [
     ('/booking-page', '/Gratis Demo'),
     ('/start-nu', '/Gratis Demo'),
     ('/demo', '/Gratis Demo'),  # alleen exact /demo; /demo/* zijn de klantdemo's
+    # Roostr, het lessenrooster voor scholen (/roostr)
+    ('/rooster', '/roostr'),
+    ('/lessenrooster', '/roostr'),
     # blog
     ('/blog', '/emtimes/'),
     ('/blogs', '/emtimes/'),

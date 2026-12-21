@@ -33,6 +33,8 @@
 /index.html / 301
 /privacy.html /privacy 301
 /privacy/ /privacy 301
+/roostr.html /roostr 301
+/roostr/ /roostr 301
 /website-laten-maken-genk.html /website-laten-maken-genk 301
 /website-laten-maken-genk/ /website-laten-maken-genk 301
 /website-laten-maken-hasselt.html /website-laten-maken-hasselt 301
@@ -348,6 +350,8 @@
 /booking-page /Gratis%20Demo 301
 /start-nu /Gratis%20Demo 301
 /demo /Gratis%20Demo 301
+/rooster /roostr 301
+/lessenrooster /roostr 301
 /blog /emtimes/ 301
 /blogs /emtimes/ 301
 /blogs-2057 /emtimes/ 301
