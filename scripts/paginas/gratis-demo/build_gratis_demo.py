@@ -69,7 +69,7 @@ def tail(pre, footer):
     return f'''{footer}
 <script src="{pre}i18n.js?v=20261130a"></script>
 <script src="{pre}i18n-pages.js?v=20261130a"></script>
-<script src="{pre}site.js?v=20261221a"></script>
+<script src="{pre}site.js?v=20261221b"></script>
 <script src="{pre}gratis-demo.js?v={V}"></script>
 </body>
 </html>

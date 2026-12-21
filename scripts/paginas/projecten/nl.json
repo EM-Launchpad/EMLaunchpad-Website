@@ -1,0 +1,43 @@
+{
+  "lang": "nl",
+  "meta": {
+    "title": "Projecten: klantenwerk en eigen producten | EM Launchpad",
+    "ogtitle": "Projecten van EM Launchpad: voor klanten en voor onszelf",
+    "desc": "Kies uit onze klantprojecten, zoals Clinic3D, Amakhosi Sauna en Bambine, of ontdek Roostr, het eigen project waar we nu aan bouwen.",
+    "naam": "Projecten"
+  },
+  "h1": "Wat we bouwen, voor klanten en voor onszelf.",
+  "lede": "Kies waar je wilt rondkijken.",
+  "kies": "Kies een soort project",
+  "klant": {
+    "naam": "Klantprojecten",
+    "deur": "Zes zaken uit Limburg met een website die vandaag online staat, van Clinic3D tot Frituur Madelyn.",
+    "knop": "Bekijk de 6 projecten",
+    "lede": "Zes zaken uit Limburg, zes websites die vandaag online staan. Kies een zaak en lees wat we maakten.",
+    "open": "Open {d} in een nieuw venster",
+    "alle": "Lees alles op één pagina"
+  },
+  "eigen": {
+    "naam": "Eigen projecten",
+    "deur": "Producten die we zelf bedenken en maken. Nu in ontwikkeling: Roostr, het lessenrooster voor scholen.",
+    "knop": "Bekijk waar we aan bouwen",
+    "lede": "Producten die we zelf bedenken en maken. Je kunt meekijken terwijl we eraan bouwen."
+  },
+  "roostr": {
+    "status": "In ontwikkeling",
+    "kop": "Het lessenrooster van een school, zonder puzzelzomer.",
+    "tekst": "Roostr puzzelt alle lessen op hun plaats en zegt in gewone taal waarom iets niet past. We zoeken nu de eerste scholen die er hun volledige jaarrooster mee willen maken.",
+    "knop": "Ontdek Roostr",
+    "nl": "",
+    "alt": "Roostr met het weekrooster van klas 1A: per lesuur het vak, de leerkracht en het lokaal"
+  },
+  "cases": {
+    "clinic3d": ["Medisch-esthetische kliniek in Hasselt", "650 van de 681 afspraken bevestigd, gemeten over 263 dagen"],
+    "amakhosi": ["Privésauna in Hamont-Achel", "Online reserveren en meteen betalen"],
+    "kleinhof": ["Bio- en zorgboerderij in Vechmaal", "Producten van de boerderij online reserveren"],
+    "bambine": ["Babywellness en mamazorg in Lommel", "Boekingssysteem, cadeaubon en automatische mails"],
+    "madelyn": ["Frituur en fietscafé in Borgloon", "Menukaart, en je ziet meteen of ze nu open zijn"],
+    "mett-u": ["Vereniging in Heers", "Website met automatische opvolging"]
+  },
+  "cta": {"kop": "Wordt jouw idee het volgende project?", "tekst": "Vertel het ons in een gratis gesprek van 30 minuten.", "knop": "Plan een gratis demo"}
+}

@@ -1,0 +1,43 @@
+{
+  "lang": "fr",
+  "meta": {
+    "title": "Projets : clients et produits maison | EM Launchpad",
+    "ogtitle": "Projets d'EM Launchpad : pour nos clients et pour nous",
+    "desc": "Choisissez parmi nos projets clients, comme Clinic3D, Amakhosi Sauna et Bambine, ou découvrez Roostr, notre propre projet en cours de développement.",
+    "naam": "Projets"
+  },
+  "h1": "Ce que nous créons, pour nos clients et pour nous.",
+  "lede": "Choisissez ce que vous voulez découvrir.",
+  "kies": "Choisissez un type de projet",
+  "klant": {
+    "naam": "Projets clients",
+    "deur": "Six entreprises du Limbourg avec un site en ligne aujourd'hui, de Clinic3D à Frituur Madelyn.",
+    "knop": "Voir les 6 projets",
+    "lede": "Six entreprises du Limbourg, six sites en ligne aujourd'hui. Choisissez-en une et lisez ce que nous avons réalisé.",
+    "open": "Ouvrir {d} dans une nouvelle fenêtre",
+    "alle": "Tout lire sur une seule page"
+  },
+  "eigen": {
+    "naam": "Projets maison",
+    "deur": "Des produits que nous imaginons et créons nous-mêmes. En développement : Roostr, l'horaire des écoles.",
+    "knop": "Voir ce que nous développons",
+    "lede": "Des produits que nous imaginons et créons nous-mêmes. Suivez-nous pendant que nous les développons."
+  },
+  "roostr": {
+    "status": "En développement",
+    "kop": "L'horaire d'une école, sans un été de casse-tête.",
+    "tekst": "Roostr place tous les cours et explique en langage simple pourquoi quelque chose ne convient pas. Nous cherchons les premières écoles qui veulent créer leur horaire annuel complet avec Roostr.",
+    "knop": "Découvrir Roostr",
+    "nl": "Cette page est en néerlandais.",
+    "alt": "Roostr avec l'horaire hebdomadaire de la classe 1A : la matière, l'enseignant et le local de chaque cours"
+  },
+  "cases": {
+    "clinic3d": ["Clinique d'esthétique médicale à Hasselt", "650 rendez-vous sur 681 confirmés, mesuré sur 263 jours"],
+    "amakhosi": ["Sauna privé à Hamont-Achel", "Réserver en ligne et payer aussitôt"],
+    "kleinhof": ["Ferme bio et ferme de soins à Vechmaal", "Réserver les produits de la ferme en ligne"],
+    "bambine": ["Bien-être pour bébés et mamans à Lommel", "Réservation, bon cadeau et e-mails automatiques"],
+    "madelyn": ["Friterie et café vélo à Borgloon", "La carte, et si c'est ouvert en ce moment"],
+    "mett-u": ["ASBL à Heers", "Site web avec suivi automatisé"]
+  },
+  "cta": {"kop": "Votre idée sera-t-elle le prochain projet ?", "tekst": "Parlez-nous-en lors d'un appel gratuit de 30 minutes.", "knop": "Planifier une démo gratuite"}
+}
