@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 R = os.path.abspath(os.path.join(HERE, '..', '..', '..')) + os.sep
 V = '20261221a'               # roostr.css en roostr.js
 V_SKIN = '20260925a'          # home-redesign.css
-V_SITE = '20261221b'          # site.js
+V_SITE = '20261224a'          # site.js
 SITE = 'https://emlaunchpad.com/'
 TEMPLATE = 'gratis-website-scan.html'
 sys.path.insert(0, HERE)

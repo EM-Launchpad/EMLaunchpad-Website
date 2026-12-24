@@ -399,6 +399,14 @@
       [NACHT, '#163a2e', '#1a4a38', '#1f5d45', '#267656', '#2a835c'],   /* 1 land */
       [NACHT, '#223146', '#304055', '#425369', '#4e6076', '#5a6c83']    /* 2 ijs */
     ];
+    /* KERST (24/12/2026): zolang window.EMKerst aan staat (site.js) is de bol een kerstbal: rood, goud, groen en wit */
+    var KERST = !!window.EMKerst;
+    if (KERST) LADDERS = [
+      ['#4a1620', '#651b26', '#86222d', '#a82c35', '#c83c42', '#e2595a'],   /* 0 rood */
+      ['#4d3b1e', '#6d5226', '#93702f', '#bb913f', '#dcb158', '#f4d284'],   /* 1 goud */
+      ['#123527', '#17452f', '#1c5a3c', '#22744b', '#2b915d', '#43b581'],   /* 2 groen */
+      ['#3a4657', '#566578', '#7c8b9d', '#a5b2c1', '#ccd6e0', '#f3f6fa']    /* 3 wit */
+    ];
     var TREDEN = 6;
     var VLOER = 0.11;                                     /* nachtzijde: overal een fijn, donker punt, zodat de bol rond blijft */
     var ZEE = 0.42, LAND = 0.95, IJS = 0.98;              /* albedo: zee donker en ijl ( : - ), land dichter ( + * ) */
@@ -406,6 +414,7 @@
     var L = norm(0.70, 0.40, 0.59);                       /* licht van rechtsboven, van opzij: de nachtzijde kijkt naar de tekst */
     var TZ = 0.36, TX = 0.30;                             /* as: 20° naar rechts gekanteld, 17° naar de kijker */
     var SPIN = (2 * Math.PI) / 120;                       /* één omwenteling per 2 minuten */
+    if (KERST) { VLOER = 0.2; RAND = 0.25; TZ = 0; TX = 0.24; SPIN = (2 * Math.PI) / 48; }
     var FPS = 14, STAPMS = 1000 / FPS;                    /* 14 beelden per seconde: de tekens springen toch per cel */
 
     function norm(x, y, z) { var l = Math.sqrt(x * x + y * y + z * z); return [x / l, y / l, z / l]; }
@@ -433,6 +442,15 @@
       for (var i = 0; i < o; i++) { s += a * ruis(x, y, z); n += a; x = x * 2.03 + 17.1; y = y * 2.03 - 9.7; z = z * 2.03 + 3.3; a *= 0.5; }
       return s / n;
     }
+    /* kerstbal: gouden polen en banden, stippen op het rood en een witte zigzag op de groene band (0 rood, 1 goud, 2 groen, 3 wit) */
+    function kerstKleur(lat, lon) {
+      var g = lat * 180 / Math.PI, a = Math.abs(g), p = lon / (2 * Math.PI) + 0.5;
+      if (a > 70) return 1;
+      if (a > 27 && a < 34) return 1;
+      if (a <= 27) { var f = p * 8 % 1, zig = (Math.abs(f - 0.5) * 4 - 1) * 14; return Math.abs(g - zig) < 6.5 ? 3 : 2; }
+      var q = (p * 10 % 1 - 0.5) * 36 * Math.cos(lat), r = a - 51;
+      return q * q + r * r < 42 ? 1 : 0;
+    }
     /* per stuk van 12 rijen een eigen taak: ook op een trage gsm blijft elke taak ruim onder 50 ms */
     function maakTextuur(klaar) {
       tex = new Float32Array(TW * TH); msk = new Uint8Array(TW * TH);
@@ -443,6 +461,11 @@
           var lat = (0.5 - (v + 0.5) / TH) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
           for (var u = 0; u < TW; u++) {
             var lon = ((u + 0.5) / TW - 0.5) * 2 * Math.PI;
+            if (KERST) {
+              var kk = kerstKleur(lat, lon);
+              tex[v * TW + u] = [0.78, 0.95, 0.6, 1][kk]; msk[v * TW + u] = kk * TREDEN;
+              continue;
+            }
             var x = cl * Math.sin(lon), y = sl, z = cl * Math.cos(lon);
             var n = fbm(x * 1.7 + 5.2, y * 1.7 + 1.3, z * 1.7 - 3.1, 4);
             var d = fbm(x * 5.3 - 2.4, y * 5.3 + 7.7, z * 5.3 + 0.9, 2);

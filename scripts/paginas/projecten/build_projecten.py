@@ -60,7 +60,7 @@ def build(lang):
     fm = re.search(r'<div id="footer-mount">.*?</div>(?=\s*<script)', s, re.S).group(0)
     out = head(L, lang, pre, s) + B.body(L, lang, pre) + f'''{fm}
 <script src="{pre}i18n.js?v=20261130a"></script>
-<script src="{pre}site.js?v=20261221b"></script>
+<script src="{pre}site.js?v=20261224a"></script>
 <script src="{pre}fx.js?v=20261106a"></script>
 <script src="{pre}projecten.js?v={V}"></script>
 </body>
